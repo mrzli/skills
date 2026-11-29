@@ -17,7 +17,7 @@ If the handoff is to the same machine, save the document in the operating system
 
 Write a handoff document that summarizes the work in scope, so a fresh agent can continue it. Start it with a title line that names the target repository, such as `# Handoff: one ordering rule for responses (for archon)`.
 
-Include a "suggested skills" section naming the skills the next agent should use.
+Include a "suggested skills" section naming the skills that may fit the next agent's work. Open it with a line telling the next agent that these are suggestions and that it chooses its skills by its own situation, such as "These are suggestions. Choose by your own situation." You cannot know the next agent's situation, such as whether the user will be in an ongoing discussion there.
 
 Refer to items as the user's rules for IDs say for files that outlive the session. Without such rules, name each item by its record and number, such as "backlog 12", and describe any other item in words, rather than by an ID from this conversation.
 
