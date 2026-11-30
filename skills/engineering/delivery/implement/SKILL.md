@@ -7,11 +7,11 @@ Deliver the requested change with verification evidence. A clear request is enou
 
 ## Check the fit
 
-Before any other step, check whether `queue-work` fits instead. It fits when the user agreed to items proposed in an ongoing discussion, agreed to several items, or asked to work through a backlog, also when a handoff carries them. If it fits, stop, tell the user in one line that `queue-work` fits, and switch to it. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
+Before any other step, check whether `queue-work` fits instead. It fits when the user agreed to items proposed in an ongoing discussion, agreed to several items, or asked to work through a backlog, whether directly or through a handoff. If it fits, stop, tell the user in one line that `queue-work` fits, and switch to it. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
 
 Continue in these cases, even when the check above also matches:
 
-- The user asks for one change now and waits for it, such as a one-off request in the middle of a discussion or a handoff with one change that the user passed in to be done.
+- The user asks for one change now and waits for it, such as a one-off request in the middle of a discussion or a handoff with one change that the user passed in to be done. Agreeing to an item proposed in the discussion is not such a request, even for a single item.
 - The user named `implement`.
 - Another skill runs `implement` for work it already assigned, such as a `queue-work` item, a `refactor`, or a `fix-bug` repair.
 
