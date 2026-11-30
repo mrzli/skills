@@ -41,7 +41,7 @@
 ~/projects/personal/mrzli/trading-app	improve-workflow	Which commands do agents keep running by hand in this project that should be scripts instead?
 ~/projects/personal/mrzli/trading-app	queue-work	OK, a shortcut that resets the zoom is agreed. Queue it and let's look at the next item.
 ~/projects/personal/mrzli/trading-app	queue-work	Good, we agree indicator settings open in a side panel. Let's do that, and meanwhile tell me what's next on the backlog.
-~/projects/personal/mrzli/repos	queue-work,!implement	Agreed on all three: convert the scripts to TypeScript run by Bun, move them into a `src/` layout, and add tests. Go ahead.
+~/projects/personal/mrzli/trading-app	queue-work,!implement	Agreed on all three: move the chart colors into one theme file, add a toggle for a dark theme, and cover both with tests. Go ahead.
 ~/projects/personal/mrzli/trading-app	implement,!queue-work	Before we go on with the backlog discussion, add a keyboard shortcut that resets the zoom right now. I'll wait for it.
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	Yes, the reset-zoom shortcut you proposed sounds right, Home key it is. Go ahead.
 ~/projects/personal/mrzli/trading-app	recap,!yield	The zoom topic is done: we agreed the cap stays at 2,000 records per pixel and the reset shortcut is Home. Summarize that so I can take it back to the main thread.
