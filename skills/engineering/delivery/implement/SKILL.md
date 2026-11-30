@@ -1,15 +1,19 @@
 ---
 name: implement
-description: Build and verify one scoped code change that the user waits on. Not for agreed items in an ongoing discussion, several agreed items, or a backlog, which belong to queue-work. Use for a one-off request, specification, or task, or a handoff the user passed in to be done.
+description: Build and verify one scoped code change that the user waits on. Not for agreed items in an ongoing discussion, several agreed items, or a backlog, which belong to queue-work. Use for a one-off request, one specification or task, or a handoff with one change that the user passed in to be done.
 ---
 
 Deliver the requested change with verification evidence. A clear request is enough. A separate specification or ticket is optional.
 
 ## Check the fit
 
-Before any other step, check whether `queue-work` fits instead. It does when the user agreed to the work during an ongoing discussion, agreed to several items, or asked to work through a backlog. Then stop, tell the user in one line that `queue-work` fits, and switch to it. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
+Before any other step, check whether `queue-work` fits instead. It fits when the user agreed to items proposed in an ongoing discussion, agreed to several items, or asked to work through a backlog, also when a handoff carries them. If it fits, stop, tell the user in one line that `queue-work` fits, and switch to it. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
 
-Continue for a request the user waits on, such as a one-off request or a handoff the user passed in to be done. Also continue when another skill runs `implement` for work it already assigned, such as a `queue-work` item or a `refactor`.
+Continue in these cases, even when the check above also matches:
+
+- The user asks for one change now and waits for it, such as a one-off request in the middle of a discussion or a handoff with one change that the user passed in to be done.
+- The user named `implement`.
+- Another skill runs `implement` for work it already assigned, such as a `queue-work` item, a `refactor`, or a `fix-bug` repair.
 
 ## Establish scope
 
