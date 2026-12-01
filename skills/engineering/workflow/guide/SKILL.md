@@ -35,7 +35,7 @@ Neighboring skills are easy to confuse:
 
 - An interface, data shape, or module boundary belongs to `design`, even when it feels like a product question. `interrogate` stress-tests a decision the user has already proposed.
 - Explaining how existing code works belongs to `clarify`. Finding out something nobody has established yet, such as why the code behaves a certain way, belongs to `investigate`.
-- Fixing a bug whose cause is unknown or only guessed belongs to `fix-bug`. A bug whose cause the user states as fact goes straight to `queue-work`. Diagnosing a bug without fixing it belongs to `investigate`. In the main session, `fix-bug` diagnoses in the foreground and then queues the repair through `queue-work`, as `refactor` does with its execution and `optimize` with its measured attempts. An agreed fix, refactoring, or performance change in an ongoing discussion goes straight to `queue-work`.
+- Fixing a bug whose cause is unknown or only guessed belongs to `fix-bug`. A bug whose cause the user or the report states as fact goes straight to `queue-work`. Diagnosing a bug without fixing it belongs to `investigate`. In the main session, `fix-bug` diagnoses in the foreground and then queues the repair through `queue-work`, as `refactor` does with its execution and `optimize` with its measured attempts. An agreed fix, refactoring, or performance change in an ongoing discussion goes straight to `queue-work`.
 - Where the current work or discussion stands, including its decisions and status, belongs to `recap`.
   - Only what waits on the user belongs to `recap`, or to `pending` when the user calls it by name.
   - Only the progress of queued work, with item times and estimates, belongs to `recap`, or to `progress` when the user calls it by name.

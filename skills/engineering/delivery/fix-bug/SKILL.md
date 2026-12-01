@@ -5,7 +5,7 @@ description: Diagnose unexpected software behavior, repair its cause, and verify
 
 Carry the reported problem through diagnosis, repair, verification, and review. A request for diagnosis only belongs to `investigate`. When the work is a queued item that carries a diagnosis, confirm it with the reproduction and continue at "Repair and verify".
 
-A cause the report states as a guess, such as "probably X" or "I think it's X", is a hypothesis to confirm here before handing over the repair with the confirmed cause.
+A cause the report states as a guess, such as "probably X" or "I think it's X", is a hypothesis to confirm or refute here, through the diagnosis below, before the repair.
 
 ## Establish the failure
 
