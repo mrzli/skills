@@ -37,7 +37,7 @@ When the argument asks for it, such as `mine` or `pending`, or the user asks onl
 - **Things to do:** actions only the user can take, such as pushing, running a command, or discussing in a fork.
 - **Running:** at most one line naming what is in progress, so the user knows it needs nothing from them.
 
-Leave out decisions already made, finished work, and background. This is the "Waiting on the user" part of the report alone, with the same rules for IDs and accepted choices, plus the running line. End with the recommended next step.
+Leave out decisions already made, finished work, and background. This is the "Waiting on the user" part of the report alone, with the same rules for IDs and for what to leave out, plus the running line. End with the recommended next step.
 
 ## Progress only
 

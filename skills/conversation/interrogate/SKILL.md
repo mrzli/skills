@@ -10,18 +10,18 @@ Work in rounds. The frontier contains all unresolved decisions whose prerequisit
 Use this format:
 
 ```
-**<ID>** <question title>: <question body: what changes for the user, then the options, as the user's rules for writing say; might be multiple paragraphs>
+**<ID>** <question title>: <question body>
 
 ➡️ <your recommended answer>
 
 ---
 
-**<ID>** <question title>: <question body: what changes for the user, then the options, as the user's rules for writing say; might be multiple paragraphs>
+**<ID>** <question title>: <question body>
 
 ➡️ <your recommended answer>
 ```
 
-Without such rules, start each question body with the context, then the options.
+Start each question body with what changes for the user, in plain words, then the options, as the user's rules for writing say. It might be multiple paragraphs.
 
 Word each question so that answering "yes" accepts your recommendation.
 
