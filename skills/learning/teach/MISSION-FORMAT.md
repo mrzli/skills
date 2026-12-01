@@ -23,7 +23,7 @@
 
 ## Out of scope
 
-- {Adjacent topics the user explicitly does not want to chase right now, protecting the zone of proximal development}
+- {Adjacent topics the user explicitly does not want to chase right now, keeping lessons focused on the mission}
 ```
 
 ## Rules
@@ -32,4 +32,4 @@
 - **Concrete over abstract.** "Run a half marathon by October" beats "get fitter." "Ship a Rust CLI to my team" beats "learn Rust."
 - **Clarify the purpose.** If the user cannot articulate why, interview them before writing the mission.
 - **Revise when reality shifts.** Change the mission as [SKILL.md](./SKILL.md#the-mission) says. Don't leave a stale mission steering future sessions.
-- **Keep it short.** Keep `MISSION.md` within one screen.
+- Keep `MISSION.md` within one screen.

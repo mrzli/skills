@@ -26,5 +26,5 @@
 - **Annotate every entry.** Add one line describing what it covers and when to use it.
 - **Group by Knowledge / Wisdom.** Follow the philosophy in [SKILL.md](./SKILL.md). Resources need not appear in both groups.
 - **Record gaps.** If no good resource exists for an area the mission needs, list it in a `## Gaps` section to guide future searches.
-- **Remove unsuitable resources.** Remove sources that prove incorrect, shallow, or unrelated to the mission.
+- Remove sources that prove incorrect, shallow, or unrelated to the mission.
 - **Record community preferences.** If the user has opted out of joining communities, note it here so future sessions don't keep proposing them.
