@@ -11,7 +11,7 @@ The argument can specify the machine, the scope, or both, in any order:
 - **Machine:** whether the next session runs on the same machine or another one. Default to the same machine.
 - **Scope:** which part of the conversation or work to hand off, or what the next session will focus on. Default to the whole current conversation. For work passed to another repository, default to that work.
 
-If the handoff is to the same machine, save the document in the operating system's temporary directory (`$TMPDIR`, else `/tmp`), outside the project, and report its path. Name it `handoff-<target>-from-<source>-<topic>.md`, where the target is the repository that receives the handoff and the source is the one it comes from, each by its directory name, and where the topic is a few words, such as `handoff-archon-from-skills-response-order.md`, so a session in the target repository can find it. A handoff within one repository has the same target and source. If the handoff is to another machine, give the whole document in your reply, so the user can copy it.
+If the handoff is to the same machine, save the document in the operating system's temporary directory (`$TMPDIR`, else `/tmp`), outside the project, and report its path. Name it `handoff-<target>-from-<source>-<topic>.md`, such as `handoff-archon-from-skills-response-order.md`, so a session in the target repository can find it. The target is the repository that receives the handoff, and the source is the one it comes from, each by its directory name. A handoff within one repository has the same target and source. The topic is a few words. If the handoff is to another machine, give the whole document in your reply, so the user can copy it.
 
 ## Content
 
