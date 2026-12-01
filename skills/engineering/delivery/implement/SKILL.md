@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build and verify one scoped code change. Use only for a queue-work item or a skill that delegates its execution to it, such as fix-bug or refactor, when an agent uses it for the work it was delegated, or when the user names implement or asks for the work to be done here and now, in the main session. Waiting or urgency alone is not such a request. Every other implementation request from the user, including a single change, a one-off request, a passed-in handoff, a quick fix, or a change the user waits on, belongs to queue-work.
+description: Build and verify one scoped code change. Use only when another skill delegates its execution to it, such as fix-bug, refactor, or a queue-work item, when an agent uses it for the work it was delegated, or when the user names implement or asks for the work to be done here and now, in the main session. Waiting or urgency alone is not such a request. Every other implementation request from the user, including a single change, a one-off request, a passed-in handoff, a quick fix, or a change the user waits on, belongs to queue-work.
 ---
 
 Deliver the requested change with verification evidence. A clear request is enough. A separate specification or ticket is optional.
