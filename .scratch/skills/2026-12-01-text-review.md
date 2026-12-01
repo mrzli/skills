@@ -71,6 +71,10 @@ Status: open. 2026-12-01: item 7 decided as recommended (optimize queues its att
 44. **Three small gaps in `warmup`**: no fallback for the ID rule (`:25`), "temporary directory" vs `handoff`'s `$TMPDIR`/`/tmp` (`:13`), and retrospectives only from `.scratch/workflow` (`:27`). Recommend: fix all three.
 45. **A later session in a fork's tab inherits the fork's identity** (`agent-joins.sh:95-98`, `:193`, `:201`). Its `/yield` would replace the fork's note. Recommend: when `AGENT_FORK_NAME` is set and the recorded session differs, refuse or ask, with a test.
 
+## Raised during the fixes
+
+49. **Backlog items carry no fork-tree ID** (`collect:33-43`). After a prune, a new tree's fork can reuse an old name, so an older backlog item with the same source ID can match. `collect` now limits its history search to the tree's start and tells agents to check the item's date before skipping or updating it. Recommend later: store the tree ID with each backlog item's source ID, as handoff file names do. A design question for the user.
+
 ## Global rules [archon]
 
 46. **The model-choice rule does not cover investigators or other non-implementing helpers** (Delegating work). Recommend: cheapest capable for lookups, most capable for an investigation whose answer decides a design.
