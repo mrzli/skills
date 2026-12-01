@@ -42,11 +42,40 @@ class AgentJoinsTests(unittest.TestCase):
         self.assertIn('note of Claude-1', result.stdout)
         self.assertIn('A note.', (self.state / 'notes/Claude-1.md').read_text())
 
-    def test_fork_name_takes_precedence_over_session_id(self):
-        result = self.run_script('yield', session_id='main-id', fork_name='Claude-1',
+    def test_fork_in_its_tab_yields_by_fork_name(self):
+        result = self.run_script('yield', session_id='fork-id', fork_name='Claude-1',
                                  stdin='A note.\n')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('note of Claude-1', result.stdout)
+
+    def test_later_session_in_a_fork_tab_cannot_yield_as_the_fork(self):
+        self.run_script('yield', session_id='fork-id', stdin='The fork note.\n')
+        result = self.run_script('yield', session_id='other-id', fork_name='Claude-1',
+                                 stdin='Another note.\n')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('This session is not Claude-1, the fork opened in this tab',
+                      result.stderr)
+        self.assertIn('claude --resume fork-id', result.stderr)
+        self.assertIn('The fork note.', (self.state / 'notes/Claude-1.md').read_text())
+
+    def test_another_fork_resumed_in_a_fork_tab_yields_as_itself(self):
+        self.add_forks(['Claude-2', 'Claude', 'fork2-id', 'Other', CREATED, '0', '-'])
+        result = self.run_script('yield', session_id='fork2-id', fork_name='Claude-1',
+                                 stdin='A note.\n')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('note of Claude-2', result.stdout)
+        self.assertFalse((self.state / 'notes/Claude-1.md').exists())
+
+    def test_later_session_in_a_fork_tab_does_not_collect_as_the_fork(self):
+        self.add_forks(['Claude-1-1', 'Claude-1', 'grand-id', 'Deep', CREATED, '0', '-'])
+        self.run_script('yield', session_id='grand-id', stdin='Deep.\n')
+        result = self.run_script('collect', session_id='other-id', fork_name='Claude-1')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('This session: unnamed, a main session', result.stdout)
+        self.assertNotIn('=== Claude-1-1:', result.stdout)
+        self.assertFalse((self.state / 'read/Claude-1.tsv').exists())
+        result = self.run_script('collect', session_id='fork-id', fork_name='Claude-1')
+        self.assertIn('=== Claude-1-1: new note, version 1 ===', result.stdout)
 
     def test_spawn_records_the_session_id_it_starts_the_fork_with(self):
         bin_dir = Path(self.temp.name) / 'bin'
@@ -67,6 +96,23 @@ class AgentJoinsTests(unittest.TestCase):
         session_flag = fork_command.index('--session-id')
         self.assertEqual(fork_command[session_flag + 1], child[2])
         self.assertRegex(child[2], r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$')
+
+    def test_later_session_in_a_fork_tab_spawns_as_a_new_main_session(self):
+        bin_dir = Path(self.temp.name) / 'bin'
+        bin_dir.mkdir()
+        fake_tmux = bin_dir / 'tmux'
+        fake_tmux.write_text('#!/bin/sh\n')
+        fake_tmux.chmod(0o755)
+        result = self.run_script(
+            'spawn', 'Another topic', session_id='other-id', fork_name='Claude-1',
+            stdin='A brief.\n',
+            extra_env={'TMUX': '1', 'PATH': f'{bin_dir}:{os.environ["PATH"]}'})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Opened Claude2-1, a fork of Claude2', result.stdout)
+        rows = {line.split('\t')[0]: line.split('\t') for line in
+                (self.state / 'forks.tsv').read_text().splitlines()}
+        self.assertEqual(rows['Claude2'][1:3], ['-', 'other-id'])
+        self.assertNotIn('Claude-1-1', rows)
 
     def test_fork_without_a_recorded_id_records_it_on_its_first_run(self):
         rows = (self.state / 'forks.tsv').read_text().replace('fork-id', '-')
