@@ -1,13 +1,13 @@
 ---
 name: review-architecture
-description: Assess an existing codebase's structure against the project's and the user's architecture rules and identify evidence-backed improvement opportunities. Use for a periodic structural review, architectural friction, coupling, unclear responsibilities, code that breaks the project's rules, misleading central names, difficulty changing and testing a subsystem, or code and concepts shared with the user's other projects that might move into a shared library, rather than review of one diff.
+description: Assess an existing codebase's structure against the project's and the user's architecture rules and identify evidence-backed improvement opportunities. Use for a periodic structural review, architectural friction, coupling, unclear responsibilities, code that breaks the project's rules, misleading central names, difficulty changing and testing a subsystem, or code and concepts shared with the user's other projects, singly or across all of them, that might move into a shared library, rather than review of one diff.
 ---
 
 Produce a scoped assessment, a summary of the modules in scope, and prioritized recommendations. The summary and the rule check let a reader who has not read the code judge its structure. Architecture review identifies worthwhile work. It does not automatically redesign or refactor the codebase.
 
 ## Select the scope
 
-Use the subsystem, concern, or pain point named by the user. If none is given, inspect project purpose, recent change history, and recurring maintenance problems to choose a useful starting area. State the scope and widen it only when necessary to understand dependencies. When the user asks what the project shares with their other projects, or what to extract into a shared library, also follow "Review across repositories".
+Use the subsystem, concern, or pain point named by the user. If none is given, inspect project purpose, recent change history, and recurring maintenance problems to choose a useful starting area. State the scope and widen it only when necessary to understand dependencies. When the user asks what the project shares with their other projects, or what to extract into a shared library, or for a review across all their projects, also follow "Review across repositories".
 
 Read project instructions, terminology, relevant architectural decisions, and the code itself. Collect the architecture rules from the project's `AGENTS.md` files, its architecture or conventions documents, and the user's rules for code design, such as rules about mutability, global state, or which modules may depend on a framework. Trace representative flows across interfaces, state ownership, persistence, and external dependencies. Use diagrams only when they clarify relationships better than prose.
 
@@ -36,6 +36,8 @@ Respect existing decisions and explain why new evidence warrants revisiting one.
 ## Review across repositories
 
 In this scope, the review runs from the current project, the anchor, and looks outward. It finds the user's other projects and looks for code and concepts the anchor shares with them, such as duplicated helpers, parallel types, or the same integration written twice.
+
+When the user explicitly asks for the whole workspace, such as "review the architecture across all my projects", there is no anchor. The review covers all of the user's projects with the same steps. It finds overlaps between any of the projects, not only those the current project shares, and recommends which shared libraries the projects should have, including new ones. Without such a request, run the anchored review.
 
 Search the folder that contains the anchor's repository by default. Search more widely, or in other roots, when the user asks. Before searching, tell the user which roots you will search, so they can widen or narrow the search. Skip repositories in those roots that are not the user's own projects, such as clones of third-party code.
 

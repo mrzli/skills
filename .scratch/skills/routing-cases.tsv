@@ -85,3 +85,5 @@
 ~/projects/personal/mrzli/trading-app	review-architecture	I suspect this app and my other projects next to it have written the same helpers and types more than once. Look across them and tell me what they share.
 ~/projects/personal/mrzli/flashcards-be	review-architecture	Should some of this backend's code go into a shared library that my other projects can use? Tell me what is worth extracting and where it should live.
 ~/projects/personal/mrzli/trading-app	design,!review-architecture	We agreed to move the market data parsing that this app and trading-lab both have into a new shared library. Work out the library's interface and how both projects depend on it.
+~/projects/personal/mrzli/trading-app	review-architecture	Review the architecture across all my projects and tell me which shared libraries they should have.
+~/projects/personal/mrzli/flashcards-be	review-architecture	Look at everything in my projects folder together, not just this repo, and tell me where they overlap and what libraries I am missing.
