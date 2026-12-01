@@ -12,10 +12,10 @@
   - Model: Opus, because wording a new review scope leaves design details open.
 - Footprint: review-architecture SKILL.md; possibly guide/design skill mentions; `.scratch/skills/routing-cases.tsv`; tidy-docs edits.
 - Depends on: none
-- Status: in progress
-- Commits:
-- Times:
-- Measurements:
+- Status: integrated
+- Commits: 70ac735, 396ff83, ebe73d9
+- Times: implementer run 2m 23s; integrated 2026-12-01
+- Measurements: Opus; no restarts or takeovers; review by a fresh Opus agent: 0 blocking, 0 major, 2 minor (1 fixed, 1 left open as a question), 2 nits (1 fixed, 1 kept); 1 fix round; 83k tokens. Open question: whether the review waits for the user after stating its search roots.
 
 ## 2. Portfolio scope in review-architecture
 
@@ -23,7 +23,7 @@
   - Model: Sonnet, because it extends wording that item 1 settles, with no design question open.
 - Footprint: review-architecture SKILL.md; `.scratch/skills/routing-cases.tsv`; tidy-docs edits.
 - Depends on: 1
-- Status: agreed
+- Status: in progress
 - Commits:
 - Times:
 - Measurements:
