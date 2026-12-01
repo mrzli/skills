@@ -94,6 +94,8 @@ class AgentJoinsTests(unittest.TestCase):
         self.run_script('yield', session_id='grand-id', stdin='Deep first.\n')
         result = self.run_script('collect', session_id='main-id')
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('This session: Claude, a main session '
+                      f'(tree main-id, started {CREATED}).', result.stdout)
         self.assertIn('=== Claude-1: new note, version 1 ===', result.stdout)
         self.assertIn('=== Claude-1-1: new note, version 1, via Claude-1 ===', result.stdout)
         self.run_script('yield', session_id='fork-id', stdin='Second.\n')

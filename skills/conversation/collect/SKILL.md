@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Bring the results of the sessions below this one into the conversation. Each fork wrote its note with the `yield` skill.
 
-Run [agent-joins.sh](scripts/agent-joins.sh) `collect`. It says whether this session is a main session or a fork and gives its tree's ID, the start of the main session's session ID. It prints the notes from the sessions below this one, at any depth, that are new or changed since this session last collected, and records them as read. A note stays until every session above its fork has collected its latest version.
+Run [agent-joins.sh](scripts/agent-joins.sh) `collect`. It says whether this session is a main session or a fork and gives its tree's ID, the start of the main session's session ID, and the time the tree started. It prints the notes from the sessions below this one, at any depth, that are new or changed since this session last collected, and records them as read. A note stays until every session above its fork has collected its latest version.
 
 A note from a fork of a fork, marked "via" the forks between, uses the IDs of the fork just above it. Translate them through the map at the start of each of those forks' briefs, starting with the fork just above the note's fork and ending with this session's direct fork. That is the reverse of the order the "via" list shows. The briefs are at `<git common dir>/agent-joins/briefs/NAME.md`. An ID missing from a fork's map names an item new in that fork. Read it as that fork's name plus the ID.
 
@@ -30,7 +30,7 @@ If an agreed item or a needed handoff conflicts with a decision made in this ses
 
 A note's "Agreed to implement" items were approved by the user in the fork, and each has a source ID, such as `Claude-1/A1a`.
 
-In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search all of Git history for the source ID, such as with `git log -S '<source ID>'`. An item found only in history was integrated or dropped:
+In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '<source ID>' --since=<tree start>`. Fork names repeat after a prune, and backlog items carry no tree ID, so search only the commits since this tree started, which keeps an older tree's item with the same source ID out. An item found only in history was integrated or dropped:
 
 - In none of them, nor in history: add it to the queue or the backlog, as its mark says.
 - In the queue or the backlog with the same decision and mark: skip it.

@@ -22,10 +22,11 @@ yield    Stores standard input as the current fork's note, replacing any
          earlier version.
 collect  Says whether the current session is a main session or a fork,
          and gives its tree's ID, which is the first 8 characters of the main
-         session's session ID. That ID differs between main sessions. It then
-         prints the notes of the sessions below it, at any depth, that are
-         new or changed since this session last collected, and records them
-         as read. Deletes notes that every session above their fork has
+         session's session ID. That ID differs between main sessions. It
+         also gives the time the tree started, when its first fork was
+         spawned. It then prints the notes of the sessions below it, at any
+         depth, that are new or changed since this session last collected,
+         and records them as read. Deletes notes that every session above their fork has
          read, and lists trees with no activity for 14 days.
 prune    Deletes everything recorded for the named trees, each given by the
          name of its main session.
@@ -230,9 +231,11 @@ cmd_yield() {
 
 cmd_collect() {
   (($# == 0)) || usage
-  local tree=$session_id
-  [[ -n $me ]] && tree=${session[$(root_of "$me")]}
-  [[ -n $tree && $tree != - ]] && tree=" (tree ${tree:0:8})" || tree=
+  local tree=$session_id root=
+  [[ -n $me ]] && root=$(root_of "$me") && tree=${session[$root]}
+  [[ -n $tree && $tree != - ]] && tree=" (tree ${tree:0:8}" || tree=
+  [[ -n $tree && -n $root ]] && tree+=", started ${created[$root]}"
+  [[ -n $tree ]] && tree+=")"
   if [[ -n $me && ${parent[$me]} != - ]]; then
     printf 'This session: %s, a fork of %s%s.\n\n' "$me" "${parent[$me]}" "$tree"
   else
