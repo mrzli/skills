@@ -14,7 +14,7 @@ Forks only discuss:
 - Changes the user approves in a fork pass up through `yield`, and the main session, the one that is not a fork, implements them when it runs `collect`. All changes to the checkout then happen in one session.
 - Handoffs to other repositories also pass up through `yield`. A fork writes none. When the user asks for one or the work calls for one, the fork notes only which repository it is for and what change it should ask for, and the main session writes the handoff.
 
-The argument names the point, usually an ID from this conversation, such as F2 or B7d2, and sometimes free text. If no point is given, ask the user which one. Record the fork's topic as the ID plus a few words, such as `F2: zoom cap`, because the ID alone means nothing outside this conversation. When a few words would not say what the fork is about, use the ID plus one sentence. The fork's first message starts with the topic, so the user can see what the fork is about when they come back to it.
+The argument names the point, usually an ID from this conversation, such as F2 or B7d2, and sometimes free text. If no point is given, ask the user which one. Record the fork's topic as the ID plus a few words, such as `F2: zoom cap`, because the ID alone means nothing outside this conversation. When a few words would not say what the fork is about, use the ID plus one sentence. The fork's prompt starts with the topic, and its first reply restates it, so the user can see what the fork is about when they come back to it.
 
 ## Brief
 
@@ -30,7 +30,7 @@ Number the brief's items afresh, so the fork starts with short IDs, in the schem
 
 Pass it on standard input to [agent-joins.sh](scripts/agent-joins.sh) `spawn TOPIC` without showing it to the user or asking for approval.
 
-The user never sees the brief, so the script tells the fork to introduce its items. The fork's first message, after the topic, lists the brief's items with their IDs, each with a few words on what it is, before it discusses anything. After that, the first time the fork discusses one of the brief's items, it introduces it as the user's rules for IDs say for new items, or in a few words on what it is without such rules.
+The user never sees the brief, so the script tells the fork to introduce its items. The fork's first reply, after it restates the topic, lists the brief's items with their IDs, each with a few words on what it is, before it discusses anything. After that, the first time the fork discusses one of the brief's items, it introduces it as the user's rules for IDs say for new items, or in a few words on what it is without such rules.
 
 ## After spawning
 
