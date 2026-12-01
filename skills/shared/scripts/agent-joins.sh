@@ -222,7 +222,9 @@ cmd_yield() {
   (($# == 0)) || usage
   if [[ -z $me || ${parent[$me]} == - ]]; then
     [[ -z $tab_fork ]] ||
-      die "This session is not $tab_fork, the fork opened in this tab: its session ID differs from the one recorded for that fork. Reopen that fork with claude --resume ${session[$tab_fork]} and yield there."
+      die "This session is not $tab_fork, the fork opened in this tab: its session ID is missing or differs from the one recorded for that fork. Reopen that fork with claude --resume ${session[$tab_fork]} and yield there."
+    [[ -z $me ]] ||
+      die "This session is not a fork opened by spawn: it is $me, a main session."
     die 'This session is not a fork opened by spawn (AGENT_FORK_NAME is not set, and its session ID is not recorded for a fork).'
   fi
   local body

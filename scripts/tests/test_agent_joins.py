@@ -72,17 +72,19 @@ class AgentJoinsTests(unittest.TestCase):
         result = self.run_script('yield', session_id='main-id', fork_name='Claude-1',
                                  stdin='A note.\n')
         self.assertEqual(result.returncode, 1)
-        self.assertIn('not a fork opened by spawn', result.stderr)
+        self.assertIn('not a fork opened by spawn: it is Claude, a main session.',
+                      result.stderr)
         self.assertFalse((self.state / 'notes/Claude-1.md').exists())
-        self.assertNotIn('\tmain-id\t',
-                         (self.state / 'forks.tsv').read_text().splitlines()[1])
+        rows = {line.split('\t')[0]: line.split('\t') for line in
+                (self.state / 'forks.tsv').read_text().splitlines()}
+        self.assertEqual(rows['Claude-1'][2], '-')
 
     def test_session_without_an_id_in_a_fork_tab_cannot_yield_as_the_fork(self):
         result = self.run_script('yield', session_id='', fork_name='Claude-1',
                                  stdin='A note.\n')
         self.assertEqual(result.returncode, 1)
-        self.assertIn('This session is not Claude-1, the fork opened in this tab',
-                      result.stderr)
+        self.assertIn('This session is not Claude-1, the fork opened in this tab: '
+                      'its session ID is missing or differs', result.stderr)
 
     def test_later_session_in_a_fork_tab_does_not_collect_as_the_fork(self):
         self.add_forks(['Claude-1-1', 'Claude-1', 'grand-id', 'Deep', CREATED, '0', '-'])
