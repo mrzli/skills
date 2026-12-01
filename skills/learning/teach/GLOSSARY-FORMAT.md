@@ -30,6 +30,6 @@ _Avoid_: Effort score, intensity rating
 - **Choose one term per concept.** When several words exist for the same concept, pick the best one and list the rest as aliases to avoid.
 - **Keep definitions tight.** Use one or two sentences to define what the term means, rather than describing its effects or giving instructions.
 - **Use the glossary's own terms.** Prefer established terms everywhere, including when defining other concepts.
-- **Group under subheadings** within `## Terms` when natural clusters emerge (e.g. `### Anatomy`, `### Programming`). A flat list is fine when terms cohere.
+- **Group under subheadings** within `## Terms` when natural clusters emerge, such as `### Anatomy` and `### Programming`. A flat list is fine when terms cohere.
 - **Flag ambiguities explicitly.** If a term is used loosely in the wider field, note the resolution: "In this workspace, 'set' always means a working set; warm-ups are tracked separately."
 - **Revise as understanding deepens.** A definition the user wrote in week one may be wrong by week six. Update in place. Do not leave stale entries.
