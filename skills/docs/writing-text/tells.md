@@ -17,7 +17,7 @@ Patterns that make text read as generated. Remove each one found, preserving mea
 - Forced contrasts, such as "not X, but Y" where nobody suggested X. State Y directly.
 - Forced groups of three. Use the natural number of items.
 - False ranges: "from X to Y" where X and Y are not on one scale.
-- Colons used as mid-sentence connectors. Colons belong before a list or an example.
+- Colons used as mid-sentence connectors. Colons belong before a list or an example, and after a label in a definition list.
 - Passive voice that hides who acts. Name the actor unless it is unknown or irrelevant.
 - Pronouns with unclear referents. Each "it", "they", or "this" should point at one obvious noun. Repeat the noun when in doubt.
 - Figurative phrasing and personified code, such as "the plan holds it" or "the value rides along". Say what happens literally.
