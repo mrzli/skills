@@ -28,7 +28,7 @@ Eight skills load only when you call them by name, such as `/spawn` in Claude Co
 
 I talk to the agent in one main session, mostly by voice dictation. My [global agent instructions](https://github.com/mrzli/archon/blob/master/data/home/.codex/AGENTS.md), kept in my workstation setup [Archon](https://github.com/mrzli/archon), give every question, option, and work item an ID, such as F2 or B7d2, so I can answer or approve each one briefly.
 
-- **Discussion and implementation run side by side.** Once I have agreed to items and ask for them to be implemented, [queue-work](skills/engineering/workflow/queue-work/SKILL.md) hands them to background agents, and the discussion moves on to the next items.
+- **Discussion and implementation run side by side.** Every implementation request, one change or many, goes through [queue-work](skills/engineering/workflow/queue-work/SKILL.md), which hands it to background agents, and the discussion moves on to the next items. I get the work done in the foreground only when I name [implement](skills/engineering/delivery/implement/SKILL.md) or ask for it here and now.
 - **A point that needs a longer discussion gets its own session,** so it doesn't crowd the main session. See [Forks](#forks).
 - **After a break,** [warmup](skills/conversation/warmup/SKILL.md) says where the work stopped and suggests a few small steps to get back into it. It reads Claude Code and Codex session files from their default locations.
 - **Work that belongs in another repository goes there as a handoff.** When a discussion in one repository settles a change that belongs in another, [handoff](skills/conversation/handoff/SKILL.md) writes a document describing the change and gives me its path. I paste the path to an agent working in that repository. For example, a new rule for my global instructions agreed while working on another project goes to Archon this way.
@@ -103,7 +103,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 
 | Skill | Description |
 | --- | --- |
-| [implement](skills/engineering/delivery/implement/SKILL.md) | Build a scoped code change, verify it, and resolve review findings. |
+| [implement](skills/engineering/delivery/implement/SKILL.md) | Build a scoped code change, verify it, and resolve review findings. Other skills and background agents run it, or I do, when I name it or ask for the work here and now. |
 | [review-code](skills/engineering/delivery/review-code/SKILL.md) | Review a change against intended behavior, project conventions, and safety, with actionable findings graded by severity. |
 | [fix-bug](skills/engineering/delivery/fix-bug/SKILL.md) | Diagnose a failure, repair its cause, and verify the fix. |
 | [optimize](skills/engineering/delivery/optimize/SKILL.md) | Improve a measured performance metric through keep-or-revert attempts. |
@@ -120,7 +120,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 
 | Skill | Description |
 | --- | --- |
-| [queue-work](skills/engineering/workflow/queue-work/SKILL.md) | Keep discussing upcoming work items while background agents implement the agreed ones in parallel, in dependency order. |
+| [queue-work](skills/engineering/workflow/queue-work/SKILL.md) | Implement requested work in background agents, one change or many, in dependency order, while I keep discussing the next items. |
 | [guide](skills/engineering/workflow/guide/SKILL.md) | Choose the next activity or skill from the user's situation, with a concrete example invocation. |
 | [improve-workflow](skills/engineering/workflow/improve-workflow/SKILL.md) | Improve the development process using evidence from completed work. |
 | [maintain-skills](skills/engineering/workflow/maintain-skills/SKILL.md) | Review the skill collection and external sources for useful additions, improvements, consolidation, or retirement, or read all its text in depth. |

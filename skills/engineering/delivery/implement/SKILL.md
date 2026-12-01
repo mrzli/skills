@@ -1,19 +1,19 @@
 ---
 name: implement
-description: Build and verify one scoped code change that the user waits on. Not for agreed items in an ongoing discussion, several agreed items, or a backlog, which belong to queue-work. Use for a one-off request, one specification or task, or a handoff with one change that the user passed in to be done.
+description: Build and verify one scoped code change. Use only when another skill runs it, such as queue-work, fix-bug, refactor, or optimize, when a background agent uses it for the work it was assigned, or when the user names implement or asks for the work to be done here and now, in the main conversation. Every other implementation request from the user, including a single change, a one-off request, a passed-in handoff, or a quick fix, belongs to queue-work.
 ---
 
 Deliver the requested change with verification evidence. A clear request is enough. A separate specification or ticket is optional.
 
 ## Check the fit
 
-Before any other step, check whether `queue-work` fits instead. It fits when the user agreed to items proposed in an ongoing discussion, agreed to several items, or asked to work through a backlog, whether directly or through a handoff. If it fits, stop, tell the user in one line that `queue-work` fits, and switch to it. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
+Before any other step, check why `implement` runs. Continue only in these cases:
 
-Continue in these cases, even when the check above also matches:
+- Another skill runs it for work it already assigned, such as a `queue-work` item, a `refactor`, a `fix-bug` repair, or an `optimize` change.
+- You are a background agent, and `implement` is the skill for the work you were assigned.
+- The user named `implement`, or asked for the work to be done here and now, in the main conversation.
 
-- The user asks for one change now and waits for it, such as a one-off request in the middle of a discussion or a handoff with one change that the user passed in to be done. Agreeing to an item proposed in the discussion is not such a request, even for a single item.
-- The user named `implement`.
-- Another skill runs `implement` for work it already assigned, such as a `queue-work` item, a `refactor`, or a `fix-bug` repair.
+Otherwise, stop, tell the user in one line that `queue-work` fits, and switch to it. This holds for every implementation request from the user in the main conversation, including a single change, a one-off request, a passed-in handoff, and a quick fix, however small the work seems. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
 
 ## Establish scope
 

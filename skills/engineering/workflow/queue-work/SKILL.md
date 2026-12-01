@@ -1,10 +1,10 @@
 ---
 name: queue-work
-description: Keep discussing upcoming work items with the user while background agents implement the agreed ones in parallel, in dependency order. Use by default to implement agreed items during an ongoing discussion, and when the user asks to work through several agreed items or a whole backlog, queue work, or do it in the background.
+description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main conversation, including a single change, a one-off request, a passed-in handoff, a quick fix, agreed items in an ongoing discussion, several items, or a whole backlog. Not when the user names implement or asks for the work to be done here and now.
 argument-hint: "[N]"
 ---
 
-Let the user keep deciding the next work items while the items already agreed are implemented in the background. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
+Implement the user's requested work in background agents, so the user does not wait for it and can keep deciding the next work items. This is the default for every implementation request in the main conversation, including a single change, a one-off request, a passed-in handoff, and a quick fix, however small the work seems. The one exception is when the user names `implement` or asks for the work to be done here and now, in the main conversation. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
 
 Run up to N ready items at once, or 8 when N is not given. The user can change N during the session.
 
@@ -28,7 +28,7 @@ Add an item only when the user has agreed to it, as the user's rules for approva
 
 ## Run a batch
 
-Start a batch only when the user asks to implement or queue agreed items, such as "queue this" or "do the next three agreed items", or when `collect` brings in agreed items marked `now`. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts.
+Start a batch only when the user asks to implement or queue agreed items, such as "queue this" or "do the next three agreed items", when the user hands over work to be done, such as a single change or a handoff passed in to be done, or when `collect` brings in agreed items marked `now`. A request or handoff outside a discussion counts as agreement to its items, so queue each change it names and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts.
 
 Give each item its own background agent with a fresh context, not one that copies this conversation, unless it is a small change that goes to a fork, as below. Start it from the tip of the user's branch, with its own worktree and build directory when the tools allow. When the project documents how to seed a new worktree's build directory, such as by copying the main checkout's, seed it that way, or tell the agent to, before its first build. Otherwise the build starts empty. A chain of dependent items may go to one agent in order.
 

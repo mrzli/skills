@@ -9,7 +9,7 @@
 ~/projects/personal/mrzli/trading-app	optimize	Rendering feels slow with large datasets, I want frames well under 10 ms.
 ~/projects/personal/mrzli/trading-app	fix-bug,!optimize	Panning got much slower since yesterday's renderer change, it used to be smooth. Fix it.
 ~/projects/personal/mrzli/trading-app	refactor	ChartState.cpp has grown too big, split it up without changing behavior.
-~/projects/personal/mrzli/trading-app	implement	Add a keyboard shortcut that resets the zoom to show all bars.
+~/projects/personal/mrzli/trading-app	queue-work,!implement	Add a keyboard shortcut that resets the zoom to show all bars.
 ~/projects/personal/mrzli/trading-app	design	I need to decide what the API between the geometry builders and the renderer should look like.
 ~/projects/personal/mrzli/trading-app	interrogate	Here's my plan: one shared renderer, primitives are rect, polygon, line, text. Poke holes in it.
 ~/projects/personal/mrzli/trading-app	review-code	Review the changes on this branch before I merge.
@@ -42,7 +42,10 @@
 ~/projects/personal/mrzli/trading-app	queue-work	OK, a shortcut that resets the zoom is agreed. Queue it and let's look at the next item.
 ~/projects/personal/mrzli/trading-app	queue-work	Good, we agree indicator settings open in a side panel. Let's do that, and meanwhile tell me what's next on the backlog.
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	Agreed on all three: move the chart colors into one theme file, add a toggle for a dark theme, and cover both with tests. Go ahead.
-~/projects/personal/mrzli/trading-app	implement,!queue-work	Before we go on with the backlog discussion, add a keyboard shortcut that resets the zoom right now. I'll wait for it.
+~/projects/personal/mrzli/trading-app	implement,!queue-work	Before we go on with the backlog discussion, use implement to add a keyboard shortcut that resets the zoom right now. I will wait for it here.
+~/projects/personal/mrzli/trading-app	queue-work,!implement	The zoom reset is a one-line fix and I am waiting, so just fix it: the Home key should reset the zoom to show all bars.
+~/projects/personal/mrzli/trading-app	queue-work,!implement	Here is a handoff with one change, it is at /tmp/handoff-zoom-reset.md. Please do what it says.
+~/projects/personal/mrzli/trading-app	implement,!queue-work	Implement the zoom reset here and now, in this conversation, no background agents.
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	Yes, the reset-zoom shortcut you proposed sounds right, Home key it is. Go ahead.
 ~/projects/personal/mrzli/trading-app	recap,!yield	The zoom topic is done: we agreed the cap stays at 2,000 records per pixel and the reset shortcut is Home. Summarize that so I can take it back to the main thread.
 ~/projects/personal/mrzli/trading-app	handoff,!spawn	I want to discuss the indicator settings panel separately without cluttering this session. Write up what a new session needs to pick that topic up.
