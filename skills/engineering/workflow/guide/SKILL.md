@@ -24,7 +24,7 @@ Use the map below as a starting point. Read the recommended skill before describ
 | Reduce a measured performance cost, such as latency or frame time | `optimize` |
 | Improve selected code structure while preserving behavior | `refactor` |
 | Implement any requested change, one or many, in the background while the discussion continues | `queue-work` |
-| Find structural problems worth addressing in existing code | `review-architecture` |
+| Find structural problems worth addressing in existing code, or code worth sharing with other projects | `review-architecture` |
 | Improve the development process after observed friction | `improve-workflow` |
 | Review the skill collection or compare it with external skill repositories | `maintain-skills` |
 | Name or define a project concept so it is used consistently | `glossary` |

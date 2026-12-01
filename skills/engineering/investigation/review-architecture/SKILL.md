@@ -1,13 +1,13 @@
 ---
 name: review-architecture
-description: Assess an existing codebase's structure against the project's and the user's architecture rules and identify evidence-backed improvement opportunities. Use for a periodic structural review, architectural friction, coupling, unclear responsibilities, code that breaks the project's rules, misleading central names, or difficulty changing and testing a subsystem, rather than review of one diff.
+description: Assess an existing codebase's structure against the project's and the user's architecture rules and identify evidence-backed improvement opportunities. Use for a periodic structural review, architectural friction, coupling, unclear responsibilities, code that breaks the project's rules, misleading central names, difficulty changing and testing a subsystem, or code and concepts shared with the user's other projects that might move into a shared library, rather than review of one diff.
 ---
 
 Produce a scoped assessment, a summary of the modules in scope, and prioritized recommendations. The summary and the rule check let a reader who has not read the code judge its structure. Architecture review identifies worthwhile work. It does not automatically redesign or refactor the codebase.
 
 ## Select the scope
 
-Use the subsystem, concern, or pain point named by the user. If none is given, inspect project purpose, recent change history, and recurring maintenance problems to choose a useful starting area. State the scope and widen it only when necessary to understand dependencies.
+Use the subsystem, concern, or pain point named by the user. If none is given, inspect project purpose, recent change history, and recurring maintenance problems to choose a useful starting area. State the scope and widen it only when necessary to understand dependencies. When the user asks what the project shares with their other projects, or what to extract into a shared library, also follow "Review across repositories".
 
 Read project instructions, terminology, relevant architectural decisions, and the code itself. Collect the architecture rules from the project's `AGENTS.md` files, its architecture or conventions documents, and the user's rules for code design, such as rules about mutability, global state, or which modules may depend on a framework. Trace representative flows across interfaces, state ownership, persistence, and external dependencies. Use diagrams only when they clarify relationships better than prose.
 
@@ -32,6 +32,23 @@ Ground each concern in specific files, call paths, examples, or historical chang
 Evaluate proposed improvements against the system's actual scale, constraints, and maintenance needs. Prefer concentrating related behavior and simplifying interfaces over adding layers by default. Weigh migration cost as the user's rules for recommendations and designs say. Without such rules, weigh one-off migration work far below the lasting benefit. Include the option of retaining the current structure when the benefit does not justify the migration.
 
 Respect existing decisions and explain why new evidence warrants revisiting one. Investigate uncertain performance or operational claims rather than attributing them to architecture without evidence. Separate observed problems from speculative future concerns.
+
+## Review across repositories
+
+In this scope, the review runs from the current project, the anchor, and looks outward. It finds the user's other projects and looks for code and concepts the anchor shares with them, such as duplicated helpers, parallel types, or the same integration written twice.
+
+Search the folder that contains the anchor's repository by default. Search more widely, or in other roots, when the user asks. Before searching, tell the user which roots you will search, so they can widen or narrow the search.
+
+For each candidate, give evidence from both repositories: the files, types, or call paths in each, and how they differ. Code that looks alike but serves a different role in each project is not a shared concept. Summarize the modules that hold each candidate, in every repository involved, as "Summarize the modules" describes.
+
+For each worthwhile candidate, recommend:
+
+- Whether extraction is worth it at all, including the option of retaining the current structure.
+- What goes into the shared library.
+- Where it lives: one of the existing projects, or a new project or library created to hold it.
+- How the projects depend on it, such as through a package registry, a Git dependency, or a shared workspace.
+
+Leave the detailed design of a library to the `design` skill as the next step. Recommend each change to another repository as a handoff, as the user's rules for other repositories say. Without such rules, describe the change each other repository needs in the report.
 
 ## Recommend next steps
 

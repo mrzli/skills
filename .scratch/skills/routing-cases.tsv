@@ -82,3 +82,6 @@
 ~/projects/personal/mrzli/trading-app	guide,tidy-docs,glossary	I am not sure where to start. The docs and the names of things in this project have drifted, and I want them consistent again.
 ~/projects/personal/mrzli/trading-app	queue-work,!fix-bug	The zoom crash comes from the missing bounds check in the chart's zoom function: it reads past the last bar. Add the check so the view stops at the last bar.
 ~/projects/personal/mrzli/trading-app	fix-bug,!queue-work	The zoom jump is probably caused by the clamp in ChartState.cpp, fix it.
+~/projects/personal/mrzli/trading-app	review-architecture	I suspect this app and my other projects next to it have written the same helpers and types more than once. Look across them and tell me what they share.
+~/projects/personal/mrzli/flashcards-be	review-architecture	Should some of this backend's code go into a shared library that my other projects can use? Tell me what is worth extracting and where it should live.
+~/projects/personal/mrzli/trading-app	design,!review-architecture	We agreed to move the market data parsing that this app and trading-lab both have into a new shared library. Work out the library's interface and how both projects depend on it.
