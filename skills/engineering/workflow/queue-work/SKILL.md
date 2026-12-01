@@ -28,7 +28,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 - Its commits, once integrated.
 - Its times, on one line: when it started, when it was integrated, and the time between them. Record the implementer's run time and the integration's time separately when the tools report them, such as an agent's reported run time. These measured times are what later estimates of the remaining items are based on.
 - Its measurements, on one line: the implementer's model, its restarts, stalls, and takeovers by a more capable model before the review, the findings of its review by severity (blocking, major, minor, nit), how many fix rounds they took and whether a fix escalated to the most capable model, whether the implementer's first run of the required checks passed, and the implementer's cost or tokens when the tools report them. Across many items, these show which tier holds up for which kind of work. The review's findings alone miss most of a cheaper model's failures.
-- Its source ID, when it came from a fork's note through `collect`, such as `Claude-1/A1a`.
+- Its source ID, when it came from a fork's note through `collect`, in the full form `collect` records, such as `1a2b3c4d/Claude-1/A1a`.
 
 Make an item depend on an earlier item that is not yet integrated when it builds on that item's result, when their footprints overlap, or when either changes something many files rely on, such as a specification, a shared interface, or the build configuration. When unsure, add the dependency. An item is ready when the user has agreed to it and its dependencies are integrated. Update the dependencies whenever an item is added or changed.
 
