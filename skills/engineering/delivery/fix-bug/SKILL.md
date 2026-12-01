@@ -1,6 +1,6 @@
 ---
 name: fix-bug
-description: Diagnose unexpected software behavior, repair its cause, and verify the fix. Use for a reported failure or regression when the user wants it fixed, rather than only investigated. A fix already agreed in an ongoing discussion belongs to queue-work.
+description: Diagnose unexpected software behavior, repair its cause, and verify the fix. Use for a reported failure or regression whose cause still needs diagnosis, when the user wants it fixed, rather than only investigated. A fix whose cause the user or report already states, or one already agreed in an ongoing discussion, belongs to queue-work.
 ---
 
 Carry the reported problem through diagnosis, repair, verification, and review. A request for diagnosis only belongs to `investigate`. When the work is a queued item that carries a diagnosis, confirm it with the reproduction and continue at "Repair and verify".

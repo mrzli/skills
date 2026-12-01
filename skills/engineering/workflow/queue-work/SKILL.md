@@ -1,6 +1,6 @@
 ---
 name: queue-work
-description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change with a known cause and no diagnosis needed, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
+description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change or bug fix whose cause is already known and needs no diagnosis, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
 argument-hint: "[N]"
 ---
 
