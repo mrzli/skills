@@ -37,9 +37,9 @@ Respect existing decisions and explain why new evidence warrants revisiting one.
 
 By default, the review runs from the current project, the anchor, and looks outward. It finds the user's other projects and looks for code and concepts the anchor shares with them, such as duplicated helpers, parallel types, or the same integration written twice.
 
-When the user explicitly asks for the whole workspace, such as "review the architecture across all my projects", the review no longer centers on the current project. It covers all of the user's projects in the search roots with the same steps. It finds overlaps between any of the projects, not only those the current project shares, and recommends which shared libraries the projects should have, including new ones. Without such a request, run the anchored review.
+When the user explicitly asks for the whole workspace, such as "review the architecture across all my projects", the review no longer centers on the current project. It covers all of the user's projects in the search roots described below, with the same steps. It finds overlaps between any of the projects, not only those the current project shares, and recommends which shared libraries the projects should have, including new ones. Without such a request, run the anchored review.
 
-Search the folder that contains the anchor's repository by default. Search more widely, or in other roots, when the user asks. Before searching, tell the user which roots you will search, so they can widen or narrow the search. Skip repositories in those roots that are not the user's own projects, such as clones of third-party code.
+In both scopes, search the folder that contains the current project's repository by default. Search more widely, or in other roots, when the user asks. Before searching, tell the user which roots you will search, so they can widen or narrow the search. Skip repositories in those roots that are not the user's own projects, such as clones of third-party code.
 
 For each candidate, give evidence from each repository that holds it: the files, types, or call paths in each, and how they differ. Code that looks alike but serves a different role in each project is not a shared concept. Summarize the modules that hold each candidate, in every repository involved, as "Summarize the modules" describes.
 
