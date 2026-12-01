@@ -17,7 +17,10 @@ Write the note in Markdown, kept short. Refer to items by the parent's IDs throu
 - Handoffs needed: for each handoff to another repository that the user asked for or the work called for in this fork, the target repository's path and the change it should ask for, with the exact names, values, and choices the main session needs to write it without the conversation. Do not write the handoff itself, as `spawn` says for forks. Give each a source ID and keep it unchanged, as for agreed items.
 - What is still open.
 
-When this fork has collected notes from sessions below it, carry their agreed items and needed handoffs into this note with their source IDs unchanged, so they reach the main session.
+Do not copy items from the notes this fork collected from sessions below it. The main session reads those notes directly, and each note is kept until every session above its fork has collected its latest version. A copy would also go stale when its fork changes the item later. Carry only what the user changed here:
+
+- A changed agreed item or needed handoff: give it a source ID of this fork, as for an item new here, and name the source ID it replaces, such as `Claude-1/C2 (replaces Claude-1-1/A1a)`. When the user dropped the item, say so in the replacing item.
+- A changed durable decision: list it among this fork's decisions and name the fork whose decision it replaces.
 
 Use the argument, if given, to focus the decisions and open points. Always keep every agreed item and needed handoff.
 

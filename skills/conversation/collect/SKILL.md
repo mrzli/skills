@@ -41,7 +41,7 @@ In the main session, implement the items marked `now` through `queue-work` witho
 - Only in history, with the same decision but now marked `backlog`: ask about it in one line, since a dropped item may need adding again. Also ask in one line when history does not show whether it was integrated or dropped, for the same reason.
 - Only in history, with a changed decision: add it as a new item.
 
-Also check the other way. When an item in the backlog, or in the queue and not yet started, has a source ID from this note's fork but is missing from the note, ask about it in one line, since the user may have dropped it. Judge only by the note of the fork named in the source ID, because a parent's note may not yet carry its child's items.
+Also check the other way. When an item in the backlog, or in the queue and not yet started, has a source ID from this note's fork but is missing from the note, ask about it in one line, since the user may have dropped it. Judge only by the note of the fork named in the source ID, because other forks' notes do not carry its items.
 
 Start each queued item once it is ready.
 
@@ -55,9 +55,19 @@ Every yield repeats the fork's whole picture, so check the latest file for that 
 - A file that asks for the same change: skip it.
 - A file that asks for a different change: write a new file with the next free number added, such as `handoff-archon-from-trading-app-1a2b3c4d-Claude-2-A1b-2.md`, because a session in the other repository may already have used the old one. Say in its line that it changed.
 
+## Replaced items
+
+Take each item's decision only from the note of the fork named in its source ID. A copy of the item in another fork's note never overrides it. A fork that changes an item from a note below it gives the change a source ID of its own and names the one it replaces, such as `Claude-1/C2 (replaces Claude-1-1/A1a)`. Handle a replacing item after the other items collected in the same run, because the item it replaces may arrive in one of them:
+
+- An agreed item: handle it as a changed decision or mark of the replaced item, found by the replaced source ID as "Agreed items" says. Keep both source IDs beside its ID, such as `G3 (Claude-1/C2, replaces Claude-1-1/A1a)`, so later notes from either fork find it. When it drops the item, remove the item from the backlog or the queue if not yet started. Ask in one line when it already started, was integrated, or is found only in history.
+- A handoff: check and number its files by the replaced source ID, as "Handoffs" says.
+- A durable decision that names the decision it replaces: record the newer one.
+
+In later notes from the replaced item's own fork, skip that item while it matches that fork's earlier note. When it changed there, or you cannot tell, ask in one line which decision applies. For the check on items missing from a note, judge an item that has both source IDs by the replacing fork's note.
+
 ## In a fork
 
-Implement nothing, write no handoffs, and record nothing in the checkout, as `spawn` says for forks. Carry the agreed items, needed handoffs, and durable decisions into the next note this fork writes with the `yield` skill.
+Implement nothing, write no handoffs, and record nothing in the checkout, as `spawn` says for forks. Do not repeat collected items in this fork's next note. Carry only the agreed items, needed handoffs, and durable decisions the user changes here, as the `yield` skill says.
 
 ## Inactive trees
 
