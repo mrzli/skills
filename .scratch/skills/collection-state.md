@@ -4,7 +4,7 @@ Where the collection stands, for the next `maintain-skills` review. Keep only wh
 
 ## Last in-depth text review
 
-2026-11-24, [text review](2026-11-24-text-review.md), against archon `7e18c57` and the skills at master `eec50c6`. All its items are decided and applied. The latest in-depth review in progress is the [2026-12-01 text review](2026-12-01-text-review.md). Recommend the next one when the global rules or many skills have changed substantially since then.
+2026-12-01, [text review](2026-12-01-text-review.md), against archon `33ee589` and the skills at master `c886153`. All its items are decided and applied. Recommend the next one when the global rules or many skills have changed substantially since then.
 
 ## Next review
 
