@@ -9,7 +9,7 @@ Deliver the requested change with verification evidence. A clear request is enou
 
 Before any other step, check why `implement` runs. Continue only in these cases:
 
-- Another skill delegates its execution to it for work it already assigned, such as a `queue-work` item, or a `fix-bug` repair or `refactor` execution that is already delegated or queued work. In the main session, `fix-bug` and `refactor` hand that work to `queue-work` instead.
+- Another skill delegates its execution to it for work it already assigned, such as a `queue-work` item, run by an implementer or in `queue-work`'s foreground fallback, or a `fix-bug` repair or `refactor` execution. `fix-bug` and `refactor` use `implement` for work that is already delegated or queued, and in the main session when the user named `implement` or asked for the work here and now. Otherwise, in the main session, they hand that work to `queue-work` instead.
 - You are an agent delegated the work, and `implement` is the skill for that work.
 - The user named `implement`, or asked for the work to be done here and now, in the main session. Waiting for the work, or calling it urgent, is not such a request by itself.
 
