@@ -36,6 +36,6 @@ The user never sees the brief, so the script tells the fork to introduce its ite
 
 The script names the fork after this session, such as `Claude-1` for the first fork of `Claude` and `Claude-1-1` for a fork of that, records it, and opens it in a new herdr or tmux tab. If it reports that the agent or terminal is unsupported, tell the user and stop.
 
-Treat spawning like a command. Write nothing to the user before it. When it succeeds, write one short confirmation line and nothing else, such as "Opened Claude-1: zoom cap". When it fails, report the failure. The user runs `yield` in the fork to pass its results up, and `collect` here or in any session above to take them in.
+Treat spawning like a command. Do not announce the step before running it. When it succeeds, write one short confirmation line and nothing else about the step, such as "Opened Claude-1: zoom cap". When it fails, report the failure. The user runs `yield` in the fork to pass its results up, and `collect` here or in any session above to take them in.
 
 Codex is not supported yet. The script starts each fork with a session ID it chooses, recognizes sessions by their session ID, and blocks file editing in forks with Claude Code's tool settings. It is not known whether Codex offers these.
