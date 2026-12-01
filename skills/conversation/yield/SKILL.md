@@ -26,4 +26,4 @@ Use the argument, if given, to focus the decisions and open points. Always keep 
 
 Pass the note on standard input to [agent-joins.sh](scripts/agent-joins.sh) `yield`. The script adds the fork's name, parent, session ID, and version. If it reports that this session is not a fork opened by `spawn`, tell the user and stop.
 
-Treat yielding like a command. Write nothing to the user before or after it, and report only a failure.
+Treat yielding like a command. Write nothing to the user before it. When it succeeds, write one short confirmation line and nothing else, such as "Saved note version 2". When it fails, report the failure.
