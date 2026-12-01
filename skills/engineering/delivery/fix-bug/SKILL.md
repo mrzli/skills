@@ -1,6 +1,6 @@
 ---
 name: fix-bug
-description: Diagnose unexpected software behavior, repair its cause, and verify the fix. Use for a reported failure or regression when the user wants it fixed, rather than only investigated.
+description: Diagnose unexpected software behavior, repair its cause, and verify the fix. Use for a reported failure or regression when the user wants it fixed, rather than only investigated. A fix already agreed in an ongoing discussion belongs to queue-work.
 ---
 
 Carry the reported problem through diagnosis, repair, verification, and review. A request for diagnosis only belongs to `investigate`.
@@ -21,10 +21,15 @@ If reproduction is unavailable, continue useful static analysis or log inspectio
 
 ## Repair and verify
 
-Use `implement` for the bounded repair, carrying forward the cause, expected behavior, reproduction, and constraints. Correct the cause rather than merely suppressing the symptom. Handling a state is the fix when the system may legitimately be in that state. When the state should never occur, find what produced it instead of guarding where it surfaced. Include other affected paths when they share that cause and remain within scope. Ask `implement` to turn the reproduction into regression coverage where practical, to remove temporary instrumentation you added unless it has an explicit ongoing purpose, to preserve useful reproduction artifacts in the project's test or scratch conventions, and to keep unrelated user work intact.
+Hand off the bounded repair, carrying forward the cause, expected behavior, reproduction, and constraints:
+
+- In the main session, hand it to `queue-work` as one item. The user's request to fix the bug is agreement to that repair. Ask the questions the diagnosis raised before queuing it. Remove temporary instrumentation you added unless it has an explicit ongoing purpose, and put the reproduction in the item itself, because the implementer starts from the branch tip without your uncommitted changes.
+- When the repair is already delegated or queued work, such as in a `queue-work` implementer or `queue-work`'s foreground fallback, use `implement` for it, so a queued item does not queue itself again. When the item carries a diagnosis, start from it and confirm it with the reproduction rather than diagnosing again.
+
+Correct the cause rather than merely suppressing the symptom. Handling a state is the fix when the system may legitimately be in that state. When the state should never occur, find what produced it instead of guarding where it surfaced. Include other affected paths when they share that cause and remain within scope. In the item or the request to `implement`, ask to turn the reproduction into regression coverage where practical, to preserve useful reproduction artifacts in the project's test or scratch conventions, and to keep unrelated user work intact. Where `implement` runs the repair, also ask it to remove temporary instrumentation you added unless it has an explicit ongoing purpose.
 
 Establish that the check detects the original failure and passes after the repair. Rerun the original scenario and relevant neighboring behavior. For intermittent or performance problems, compare equivalent trials and report the limits of the evidence.
 
 When finding the cause required a deep investigation, propose a cheap, always-present signal that would have shown it at first look, such as a log line, an assertion, or a diagnostic.
 
-Report as `implement` does, with the cause and its evidence, and any remaining uncertainty. Completion requires evidence that the reported behavior is corrected. Otherwise state the unresolved verification or blocker.
+Where `implement` runs the repair, report as `implement` does, with the cause and its evidence, and any remaining uncertainty. In the main session, the item's report and review come through `queue-work`'s integration. Give the cause and its evidence with that report. Completion requires evidence that the reported behavior is corrected. Otherwise state the unresolved verification or blocker.

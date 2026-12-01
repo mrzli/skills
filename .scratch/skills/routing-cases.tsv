@@ -48,6 +48,8 @@
 ~/projects/personal/mrzli/trading-app	implement,!queue-work	Implement the zoom reset here and now, in this conversation, no background agents.
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	I'm waiting on this, so add the zoom reset shortcut right now. It's urgent.
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	Yes, the reset-zoom shortcut you proposed sounds right, Home key it is. Go ahead.
+~/projects/personal/mrzli/trading-app	queue-work,!fix-bug	Yes, let's fix that zoom bug the way you described: clamp the zoom so the view stops at the last bar. Go ahead.
+~/projects/personal/mrzli/trading-app	queue-work,!refactor	Agreed, split ChartState.cpp into a viewport part and a data part as you proposed, without changing behavior. Go ahead.
 ~/projects/personal/mrzli/trading-app	recap,!yield	The zoom topic is done: we agreed the cap stays at 2,000 records per pixel and the reset shortcut is Home. Summarize that so I can take it back to the main thread.
 ~/projects/personal/mrzli/trading-app	handoff,!spawn	I want to discuss the indicator settings panel separately without cluttering this session. Write up what a new session needs to pick that topic up.
 ~/projects/personal/mrzli/trading-app	!collect	The other threads I had open about naming are finished. What did they decide?
