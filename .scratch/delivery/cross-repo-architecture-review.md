@@ -34,7 +34,7 @@
   - Model: fork of the main session, because it is a few lines in one unit with no open design question.
 - Footprint: review-architecture SKILL.md; possibly `.scratch/skills/collection-state.md`, `.scratch/skills/routing-cases.tsv`.
 - Depends on: 1, 2
-- Status: in progress
-- Commits:
-- Times:
-- Measurements:
+- Status: integrated
+- Commits: 6243c29, plus the review fix
+- Times: fork run 38s; review about 2 min; integrated 2026-12-01
+- Measurements: fork on the session model; no restarts; review (fresh Opus): 0 blocking, 0 major, 0 minor, 1 nit, applied as suggested; 107k tokens; tidy-docs grep found nothing else to change.
