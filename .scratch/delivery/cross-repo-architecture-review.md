@@ -27,3 +27,14 @@
 - Commits: b7cc666, 88f28d2, 5b4ee0b
 - Times: implementer run 1m 15s; integrated 2026-12-01
 - Measurements: Sonnet; no restarts or takeovers; first review (fresh Opus): 0 blocking, 1 major, 3 minor, 1 nit; implementer fixed the major on Sonnet instead of Opus, so the main session ran a second Opus review: 0 blocking, 0 major, 1 minor, 1 nit, both applied as suggested in 5b4ee0b; 67k tokens. Implementer skipped the repository-wide tidy-docs pass.
+
+## 3. No default search roots in review-architecture
+
+- Decision: In "Review across repositories" of `skills/engineering/investigation/review-architecture/SKILL.md`, remove the default search root (the folder containing the current project's repository), in both the anchored and the whole-workspace scope. The user names the roots explicitly, because the user's related projects usually do not live in the current project's parent folder. When the user has not named roots, ask for them when the user can answer; otherwise, such as in a background agent, stop and report that the roots are needed. This replaces the rule to state the roots before searching. Name the searched roots in the report's limitations instead (main session's choice). Keep the rule to skip third-party clones. Update routing cases or the trial row in `.scratch/skills/collection-state.md` if they mention the default root. Run tidy-docs and `bash scripts/sync-skills.sh` as AGENTS.md requires.
+  - Model: fork of the main session, because it is a few lines in one unit with no open design question.
+- Footprint: review-architecture SKILL.md; possibly `.scratch/skills/collection-state.md`, `.scratch/skills/routing-cases.tsv`.
+- Depends on: 1, 2
+- Status: in progress
+- Commits:
+- Times:
+- Measurements:
