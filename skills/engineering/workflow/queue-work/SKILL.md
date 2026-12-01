@@ -1,12 +1,12 @@
 ---
 name: queue-work
-description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change, a bug fix whose cause is already known, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
+description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change, a bug fix whose cause the user states as fact, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause is unknown or only guessed, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
 argument-hint: "[N]"
 ---
 
 Implement the user's requested work in background agents, so the user does not wait for it and can keep deciding the next work items, however small or urgent the work seems. The exceptions:
 
-- A direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. In the main session, each works out its diagnosis, plan, or target in the foreground, then hands its repair, execution, or attempts back here as one item.
+- A direct request to fix a reported failure whose cause is unknown or only guessed, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. In the main session, each works out its diagnosis, plan, or target in the foreground, then hands its repair, execution, or attempts back here as one item.
 - When the user names `implement` or asks for the work to be done here and now, in the main session, the work runs in the foreground. Waiting or urgency alone is not such a request.
 
 Agreed or queued bug fixes, refactorings, and performance items stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
@@ -20,7 +20,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 - Its number in the queue, as the user's rules for IDs say for plans. Without such rules, number items in the order they are added.
 - The agreed decision, with exact names, values, and choices, so an implementer can act without the conversation. It includes:
   - For a performance item, the metric, workload, stop condition, and frozen measurement command.
-  - For a repair, from `fix-bug` or from a bug report that states its cause, the cause, expected behavior, reproduction, and constraints.
+  - For a repair, from `fix-bug` or from a bug report that states its cause as fact, the cause, expected behavior, reproduction, and constraints.
   - For a refactoring from `refactor`, the observable contracts, preservation constraints, baseline checks, and the characterization coverage to write first.
 - Its footprint: the files and areas it is expected to touch, estimated from the decision and a search of the whole repository, including docs and comments, for the names and forms it changes.
 - The earlier items it depends on.
@@ -46,7 +46,7 @@ When the agent tool lets the caller choose a model, start each implementer on th
 
 - The cheapest tier, such as Haiku, for contained items, even across a few files, such as docs, tests, plain renames, a removal, or a change inside one or two units.
 - The middle tier, such as Sonnet, for work across several units that needs judgment at each place, such as a feature that spans several units, and for broad sweeps other than plain renames.
-- The most capable tier, such as Opus, for bugs, performance work, investigations, and items whose decision leaves design questions open. A repair handed over with its cause diagnosed and no design question open is tiered like other contained items, by the kind of work. Reviews, including that of such a repair, and the fixes of blocking or major findings also run on this tier, as below.
+- The most capable tier, such as Opus, for bugs, performance work, investigations, and items whose decision leaves design questions open. A repair whose cause `fix-bug` confirmed or the report states as fact, with no design question open, is tiered like other contained items, by the kind of work. Reviews, including that of such a repair, and the fixes of blocking or major findings also run on this tier, as below.
 
 Choose by the kind of work, not by the number of lines or files, since neither alone predicts where a cheaper model misses. Settling an item's design details with the user before queuing it, with the `design` skill when they need alternatives compared, so its decision leaves no design question open, lets it run on a cheaper tier. Note the model and the reason in the item's decision. The user may name a different model for an item. Note it in the decision too. A chain of items runs on the most capable tier any of its items needs. A fork runs on this session's model, which follows from sending the item to a fork, not from a model choice. The review model is the most capable model available, or this session's model when the tool offers no choice. Run each review of an implementer's commits on it, never on a cheaper implementer's model.
 
