@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build and verify one scoped code change. Use only when another skill runs it, such as queue-work, fix-bug, refactor, or optimize, when a background agent uses it for the work it was assigned, or when the user names implement or asks for the work to be done here and now, in the main conversation. Every other implementation request from the user, including a single change, a one-off request, a passed-in handoff, or a quick fix, belongs to queue-work.
+description: Build and verify one scoped code change. Use only for a queue-work item or a skill that delegates its execution to it, such as fix-bug or refactor, when an agent uses it for the work it was delegated, or when the user names implement or asks for the work to be done here and now, in the main session. Waiting or urgency alone is not such a request. Every other implementation request from the user, including a single change, a one-off request, a passed-in handoff, a quick fix, or a change the user waits on, belongs to queue-work.
 ---
 
 Deliver the requested change with verification evidence. A clear request is enough. A separate specification or ticket is optional.
@@ -9,11 +9,11 @@ Deliver the requested change with verification evidence. A clear request is enou
 
 Before any other step, check why `implement` runs. Continue only in these cases:
 
-- Another skill runs it for work it already assigned, such as a `queue-work` item, a `refactor`, a `fix-bug` repair, or an `optimize` change.
-- You are a background agent, and `implement` is the skill for the work you were assigned.
-- The user named `implement`, or asked for the work to be done here and now, in the main conversation.
+- Another skill delegates its execution to it for work it already assigned, such as a `queue-work` item, a `refactor`, or a `fix-bug` repair.
+- You are an agent delegated the work, and `implement` is the skill for that work.
+- The user named `implement`, or asked for the work to be done here and now, in the main session. Waiting for the work, or calling it urgent, is not such a request by itself.
 
-Otherwise, stop, tell the user in one line that `queue-work` fits, and switch to it. This holds for every implementation request from the user in the main conversation, including a single change, a one-off request, a passed-in handoff, and a quick fix, however small the work seems. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
+Otherwise, stop, tell the user in one line that `queue-work` fits, and switch to it. This holds for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a quick fix, and a change the user waits on, however small or urgent the work seems. Using `implement` earlier in the session, or a handoff that suggests it, does not settle the choice.
 
 ## Establish scope
 

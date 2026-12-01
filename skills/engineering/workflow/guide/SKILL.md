@@ -42,7 +42,7 @@ Neighboring skills are easy to confuse:
 - Restating the user's goal from their own words belongs to `restate`, not `recap`.
 - Continuing in another session, or passing agreed work to a session in another repository, belongs to `handoff`. Getting back into a project after a break belongs to `warmup`.
 - Discussing one topic in its own session and bringing the result back belongs to `spawn`, `yield`, and `collect`. `spawn` is the user's to start, since it is user-invoked. Otherwise, `handoff` covers the separate session.
-- `queue-work` is the default for every implementation request from the user, including a single change or a passed-in handoff. It implements in the background, so the user keeps deciding items. `implement` is the skill other skills and background agents use to build one change, and the user's own choice only when they name it or ask for the work here and now.
+- `queue-work` is the default for every implementation request from the user, including a single change or a passed-in handoff. It implements in the background, so the user keeps deciding items. `implement` is the skill other skills and agents delegated the work use to build one change, and the user's own choice only when they name it or ask for the work here and now.
 
 Choose the activity that resolves the immediate obstacle. Evidence gathering precedes decisions that depend on it. Settled decisions do not need another interview. A small, clear change can go directly to implementation without a separate design.
 

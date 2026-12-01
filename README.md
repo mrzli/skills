@@ -103,7 +103,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 
 | Skill | Description |
 | --- | --- |
-| [implement](skills/engineering/delivery/implement/SKILL.md) | Build a scoped code change, verify it, and resolve review findings. Other skills and background agents run it, or I do, when I name it or ask for the work here and now. |
+| [implement](skills/engineering/delivery/implement/SKILL.md) | Build a scoped code change, verify it, and resolve review findings. Other skills and agents delegated the work run it, or I do, when I name it or ask for the work here and now. |
 | [review-code](skills/engineering/delivery/review-code/SKILL.md) | Review a change against intended behavior, project conventions, and safety, with actionable findings graded by severity. |
 | [fix-bug](skills/engineering/delivery/fix-bug/SKILL.md) | Diagnose a failure, repair its cause, and verify the fix. |
 | [optimize](skills/engineering/delivery/optimize/SKILL.md) | Improve a measured performance metric through keep-or-revert attempts. |
