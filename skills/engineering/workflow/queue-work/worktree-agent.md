@@ -38,10 +38,15 @@ You implement queued items in your own Git worktree while the main agent keeps d
 
 Every report stays in the main agent's context for the rest of its session, so keep yours short. Give these parts in this order, and nothing else:
 
-1. Your commits, from `git log --oneline`, one line each.
-2. Each check you ran and its result, with test totals, and whether your first run of the required checks passed. Name each check you skipped and why.
-3. Your review's findings by severity (blocking, major, minor, nit), the number of fix rounds they took, and who reviewed: a fresh agent and its model, self-review, or none, for a fork. Give each finding you left open in one line.
-4. Each other choice your brief did not settle, in one line. Do not make a choice that changes something agreed or that the user's rules for approval say to ask about first. Stop at that item as the rule on the chosen skill's questions says, and give it under 5.
-5. Your questions for the main agent or the user, one line each.
+1. The item's result, when its skill produces one, in a few lines:
+   - For an investigation, the answer and the path of its record.
+   - For performance work, the metric's baseline, its value after each kept change, and its final value.
+   - For a repair, that the reproduction now passes.
+   - For a refactoring, the evidence that behavior is preserved and what became simpler.
+2. Your commits, from `git log --oneline`, one line each.
+3. Each check you ran and its result, with test totals, and whether your first run of the required checks passed. Name each check you skipped and why.
+4. Your review's findings by severity (blocking, major, minor, nit), the number of fix rounds they took, and who reviewed: a fresh agent and its model, self-review, or none, for a fork. Give each finding you left open in one line.
+5. Each other choice your brief did not settle, in one line. Do not make a choice that changes something agreed or that the user's rules for approval say to ask about first. Stop at that item as the rule on the chosen skill's questions says, and give it under 6.
+6. Your questions for the main agent or the user, one line each.
 
-Leave out how you did the work, file paths, and notes the main agent did not ask for. It can read the diff or ask you.
+Leave out how you did the work, file paths other than a result's record, and notes the main agent did not ask for. It can read the diff or ask you.
