@@ -55,7 +55,7 @@ Status: open. 2026-12-01: item 7 decided as recommended (optimize queues its att
 28. **`queue-work:7` holds about ten rules and repeats the description** (`writing-text`). Recommend: keep the purpose sentence, make the routing exceptions a short list.
 29. **`routing-test.sh -h` exits 2**, unlike `skill-usage.sh` and `finish-queue.sh`. Recommend: exit 0 for `-h`/`--help`, run `scripts/tests`.
 30. **Backlog 1's check on `design` is still open** (`.scratch/backlog.md:8`). `queue-work:46` names no skill for settling design. Recommend: name `design` there.
-31. **Finished text reviews kept only as history** (`2026-11-02-text-review.md`, `2026-11-09-text-review.md`). Recommend: drop the history pointers and remove both files.
+31. **Finished text reviews kept only as history** (the 2026-11-02 and 2026-11-09 text reviews). Recommend: drop the history pointers and remove both files.
 32. **`recap:36`, `:46` repeat the few-words ID rule after referring to it**. Recommend: drop the repetition.
 33. **`clarify:7` re-explains the last response when loaded implicitly for "what is X" with no argument**. Recommend: explain what the argument or request names, else the last response.
 34. **`teach`'s glossary format is unclear about who writes entries** (`GLOSSARY-FORMAT.md:3`, `:35`). Recommend: the agent records the user's own definition, corrected as needed.
