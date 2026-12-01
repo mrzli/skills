@@ -19,7 +19,7 @@ Write the note in Markdown, kept short. Refer to items by the parent's IDs throu
 
 Do not copy items from the notes this fork collected from sessions below it. The main session reads those notes directly, and each note is kept until every session above its fork has collected its latest version. A copy would also go stale when its fork changes the item later. Carry only what the user changed here:
 
-- A changed or dropped agreed item, or a changed needed handoff: give it a source ID of this fork, as for an item new here. Name the source ID it replaces and the version of the note that held it, as `collect` printed it, such as `Claude-1/C2 (replaces Claude-1-1/A1a, version 2)`. When that item already replaced others, name their source IDs too.
+- A changed or dropped agreed item, or a changed needed handoff: give it a source ID of this fork, as for an item new here. Name the source ID it replaces and the version of the note that held it, as `collect` printed it, such as `Claude-1/C2 (replaces Claude-1-1/A1a, version 2)`. When that item already replaced others, name their source IDs and versions too.
 - A changed durable decision: list it among this fork's decisions, and name the fork, the decision it replaces, and the version of that fork's note.
 
 Use the argument, if given, to focus the decisions and open points. Always keep every agreed item and needed handoff.

@@ -62,13 +62,13 @@ Take each item's decision only from the note of the fork named in its source ID.
 A fork that changes an item from a note below it gives the change its own source ID. It also names the source ID it replaces and the version of the note that held it, such as `Claude-1/C2 (replaces Claude-1-1/A1a, version 2)`. Handle a replacing item after the other items collected in the same run, because the item it replaces may arrive in one of them. Then compare its version with the latest version of the replaced fork's note that this session has collected, as the script's output shows or `<git common dir>/agent-joins/read/NAME.tsv` records for this session:
 
 - The same version: apply the replacement.
-  - An agreed item: handle it as a changed decision or mark of the replaced item, found by the replaced source ID as "Agreed items" says. Keep every source ID it replaces and the version beside its ID, such as `G3 (Claude-1/C2, replaces Claude-1-1/A1a v2)`, so later notes from each fork find it.
+  - An agreed item: handle it as a changed decision or mark of the replaced item, found by the replaced source ID as "Agreed items" says. Keep every source ID it replaces, each with its version, beside its ID, such as `G3 (Claude-1/D1, replaces Claude-1-1/C2 v3, Claude-1-1-1/A1a v1)`, so later notes from each fork find it.
   - An item marked `dropped`: remove the replaced item from the backlog, or from the queue if not yet started. Name every source ID it replaces and the version in the commit that removes it, so a later note from the replaced fork finds the drop in history. Ask in one line when it already started, was integrated, or is found only in history.
   - A handoff: check and number its files by the replaced source ID, as "Handoffs" says.
   - A durable decision: record the newer one.
 - An older version: the replaced fork changed its note after the replacing fork took it in. Ask in one line which decision applies.
 
-When a later note from the replaced fork still holds the replaced item or decision, skip it if it matches that fork's note at the replaced version, which is kept beside the item or in the commit that dropped it. Compare with that note where you still have it, such as in this conversation. When it changed, or you cannot tell, ask in one line which decision applies. For the check on items missing from a note, judge an item that replaces others by the replacing fork's note.
+When a later note from the replaced fork still holds the replaced item or decision, skip it if it matches that fork's note at the replaced version, which is kept beside the item or in the commit that dropped it. Compare with that note where you still have it, such as in this conversation. When it changed, or you cannot tell, ask in one line which decision applies. After the user answers either question, record the replaced fork's latest version beside the item. For the check on items missing from a note, judge an item that replaces others by the replacing fork's note.
 
 ## In a fork
 
