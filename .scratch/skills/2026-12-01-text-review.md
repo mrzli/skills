@@ -15,7 +15,7 @@ Items marked [archon] change the global rules and go to archon as a handoff. Eac
 
 ## Decisions
 
-Status: open. 2026-12-01: item 7 decided as recommended (optimize queues its attempt loop in the main session). The user approved the remaining recommendations without reading them, except items 1, 6, 13, 16, 45, and 46 to 48, which are still to be asked. Items 11, 17, 26, and 39 were held back for a check by the user, who then approved all four as recommended (item 39: restate only the changed part, and only after a correction that could be read more than one way).
+Status: open. 2026-12-01: item 7 decided as recommended (optimize queues its attempt loop in the main session). The user approved the remaining recommendations without reading them, except items 1, 6, 13, 16, 45, and 46 to 48, which are still to be asked. Items 11, 17, 26, and 39 were held back for a check by the user, who then approved all four as recommended (item 39: restate only the changed part, and only after a correction that could be read more than one way). Item 26 extended at review: a cause the user states as fact counts as known (routed to queue-work, tiered like a contained item); a cause stated as a guess goes to fix-bug for diagnosis. Item 1 decided as recommended (an item's decision comes only from the note of the fork named in its source ID).
 
 ## High
 
