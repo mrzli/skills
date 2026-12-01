@@ -7,6 +7,10 @@ disable-model-invocation: true
 
 Teach the topic over multiple sessions, preserving the user's learning state in a workspace.
 
+## One session, one lesson
+
+Each session produces one lesson, or one reference document when the user asks for it. Open it for the user, answer their follow-up questions, and write learning records as evidence appears. Then stop. Leave the next lesson to the next session.
+
 ## Teaching workspace
 
 Create a learning workspace in `.scratch/learn/<topic-slug>`, or resume the existing workspace for that topic. It stays in use while the course continues, so do not remove it as finished work.
@@ -73,7 +77,7 @@ If possible, open the lesson file for the user with a CLI command.
 
 ### Knowledge
 
-Gather knowledge from trusted resources first and track them in `RESOURCES.md`. Until it is well populated, focus on finding high-quality resources. Do not rely on what you remember from training.
+Gather knowledge from trusted resources first and track them in `RESOURCES.md`. Until it holds enough sources for the next lesson, focus on finding high-quality resources, then stop searching and write the lesson. Do not rely on what you remember from training.
 
 Link to external sources to support every claim in a lesson.
 
