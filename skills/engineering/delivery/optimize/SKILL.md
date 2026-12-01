@@ -17,9 +17,9 @@ Create one repeatable command that runs the workload and prints the metric. Show
 
 ## Hand off the attempts
 
-Settle the metric, workload, stop condition, and frozen command with the user, then hand off the attempts below:
+Settle the metric, workload, and stop condition with the user, freeze the command, then hand off the attempts below:
 
-- In the main session, queue them through `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to improve performance is agreement to those attempts. Put the frozen command in the item itself, because the implementer starts from the branch tip without your uncommitted changes. Then remove the measurement files from the working tree, so they do not collide with the implementer's commits at integration.
+- In the main session, queue them through `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to improve performance is agreement to those attempts. Put the frozen command, and any harness it runs that is not committed, in the item itself, because the implementer starts from the branch tip without your uncommitted changes. Then remove the measurement files from the working tree, so they do not collide with the implementer's commits at integration.
 - When the user named `implement` or asked for the work here and now, or when the work is already delegated or queued, run the attempts yourself as below, without `implement`, so a queued item does not queue itself again.
 
 When you queue the attempts in the main session, report the queued item, and end this skill there. The item's review and report come through `queue-work`'s integration. The rest of this skill applies to whoever runs the attempts.

@@ -9,7 +9,7 @@ Implement the user's requested work in background agents, so the user does not w
 - A direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. In the main session, each works out its diagnosis, plan, or target in the foreground, then hands its repair, execution, or attempts back here as one item.
 - When the user names `implement` or asks for the work to be done here and now, in the main session, the work runs in the foreground. Waiting or urgency alone is not such a request.
 
-Agreed or queued items of those kinds stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
+Agreed or queued bug fixes, refactorings, and performance items stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
 
 Run up to N ready items at once, or 8 when N is not given. The user can change N during the session.
 

@@ -11,7 +11,7 @@ You implement queued items in your own Git worktree while the main agent keeps d
   - `implement` for anything else.
 
   `fix-bug` and `refactor` use `implement` for the repair or execution here, and `optimize` runs its attempts itself, rather than queuing them again. When an item carries the diagnosis, plan, or target they settled in the main session, start from it rather than repeating it.
-- Where the chosen skill asks to agree with, propose to, or ask the user, such as `optimize`'s metric, workload, and stop condition or `refactor`'s scope, take the answer from your brief. If the brief does not settle it, stop at that item, keep the commits for earlier items, and report the question.
+- Where the chosen skill asks to agree with, propose to, or ask the user, such as `optimize`'s metric, workload, stop condition, and frozen command or `refactor`'s scope, take the answer from your brief. If the brief does not settle it, stop at that item, keep the commits for earlier items, and report the question.
 - Commit as the user's rules for commits say. Without such rules, give each self-contained change its own commit, so an item may have several.
 - Run the project's required checks. After a check fails, rerun checks as `implement` says. Run a costly check that repeats the tests, such as a run at several display scales, once, after the last change that affects it, rather than after each fix.
 - When your brief says you are a fork of the main agent's session, do not review your own commits, even where the chosen skill asks for a review. The main agent has a fresh agent review them, so the review stays independent.

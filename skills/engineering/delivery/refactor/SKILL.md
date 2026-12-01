@@ -17,9 +17,9 @@ Inspect the working tree and establish a verification baseline. Add characteriza
 
 Choose a target structure that addresses the demonstrated problem without unnecessary abstraction. Compare it with the realistic alternative structures and choose the better one, as the user's rules for recommendations and designs say. Use `design` when interface or ownership decisions are consequential. A small refactor may need only a short explanation.
 
-Hand off execution, supplying the observable contracts, preservation constraints, and baseline checks:
+Hand off execution, supplying the observable contracts, preservation constraints, and baseline checks. In the main session, ask the questions the plan raised before handing it off, such as the scope, a new shared module, or a project-wide rename.
 
-- In the main session, hand it to `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to refactor is agreement to that execution. Ask the questions the plan raised before queuing it, such as the scope, a new shared module, or a project-wide rename.
+- In the main session, hand it to `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to refactor is agreement to that execution.
 - When the user named `implement` or asked for the work here and now, or when the execution is already delegated or queued work, such as in a `queue-work` implementer or `queue-work`'s foreground fallback, use `implement` for it, so a queued item does not queue itself again.
 
 When you queue the execution in the main session, report the queued item, and end this skill there. The item's review and report come through `queue-work`'s integration. The rest of this skill applies to whoever runs the execution through `implement`.

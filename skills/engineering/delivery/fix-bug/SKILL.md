@@ -19,11 +19,13 @@ Trace the failing path and form explanations with testable predictions. Use targ
 
 If reproduction is unavailable, continue useful static analysis or log inspection, but distinguish a suspected cause from a confirmed one. Identify the specific access, input, or evidence needed to verify it. Do not present a speculative edit as a proven repair or modify a live environment without authorization.
 
+When finding the cause required a deep investigation, propose a cheap, always-present signal that would have shown it at first look, such as a log line, an assertion, or a diagnostic.
+
 ## Repair and verify
 
-Hand off the bounded repair, carrying forward the cause, expected behavior, reproduction, and constraints. Ask to turn the reproduction into regression coverage where practical, to preserve useful reproduction artifacts in the project's test or scratch conventions, and to keep unrelated user work intact.
+Hand off the bounded repair, carrying forward the cause, expected behavior, reproduction, and constraints. Ask to turn the reproduction into regression coverage where practical, to preserve useful reproduction artifacts in the project's test or scratch conventions, and to keep unrelated user work intact. In the main session, ask the questions the diagnosis raised before handing it off.
 
-- In the main session, hand it to `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to fix the bug is agreement to that repair. Ask the questions the diagnosis raised before queuing it. Put the reproduction in the item itself, because the implementer starts from the branch tip without your uncommitted changes. Then remove the reproduction files from the working tree, and the temporary instrumentation you added unless it has an explicit ongoing purpose, so they do not collide with the implementer's commits at integration.
+- In the main session, hand it to `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to fix the bug is agreement to that repair. Put the reproduction in the item itself, because the implementer starts from the branch tip without your uncommitted changes. Then remove the reproduction files from the working tree, and the temporary instrumentation you added unless it has an explicit ongoing purpose, so they do not collide with the implementer's commits at integration.
 - When the user named `implement` or asked for the work here and now, or when the repair is already delegated or queued work, such as in a `queue-work` implementer or `queue-work`'s foreground fallback, use `implement` for it, so a queued item does not queue itself again. Also ask it to remove temporary instrumentation you added unless it has an explicit ongoing purpose.
 
 When you queue the repair in the main session, give the user the cause and its evidence, and end this skill there. The item's review and report come through `queue-work`'s integration. The rest of this skill applies to whoever runs the repair through `implement`.
@@ -31,7 +33,5 @@ When you queue the repair in the main session, give the user the cause and its e
 Correct the cause rather than merely suppressing the symptom. Handling a state is the fix when the system may legitimately be in that state. When the state should never occur, find what produced it instead of guarding where it surfaced. Include other affected paths when they share that cause and remain within scope.
 
 Establish that the check detects the original failure and passes after the repair. Rerun the original scenario and relevant neighboring behavior. For intermittent or performance problems, compare equivalent trials and report the limits of the evidence.
-
-When finding the cause required a deep investigation, propose a cheap, always-present signal that would have shown it at first look, such as a log line, an assertion, or a diagnostic.
 
 Where `implement` runs the repair, report as `implement` does, with the cause and its evidence, and any remaining uncertainty. Completion requires evidence that the reported behavior is corrected. Otherwise state the unresolved verification or blocker.
