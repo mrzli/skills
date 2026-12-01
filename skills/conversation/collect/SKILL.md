@@ -14,6 +14,8 @@ Give each collected item an ID in this session's scheme, as the user's rules for
 
 Fork names restart after a prune, so a note's source IDs are unique only within its tree. Wherever this session records a source ID, such as in the queue, the backlog, a commit, or a handoff's file name, put the tree's ID first, such as `1a2b3c4d/Claude-2/A1a`, and match recorded source IDs in that full form. In the conversation, the short form is enough, because all collected notes come from this tree.
 
+Entries recorded before source IDs carried the tree's ID have only the short form, so also look for that form. Treat such an entry as from this tree only when its date or context shows it, such as a commit since this tree started, and ask in one line when you cannot tell. When you update such an entry, record its full form.
+
 Keep the reply very short: one line per collected note, saying only what happened, then one sub-bullet per new ID that starts with the ID, such as:
 
 ```
@@ -32,7 +34,7 @@ If an agreed item or a needed handoff conflicts with a decision made in this ses
 
 A note's "Agreed to implement" items were approved by the user in the fork, and each has a source ID, such as `Claude-1/A1a`.
 
-In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '1a2b3c4d/Claude-2/A1a'`. Entries recorded before source IDs carried the tree's ID have only the short form, so also look for that form. Treat such an entry as a match only when its date or context shows it comes from this tree, such as a commit since this tree started, and ask in one line when you cannot tell. An item found only in history was integrated or dropped. Handle an item that replaces another, or one whose source ID another item replaced, as "Replaced items" says. Handle each other item by where it is found:
+In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '1a2b3c4d/Claude-2/A1a'`. An item found only in history was integrated or dropped. Handle an item that replaces another, or one whose source ID another item replaced, as "Replaced items" says. Handle each other item by where it is found:
 
 - In none of them, nor in history: add it to the queue or the backlog, as its mark says.
 - In the queue or the backlog with the same decision and mark: skip it.
@@ -49,7 +51,7 @@ Start each queued item once it is ready.
 
 ## Handoffs
 
-A note's "Handoffs needed" items each name a target repository and the change a handoff should ask for, and each has a source ID. In the main session, write each handoff with the `handoff` skill from its item, and give its path. Name the file as the `handoff` skill says, with the full source ID as its topic and `/` replaced by `-`, such as `handoff-archon-from-trading-app-1a2b3c4d-Claude-2-A1b.md`. The source repository keeps apart the files of repositories whose fork names repeat, and the tree's ID those of different trees.
+A note's "Handoffs needed" items each name a target repository and the change a handoff should ask for, and each has a source ID. In the main session, write each handoff with the `handoff` skill from its item, and give its path. Name the file as the `handoff` skill says, with the full source ID as its topic and `/` replaced by `-`, such as `handoff-archon-from-trading-app-1a2b3c4d-Claude-2-A1b.md`. The source repository's name keeps files from different repositories apart, and the tree's ID keeps files from different trees apart.
 
 Every yield repeats the fork's whole picture, so check the latest file for that source ID first. For a handoff that replaces another, or one whose source ID another handoff replaced, follow "Replaced items" first. The first file has no number and counts as 1, and the latest is the one with the highest number:
 
