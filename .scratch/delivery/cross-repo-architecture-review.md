@@ -23,7 +23,7 @@
   - Model: Sonnet, because it extends wording that item 1 settles, with no design question open.
 - Footprint: review-architecture SKILL.md; `.scratch/skills/routing-cases.tsv`; tidy-docs edits.
 - Depends on: 1
-- Status: integrated; repository-wide tidy-docs pass pending
+- Status: integrated; repository-wide tidy-docs pass found nothing to change
 - Commits: b7cc666, 88f28d2, 5b4ee0b
 - Times: implementer run 1m 15s; integrated 2026-12-01
 - Measurements: Sonnet; no restarts or takeovers; first review (fresh Opus): 0 blocking, 1 major, 3 minor, 1 nit; implementer fixed the major on Sonnet instead of Opus, so the main session ran a second Opus review: 0 blocking, 0 major, 1 minor, 1 nit, both applied as suggested in 5b4ee0b; 67k tokens. Implementer skipped the repository-wide tidy-docs pass.
