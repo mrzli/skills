@@ -13,4 +13,4 @@ Restate your understanding in your own words. Keep it concise, and distinguish a
 
 Then stop. Act on the restatement only after the user confirms or corrects it.
 
-After a correction, act on it right away when it is clear. When it could be read more than one way, restate only the changed part and wait for the user's OK again.
+After a correction, act on it right away when it is clear. When it could be read more than one way, restate only the changed part and wait for the user to confirm it again.

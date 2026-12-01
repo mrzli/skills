@@ -9,7 +9,7 @@ Teach the topic over multiple sessions, preserving the user's learning state in 
 
 ## One session, one lesson
 
-Each session produces one lesson, or one reference document when the user asks for it. Open it for the user, answer their follow-up questions, and write learning records as evidence appears. Then stop. Leave the next lesson to the next session.
+Each session produces one lesson, with any reference document it links to, or one reference document when the user asks for one. Open it for the user, answer their follow-up questions, and write learning records as evidence appears. Then stop. Leave the next lesson to the next session.
 
 ## Teaching workspace
 

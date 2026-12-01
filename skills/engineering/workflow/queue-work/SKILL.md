@@ -1,6 +1,6 @@
 ---
 name: queue-work
-description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change or bug fix whose cause is already known and needs no diagnosis, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
+description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change, a bug fix whose cause is already known, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
 argument-hint: "[N]"
 ---
 
@@ -20,7 +20,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 - Its number in the queue, as the user's rules for IDs say for plans. Without such rules, number items in the order they are added.
 - The agreed decision, with exact names, values, and choices, so an implementer can act without the conversation. It includes:
   - For a performance item, the metric, workload, stop condition, and frozen measurement command.
-  - For a repair from `fix-bug`, the cause, expected behavior, reproduction, and constraints.
+  - For a repair, from `fix-bug` or from a bug report that states its cause, the cause, expected behavior, reproduction, and constraints.
   - For a refactoring from `refactor`, the observable contracts, preservation constraints, baseline checks, and the characterization coverage to write first.
 - Its footprint: the files and areas it is expected to touch, estimated from the decision and a search of the whole repository, including docs and comments, for the names and forms it changes.
 - The earlier items it depends on.
