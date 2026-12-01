@@ -17,9 +17,11 @@ The user accepted relying on them. Tested by scripts/tests/test_repeated_steps.p
   than an ASCII letter or digit replaced by -. Every folder whose name starts with
   the slug counts too, such as those of worktrees inside the project, but
   also those of sibling projects whose paths extend the project's, and so do
-  *.jsonl files nested below them. It reads each record's timestamp and
-  message.content blocks: Bash tool_use blocks (id, input.command) and
-  tool_result blocks (tool_use_id).
+  *.jsonl files nested below them. It reads only "assistant" and "user"
+  records, their timestamp and message.content blocks: Bash tool_use blocks
+  (id, input.command) and tool_result blocks (tool_use_id). It skips other
+  records, such as "api-request-blob" snapshots of API requests, which repeat
+  earlier messages without a timestamp.
 - Codex keeps sessions as ~/.codex/sessions/**/*.jsonl whose first record is
   a "session_meta" record with payload.cwd, and counts sessions whose cwd is
   the project or a folder inside it. It reads "response_item" records
@@ -65,6 +67,8 @@ def claude_commands(project):
                 try:
                     record = json.loads(line)
                 except ValueError:
+                    continue
+                if record.get("type") not in ("assistant", "user"):
                     continue
                 content = (record.get("message") or {}).get("content")
                 if not isinstance(content, list):

@@ -39,14 +39,20 @@ class RepeatedStepsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
-    def add_claude_session(self, path, commands, date='2026-11-01'):
-        records = []
+    def add_claude_session(self, path, commands, date='2026-11-01', blob=False):
+        records, blocks = [], []
         for index, command in enumerate(commands):
-            records.append({'type': 'assistant', 'timestamp': f'{date}T10:00:00Z', 'message': {
-                'content': [{'type': 'tool_use', 'id': f't{index}', 'name': 'Bash',
-                             'input': {'command': command}}]}})
-            records.append({'type': 'user', 'timestamp': f'{date}T10:01:00Z', 'message': {
-                'content': [{'type': 'tool_result', 'tool_use_id': f't{index}', 'content': ''}]}})
+            use = {'type': 'tool_use', 'id': f't{index}', 'name': 'Bash', 'input': {'command': command}}
+            result = {'type': 'tool_result', 'tool_use_id': f't{index}', 'content': ''}
+            records.append({'type': 'assistant', 'timestamp': f'{date}T10:00:00Z',
+                            'message': {'role': 'assistant', 'content': [use]}})
+            records.append({'type': 'user', 'timestamp': f'{date}T10:01:00Z',
+                            'message': {'role': 'user', 'content': [result]}})
+            blocks += [use, result]
+        if blob:
+            # A snapshot of an API request: repeats earlier blocks, has no timestamp.
+            records.append({'type': 'api-request-blob', 'sessionId': 's', 'hash': 'h',
+                            'message': {'role': 'user', 'content': blocks}})
         write_jsonl(self.home / '.claude/projects' / path, records)
 
     def add_codex_session(self, name, cwd, commands, date='2026-11-02'):
@@ -87,6 +93,19 @@ class RepeatedStepsTests(unittest.TestCase):
         output = self.run_script('--since', '2026-10-15')
         self.assertIn('0 commands in', output)
         self.assertIsNone(self.shape_line(output, CHAIN))
+
+    def test_skips_api_request_blobs(self):
+        commit = 'git add a.txt && git commit -m "Fix it"'
+        self.add_claude_session(f'{self.slug}/s1.jsonl', [commit] * 3, date='2026-10-01', blob=True)
+        write_jsonl(self.home / '.claude/projects' / self.slug / 's2.jsonl', [
+            {'type': 'api-request-blob', 'sessionId': 's', 'hash': 'h', 'message': {
+                'role': 'user', 'content': [{'type': 'tool_use', 'id': f'b{index}', 'name': 'Bash',
+                                             'input': {'command': commit}} for index in range(3)]}}])
+        output = self.run_script()
+        self.assertIn('3 commands in', output)
+        self.assertEqual(self.shape_line(output, CHAIN)[:4], ['3', '1', '3.0', 'chain:'])
+        output = self.run_script('--since', '2026-10-15')
+        self.assertIn('0 commands in', output)
 
 
 if __name__ == '__main__':
