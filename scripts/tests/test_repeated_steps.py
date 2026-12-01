@@ -96,7 +96,9 @@ class RepeatedStepsTests(unittest.TestCase):
 
     def test_skips_api_request_blobs(self):
         commit = 'git add a.txt && git commit -m "Fix it"'
+        # This blob reuses the session's ids; read, it would clear their times and defeat --since.
         self.add_claude_session(f'{self.slug}/s1.jsonl', [commit] * 3, date='2026-10-01', blob=True)
+        # This blob has ids of its own; read, it would count the commands again.
         write_jsonl(self.home / '.claude/projects' / self.slug / 's2.jsonl', [
             {'type': 'api-request-blob', 'sessionId': 's', 'hash': 'h', 'message': {
                 'role': 'user', 'content': [{'type': 'tool_use', 'id': f'b{index}', 'name': 'Bash',
