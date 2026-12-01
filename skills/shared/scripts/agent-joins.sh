@@ -14,8 +14,8 @@ spawn    Opens a fork of the current session in a new herdr or tmux tab in
          parent session, such as Claude-1 under Claude and Claude-1-1 under
          Claude-1, or Claude2-1 under a second main session, Claude2. The
          script saves the brief from standard input, and the fork starts by
-         reading it. Its first message starts with TOPIC. Forks only
-         discuss. They are told not to change the checkout and cannot use
+         reading it. The fork's prompt starts with TOPIC, and so does its
+         first reply. Forks only discuss. They are told not to change the checkout and cannot use
          the file-editing tools inside it, but may write temporary files,
          such as scripts, outside it.
 yield    Stores standard input as the current fork's note, replacing any
