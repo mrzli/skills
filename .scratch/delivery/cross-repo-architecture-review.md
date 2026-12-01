@@ -12,6 +12,17 @@
   - Model: Opus, because wording a new review scope leaves design details open.
 - Footprint: review-architecture SKILL.md; possibly guide/design skill mentions; `.scratch/skills/routing-cases.tsv`; tidy-docs edits.
 - Depends on: none
+- Status: in progress
+- Commits:
+- Times:
+- Measurements:
+
+## 2. Portfolio scope in review-architecture
+
+- Decision: Extend the cross-repository scope from item 1 so that, when the user explicitly asks, such as "review the architecture across all my projects", the review covers the whole workspace instead of looking outward from one anchor project. Same steps, wider scope: it finds overlaps between any of the projects, not only those shared with the current one, and recommends which shared libraries the projects should have, including new ones. The anchored review stays the default. The workspace roots and the "state where it will search" rule from item 1 apply unchanged. Update the description and routing cases to cover portfolio requests; run tidy-docs and `bash scripts/sync-skills.sh` as AGENTS.md requires.
+  - Model: Sonnet, because it extends wording that item 1 settles, with no design question open.
+- Footprint: review-architecture SKILL.md; `.scratch/skills/routing-cases.tsv`; tidy-docs edits.
+- Depends on: 1
 - Status: agreed
 - Commits:
 - Times:
