@@ -4,7 +4,12 @@ description: Implement work in background agents while the user keeps discussing
 argument-hint: "[N]"
 ---
 
-Implement the user's requested work in background agents, so the user does not wait for it and can keep deciding the next work items. This is the default for every implementation request in the main session, including a single change, a one-off request, a passed-in handoff, a small change with a known cause and no diagnosis needed, and a change the user waits on, however small or urgent the work seems. A direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. `fix-bug` and `refactor` then hand their repair or execution back here as one item. Agreed or queued items of those kinds stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The work runs in the foreground only when the user names `implement` or asks for it to be done here and now, in the main session. Waiting or urgency alone is not such a request. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
+Implement the user's requested work in background agents, so the user does not wait for it and can keep deciding the next work items, however small or urgent the work seems. The exceptions:
+
+- A direct request to fix a reported failure whose cause still needs diagnosis, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. In the main session, each works out its diagnosis, plan, or target in the foreground, then hands its repair, execution, or attempts back here as one item.
+- When the user names `implement` or asks for the work to be done here and now, in the main session, the work runs in the foreground. Waiting or urgency alone is not such a request.
+
+Agreed or queued items of those kinds stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
 
 Run up to N ready items at once, or 8 when N is not given. The user can change N during the session.
 
@@ -14,7 +19,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 
 - Its number in the queue, as the user's rules for IDs say for plans. Without such rules, number items in the order they are added.
 - The agreed decision, with exact names, values, and choices, so an implementer can act without the conversation. It includes:
-  - For a performance item, the metric, workload, and stop condition.
+  - For a performance item, the metric, workload, stop condition, and frozen measurement command.
   - For a repair from `fix-bug`, the cause, expected behavior, reproduction, and constraints.
   - For a refactoring from `refactor`, the observable contracts, preservation constraints, and baseline checks.
 - Its footprint: the files and areas it is expected to touch, estimated from the decision and a search of the whole repository, including docs and comments, for the names and forms it changes.
@@ -27,11 +32,11 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 
 Make an item depend on an earlier item that is not yet integrated when it builds on that item's result, when their footprints overlap, or when either changes something many files rely on, such as a specification, a shared interface, or the build configuration. When unsure, add the dependency. An item is ready when the user has agreed to it and its dependencies are integrated. Update the dependencies whenever an item is added or changed.
 
-Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. A request, or a handoff the user passes in to be done, is agreement to the changes it asks for, not to its open questions, options, or deferred changes. A request to fix a bug or refactor is agreement to the repair or execution that `fix-bug` or `refactor` hands over, not to the questions its diagnosis or plan raised. An item marked `now` in a note taken in with `collect` is agreed, because the user approved it in the fork. When later discussion changes an item that is not yet implemented, update its decision. When it changes an item already in progress or integrated, add a new item.
+Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. A request, or a handoff the user passes in to be done, is agreement to the changes it asks for, not to its open questions, options, or deferred changes. A request to fix a bug, refactor, or improve performance is agreement to the repair, execution, or attempts that `fix-bug`, `refactor`, or `optimize` hands over, not to the questions its diagnosis, plan, or target raised. An item marked `now` in a note taken in with `collect` is agreed, because the user approved it in the fork. When later discussion changes an item that is not yet implemented, update its decision. When it changes an item already in progress or integrated, add a new item.
 
 ## Run a batch
 
-Start a batch only when the user asks to implement or queue agreed items, such as "queue this" or "do the next three agreed items", when the user hands over work to be done, such as a single change or a handoff passed in to be done, when `fix-bug` or `refactor` hands over its repair or execution, or when `collect` brings in agreed items marked `now`. For such a request or handoff, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts.
+Start a batch only when the user asks to implement or queue agreed items, such as "queue this" or "do the next three agreed items", when the user hands over work to be done, such as a single change or a handoff passed in to be done, when `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts, or when `collect` brings in agreed items marked `now`. For such a request or handoff, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts.
 
 Give each item its own background agent with a fresh context, not one that copies this conversation, unless it is a small change that goes to a fork, as below. Start it from the tip of the user's branch, with its own worktree and build directory when the tools allow. When the project documents how to seed a new worktree's build directory, such as by copying the main checkout's, seed it that way, or tell the agent to, before its first build. Otherwise the build starts empty. A chain of dependent items may go to one agent in order.
 

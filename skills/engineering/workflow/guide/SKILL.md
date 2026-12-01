@@ -35,7 +35,7 @@ Neighboring skills are easy to confuse:
 
 - An interface, data shape, or module boundary belongs to `design`, even when it feels like a product question. `interrogate` stress-tests a decision the user has already proposed.
 - Explaining how existing code works belongs to `clarify`. Finding out something nobody has established yet, such as why the code behaves a certain way, belongs to `investigate`.
-- Fixing a bug belongs to `fix-bug`. Diagnosing one without fixing it belongs to `investigate`. `fix-bug` diagnoses in the foreground and then queues the repair through `queue-work`, as `refactor` does with its execution. An agreed fix or refactoring in an ongoing discussion goes straight to `queue-work`.
+- Fixing a bug belongs to `fix-bug`. Diagnosing one without fixing it belongs to `investigate`. In the main session, `fix-bug` diagnoses in the foreground and then queues the repair through `queue-work`, as `refactor` does with its execution and `optimize` with its measured attempts. An agreed fix, refactoring, or performance change in an ongoing discussion goes straight to `queue-work`.
 - Where the current work or discussion stands, including its decisions and status, belongs to `recap`.
   - Only what waits on the user belongs to `recap`, or to `pending` when the user calls it by name.
   - Only the progress of queued work, with item times and estimates, belongs to `recap`, or to `progress` when the user calls it by name.
@@ -44,7 +44,7 @@ Neighboring skills are easy to confuse:
 - Discussing one topic in its own session and bringing the result back belongs to `spawn`, `yield`, and `collect`. `spawn` is the user's to start, since it is user-invoked. Otherwise, `handoff` covers the separate session.
 - `queue-work` is the default for every implementation request from the user, including a single change or a passed-in handoff. It implements in the background, so the user keeps deciding items. `implement` builds one change when another skill or an agent delegated the work uses it, and when the user names it or asks for the work here and now.
 
-Choose the activity that resolves the immediate obstacle. Evidence gathering precedes decisions that depend on it. Settled decisions do not need another interview. A small, clear change can go directly to implementation without a separate design.
+Choose the activity that resolves the immediate obstacle. Evidence gathering precedes decisions that depend on it. Settled decisions do not need another interview. A small, clear change can go straight to `queue-work` without a separate design.
 
 `guide` recommends a route and does not carry out the work. Recommend a conversation or explanation when no specialized workflow is needed. Sustained learning may fit `teach` if available.
 
