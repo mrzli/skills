@@ -13,14 +13,14 @@ Write the note in Markdown, kept short. Refer to items by the parent's IDs throu
 - The decisions, each with its reason.
 - Agreed to implement: each change the user approved in this fork, as the user's rules for approval say, including choices accepted that way. Without such rules, only changes the user explicitly approved. Give each with the exact names, values, and choices an implementer needs without the conversation. Leave out changes that were discussed but not approved.
   - Give each a source ID made of this fork's name and the item's ID, such as `Claude-1/A1a`, and keep it unchanged in later versions of the note. Give an item without an ID in the conversation the next free one.
-  - Mark each item `now`, or `backlog` when the user agreed to it only for the backlog or said not to implement it yet.
+  - Mark each item `now`, or `backlog` when the user agreed to it only for the backlog or said not to implement it yet. Mark a replacing item `dropped` when the user dropped the item it replaces, as described below.
 - Handoffs needed: for each handoff to another repository that the user asked for or the work called for in this fork, the target repository's path and the change it should ask for, with the exact names, values, and choices the main session needs to write it without the conversation. Do not write the handoff itself, as `spawn` says for forks. Give each a source ID and keep it unchanged, as for agreed items.
 - What is still open.
 
 Do not copy items from the notes this fork collected from sessions below it. The main session reads those notes directly, and each note is kept until every session above its fork has collected its latest version. A copy would also go stale when its fork changes the item later. Carry only what the user changed here:
 
-- A changed agreed item or needed handoff: give it a source ID of this fork, as for an item new here, and name the source ID it replaces, such as `Claude-1/C2 (replaces Claude-1-1/A1a)`. When the user dropped the item, say so in the replacing item.
-- A changed durable decision: list it among this fork's decisions and name the fork whose decision it replaces.
+- A changed or dropped agreed item, or a changed needed handoff: give it a source ID of this fork, as for an item new here. Name the source ID it replaces and the version of the note that held it, as `collect` printed it, such as `Claude-1/C2 (replaces Claude-1-1/A1a, version 2)`. When that item already replaced others, name their source IDs too.
+- A changed durable decision: list it among this fork's decisions, and name the fork, the decision it replaces, and the version of that fork's note.
 
 Use the argument, if given, to focus the decisions and open points. Always keep every agreed item and needed handoff.
 

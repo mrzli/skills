@@ -30,7 +30,7 @@ If an agreed item or a needed handoff conflicts with a decision made in this ses
 
 A note's "Agreed to implement" items were approved by the user in the fork, and each has a source ID, such as `Claude-1/A1a`.
 
-In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '<source ID>' --since=<tree start>`. Fork names repeat after a prune, and backlog items carry no tree ID, so search only the commits since this tree started, which keeps most of an older tree's items with the same source ID out. A backlog item from an older tree with the same fork name can still match, because the live backlog checks below match on source ID alone, so check its date or context before skipping or updating it, and ask in one line when unsure. An item found only in history was integrated or dropped. Handle each item by where it is found:
+In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '<source ID>' --since=<tree start>`. Fork names repeat after a prune, and backlog items carry no tree ID, so search only the commits since this tree started, which keeps most of an older tree's items with the same source ID out. A backlog item from an older tree with the same fork name can still match, because the live backlog checks below match on source ID alone, so check its date or context before skipping or updating it, and ask in one line when unsure. An item found only in history was integrated or dropped. Handle an item that replaces another, or one whose source ID another item replaced, as "Replaced items" says. Handle each other item by where it is found:
 
 - In none of them, nor in history: add it to the queue or the backlog, as its mark says.
 - In the queue or the backlog with the same decision and mark: skip it.
@@ -49,7 +49,7 @@ Start each queued item once it is ready.
 
 A note's "Handoffs needed" items each name a target repository and the change a handoff should ask for, and each has a source ID. In the main session, write each handoff with the `handoff` skill from its item, and give its path. Name the file as the `handoff` skill says, with the tree's ID and the source ID as its topic, and `/` replaced by `-`, such as `handoff-archon-from-trading-app-1a2b3c4d-Claude-2-A1b.md`. Fork names repeat across repositories and after a prune, so the source repository and the tree's ID keep the files apart across repositories and main sessions.
 
-Every yield repeats the fork's whole picture, so check the latest file for that source ID first. The first file has no number and counts as 1, and the latest is the one with the highest number:
+Every yield repeats the fork's whole picture, so check the latest file for that source ID first. For a handoff that replaces another, or one whose source ID another handoff replaced, follow "Replaced items" first. The first file has no number and counts as 1, and the latest is the one with the highest number:
 
 - No file: write it.
 - A file that asks for the same change: skip it.
@@ -57,13 +57,18 @@ Every yield repeats the fork's whole picture, so check the latest file for that 
 
 ## Replaced items
 
-Take each item's decision only from the note of the fork named in its source ID. A copy of the item in another fork's note never overrides it. A fork that changes an item from a note below it gives the change a source ID of its own and names the one it replaces, such as `Claude-1/C2 (replaces Claude-1-1/A1a)`. Handle a replacing item after the other items collected in the same run, because the item it replaces may arrive in one of them:
+Take each item's decision only from the note of the fork named in its source ID. A copy of the item in another fork's note never overrides it.
 
-- An agreed item: handle it as a changed decision or mark of the replaced item, found by the replaced source ID as "Agreed items" says. Keep both source IDs beside its ID, such as `G3 (Claude-1/C2, replaces Claude-1-1/A1a)`, so later notes from either fork find it. When it drops the item, remove the item from the backlog or the queue if not yet started. Ask in one line when it already started, was integrated, or is found only in history.
-- A handoff: check and number its files by the replaced source ID, as "Handoffs" says.
-- A durable decision that names the decision it replaces: record the newer one.
+A fork that changes an item from a note below it gives the change its own source ID. It also names the source ID it replaces and the version of the note that held it, such as `Claude-1/C2 (replaces Claude-1-1/A1a, version 2)`. Handle a replacing item after the other items collected in the same run, because the item it replaces may arrive in one of them. Then compare its version with the latest version of the replaced fork's note that this session has collected, as the script's output shows or `<git common dir>/agent-joins/read/NAME.tsv` records for this session:
 
-In later notes from the replaced item's own fork, skip that item while it matches that fork's earlier note. When it changed there, or you cannot tell, ask in one line which decision applies. For the check on items missing from a note, judge an item that has both source IDs by the replacing fork's note.
+- The same version: apply the replacement.
+  - An agreed item: handle it as a changed decision or mark of the replaced item, found by the replaced source ID as "Agreed items" says. Keep every source ID it replaces and the version beside its ID, such as `G3 (Claude-1/C2, replaces Claude-1-1/A1a v2)`, so later notes from each fork find it.
+  - An item marked `dropped`: remove the replaced item from the backlog, or from the queue if not yet started. Name every source ID it replaces and the version in the commit that removes it, so a later note from the replaced fork finds the drop in history. Ask in one line when it already started, was integrated, or is found only in history.
+  - A handoff: check and number its files by the replaced source ID, as "Handoffs" says.
+  - A durable decision: record the newer one.
+- An older version: the replaced fork changed its note after the replacing fork took it in. Ask in one line which decision applies.
+
+When a later note from the replaced fork still holds the replaced item or decision, skip it if it matches that fork's note at the replaced version, which is kept beside the item or in the commit that dropped it. Compare with that note where you still have it, such as in this conversation. When it changed, or you cannot tell, ask in one line which decision applies. For the check on items missing from a note, judge an item that replaces others by the replacing fork's note.
 
 ## In a fork
 
