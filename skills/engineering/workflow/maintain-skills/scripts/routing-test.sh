@@ -13,8 +13,10 @@
 #   are documented, but how file reads appear in them is not.
 set -euo pipefail
 
-usage() {
-  cat >&2 <<'EOF'
+usage() { # [STATUS]: prints the usage to standard output for status 0, else to standard error
+  local status=${1:-2}
+  ((status == 0)) || exec 1>&2
+  cat <<'EOF'
 Usage: routing-test.sh [--agent claude|codex] [--budget USD] [--allow-api-key] CASES_FILE
 
 CASES_FILE is tab-separated, one case per line, with "#" comments allowed:
@@ -38,7 +40,7 @@ Claude runs stop if ANTHROPIC_API_KEY is set, since it would bill the API
 instead of the subscription, unless --allow-api-key is given.
 Raw output is kept in a temporary directory, printed at the end.
 EOF
-  exit 2
+  exit "$status"
 }
 
 agent=claude
@@ -49,7 +51,8 @@ while (($#)); do
     --agent) agent=${2:?}; shift 2 ;;
     --budget) budget=${2:?}; shift 2 ;;
     --allow-api-key) allow_api_key=true; shift ;;
-    -h|--help|-*) usage ;;
+    -h|--help) usage 0 ;;
+    -*) usage ;;
     *) break ;;
   esac
 done

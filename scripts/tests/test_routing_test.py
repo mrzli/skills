@@ -90,6 +90,16 @@ class RoutingTestTests(unittest.TestCase):
         start = args.index('--disallowedTools')
         self.assertEqual(args[start + 1:start + 4], ['Edit', 'Write', 'NotebookEdit'])
 
+    def test_help_prints_usage_and_exits_zero(self):
+        result = subprocess.run(['bash', str(SCRIPT), '-h'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('Usage: routing-test.sh', result.stdout)
+
+    def test_unknown_option_exits_two(self):
+        result = subprocess.run(['bash', str(SCRIPT), '--bogus'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Usage: routing-test.sh', result.stderr)
+
     def test_codex_skill_paths(self):
         self.fake('codex', [CODEX_ITEM])
         rows = self.run_script('codex', 'some-skill', 'other', 'none')
