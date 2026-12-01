@@ -22,7 +22,7 @@ Choose the parts that fit the scope, omitting empty ones. A discussion of a desi
   - In progress, including unmerged branches and work awaiting review.
   - Remaining, in recommended order with blockers.
   - Dropped or deferred, only when the user decided this.
-- **Waiting on the user:** each open question with its options and your recommendation, and each decision, approval, or action only the user can give, including ones raised before their last message. Put first what blocks the most work. Leave out choices the user has accepted, as the user's rules for approval say. Without such rules, keep every choice until the user answers it. A question still under investigation, and not yet ready for the user, stays listed under the state or item it belongs to.
+- **Waiting on the user:** each open question with its options and your recommendation, and each decision, approval, or action only the user can give, including ones raised before their last message. Put first what blocks the most work. Leave out choices the user has accepted, questions that earlier answers, agreed decisions, or the code already settle, and items the user left undecided, which stay in the backlog, as the user's rules for approval say. Without such rules, keep every choice until the user answers it. A question still under investigation, and not yet ready for the user, stays listed under the state or item it belongs to.
 - **Rejected options,** briefly, when they explain a decision.
 
 Keep each item short, and keep the identifiers already in use. Describe each item listed by number or ID as the user's rules for IDs say. Without such rules, give it a few words, so the user can tell what it is about without asking. Mark decisions and items found only in the conversation, not in a written record. Flag anything whose status is uncertain.
@@ -33,7 +33,7 @@ End with the recommended next step. Update an existing record only if the user a
 
 When the argument asks for it, such as `mine` or `pending`, or the user asks only for what waits on them, such as "list everything I need to answer", report only:
 
-- **Answers needed:** each open question, choice, or approval waiting on the user, with its ID, a few words saying what it is, and the recommended option. Put first what blocks the most work.
+- **Answers needed:** each open question, choice, or approval waiting on the user, with its ID and the recommended option. Put first what blocks the most work.
 - **Things to do:** actions only the user can take, such as pushing, running a command, or discussing in a fork.
 - **Running:** at most one line naming what is in progress, so the user knows it needs nothing from them.
 
@@ -43,7 +43,7 @@ Leave out decisions already made, finished work, and background. This is the "Wa
 
 When the argument asks for it, such as `progress`, or the user asks only for the progress of queued work, such as "what's done and what remains" or "how long will it take", report only:
 
-- **Done:** each finished item of the queue or queues, one line each with its ID, a few words, and how long it took from its start to its integration.
+- **Done:** each finished item of the queue or queues, one line each with its ID and how long it took from its start to its integration.
 - **Running:** each item in progress, with how long it has run and its estimated time left. Check its agent's actual state first, such as its commits, its worktree's status, and its checks' log, and report it. When it has run past about twice its estimate, report that state instead of a new estimate, and count its time left as unknown in the totals and say so.
 - **Remaining:** the items not yet started, in the order they will start, one line each with an estimate.
 - **May be added:** work that waits to be slotted in, such as a design still being discussed in a fork, with its estimate when known.

@@ -30,7 +30,7 @@ _Avoid_: bill, payment request
 - Choose one term per concept, preferring the name the user finds clearest. List rejected synonyms under `_Avoid_`.
 - Keep names distinct:
   - No two concepts share a name.
-  - A term differs from the project's other terms, unless it reuses a general word as the next item allows.
+  - A term differs from the project's other terms, unless it reuses a general word as the general-word rule below allows.
   - A term also differs from the built-in names of the frameworks and languages it is used with, without exception.
   - When a new or existing term clashes, propose renaming whichever of the two fits its concept worse.
   - Rename an existing term as the user's rules for approval say. Without such rules, only once the user agrees.
