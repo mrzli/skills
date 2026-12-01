@@ -30,14 +30,15 @@ If an agreed item or a needed handoff conflicts with a decision made in this ses
 
 A note's "Agreed to implement" items were approved by the user in the fork, and each has a source ID, such as `Claude-1/A1a`.
 
-In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '<source ID>' --since=<tree start>`. Fork names repeat after a prune, and backlog items carry no tree ID, so search only the commits since this tree started, which keeps an older tree's item with the same source ID out. An item found only in history was integrated or dropped:
+In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log -S '<source ID>' --since=<tree start>`. Fork names repeat after a prune, and backlog items carry no tree ID, so search only the commits since this tree started, which keeps most of an older tree's items with the same source ID out. A backlog item from an older tree with the same fork name can still match, because the live backlog checks below match on source ID alone, so check its date or context before skipping or updating it, and ask in one line when unsure. An item found only in history was integrated or dropped. Handle each item by where it is found:
 
 - In none of them, nor in history: add it to the queue or the backlog, as its mark says.
 - In the queue or the backlog with the same decision and mark: skip it.
 - In the backlog, or in the queue and not yet started, with a changed decision or mark: update it there, and move it between the queue and the backlog when its mark changed.
 - In the queue with a changed decision, already started or integrated: add it as a new item.
 - In the queue, already started or integrated, with the same decision but now marked `backlog`: ask about it in one line.
-- Only in history, with the same decision: skip it. Ask in one line when history does not show whether it was integrated or dropped.
+- Only in history, with the same decision and mark: skip it.
+- Only in history, with the same decision but now marked `backlog`: ask about it in one line, since a dropped item may need adding again. Also ask in one line when history does not show whether it was integrated or dropped, for the same reason.
 - Only in history, with a changed decision: add it as a new item.
 
 Also check the other way. When an item in the backlog, or in the queue and not yet started, has a source ID from this note's fork but is missing from the note, ask about it in one line, since the user may have dropped it. Judge only by the note of the fork named in the source ID, because a parent's note may not yet carry its child's items.

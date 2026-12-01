@@ -14,10 +14,10 @@ spawn    Opens a fork of the current session in a new herdr or tmux tab in
          parent session, such as Claude-1 under Claude and Claude-1-1 under
          Claude-1, or Claude2-1 under a second main session, Claude2. The
          script saves the brief from standard input, and the fork starts by
-         reading it. The fork's prompt starts with TOPIC, and so does its
-         first reply. Forks only discuss. They are told not to change the checkout and cannot use
-         the file-editing tools inside it, but may write temporary files,
-         such as scripts, outside it.
+         reading it. The fork's prompt starts with the topic, and so does
+         its first reply. Forks only discuss. They are told not to change
+         the checkout and cannot use the file-editing tools inside it, but
+         may write temporary files, such as scripts, outside it.
 yield    Stores standard input as the current fork's note, replacing any
          earlier version.
 collect  Says whether the current session is a main session or a fork,
@@ -26,8 +26,8 @@ collect  Says whether the current session is a main session or a fork,
          also gives the time the tree started, when its first fork was
          spawned. It then prints the notes of the sessions below it, at any
          depth, that are new or changed since this session last collected,
-         and records them as read. Deletes notes that every session above their fork has
-         read, and lists trees with no activity for 14 days.
+         and records them as read. Deletes notes that every session above
+         their fork has read, and lists trees with no activity for 14 days.
 prune    Deletes everything recorded for the named trees, each given by the
          name of its main session.
 
