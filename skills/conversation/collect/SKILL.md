@@ -32,7 +32,7 @@ A note's "Agreed to implement" items were approved by the user in the fork, and 
 
 In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search all of Git history for the source ID, such as with `git log -S '<source ID>'`. Treat an item found only in history as integrated or dropped, and ask in one line which when it is unclear:
 
-- In none of them or in history: add it to the queue or the backlog, as its mark says.
+- In none of them, nor in history: add it to the queue or the backlog, as its mark says.
 - In the queue or the backlog with the same decision and mark: skip it.
 - In the backlog, or in the queue and not yet started, with a changed decision or mark: update it there, and move it between the queue and the backlog when its mark changed.
 - In the queue with a changed decision, already started or integrated: add it as a new item.
