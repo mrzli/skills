@@ -37,12 +37,12 @@ State lives in <git common dir>/agent-joins/:
   briefs/NAME.md  the brief fork NAME started from
   notes/NAME.md   the latest note yielded by fork NAME
   read/NAME.tsv   the notes session NAME has collected: fork name, version
-A fork knows its name from AGENT_FORK_NAME, set on the tab spawn opens. Any
-other session, such as a main session or a fork restarted outside its tab, is
-found by its recorded session ID. Spawn chooses each fork's session ID and
-records it when it opens the fork. A later session in a fork's tab whose
-session ID differs from the fork's is not taken for the fork: it is found by
-its own session ID, and yield refuses to run in it unless it is another fork.
+Each session is found by its recorded session ID. Spawn chooses each fork's
+session ID and records it when it opens the fork. AGENT_FORK_NAME, set on the
+tab spawn opens, names the fork only for a row recorded without a session ID,
+which takes the ID of the first session to use it. Any other session in a
+fork's tab is not taken for the fork, and yield refuses to run in it unless
+it is another recorded fork.
 EOF
   exit 2
 }
@@ -94,26 +94,26 @@ add_session() { # NAME PARENT SESSION TOPIC
 }
 
 # Sets `me` to the current session's name, or to nothing if it is not recorded.
-# AGENT_FORK_NAME stays set for every later session in the fork's tab, so a
-# session whose ID differs from the one recorded for that fork is not the fork,
-# and `tab_fork` keeps the fork's name for yield's message.
+# A recorded session ID decides first. AGENT_FORK_NAME stays set for every later
+# session in the fork's tab, so it names the current session only when the
+# fork's row has no session ID yet; otherwise `tab_fork` keeps the fork's name
+# for yield's message.
 me= tab_fork=
-if [[ -n ${AGENT_FORK_NAME:-} ]]; then
-  [[ -v parent[$AGENT_FORK_NAME] ]] ||
-    die "This fork, $AGENT_FORK_NAME, is not recorded. Its tree may have been pruned."
-  if [[ -n $session_id && ${session[$AGENT_FORK_NAME]} != - &&
-    ${session[$AGENT_FORK_NAME]} != "$session_id" ]]; then
-    tab_fork=$AGENT_FORK_NAME
-  else
-    me=$AGENT_FORK_NAME
-    # Rows written before spawn chose session IDs have none until the fork runs.
-    [[ ${session[$me]} == - && -n $session_id ]] && session[$me]=$session_id
-  fi
-fi
-if [[ -z $me && -n $session_id ]]; then
+if [[ -n $session_id ]]; then
   for n in "${names[@]}"; do
     [[ ${session[$n]} == "$session_id" ]] && me=$n && break
   done
+fi
+if [[ -z $me && -n ${AGENT_FORK_NAME:-} ]]; then
+  [[ -v parent[$AGENT_FORK_NAME] ]] ||
+    die "This fork, $AGENT_FORK_NAME, is not recorded. Its tree may have been pruned."
+  if [[ ${session[$AGENT_FORK_NAME]} == - ]]; then
+    me=$AGENT_FORK_NAME
+    # Rows written before spawn chose session IDs have none until the fork runs.
+    [[ -n $session_id ]] && session[$me]=$session_id
+  else
+    tab_fork=$AGENT_FORK_NAME
+  fi
 fi
 
 ancestors() { # NAME: prints the sessions above NAME, nearest first
@@ -222,7 +222,7 @@ cmd_yield() {
   (($# == 0)) || usage
   if [[ -z $me || ${parent[$me]} == - ]]; then
     [[ -z $tab_fork ]] ||
-      die "This session is not $tab_fork, the fork opened in this tab: its session ID differs from the one recorded for that fork. Yield from that fork, which claude --resume ${session[$tab_fork]} reopens."
+      die "This session is not $tab_fork, the fork opened in this tab: its session ID differs from the one recorded for that fork. Reopen that fork with claude --resume ${session[$tab_fork]} and yield there."
     die 'This session is not a fork opened by spawn (AGENT_FORK_NAME is not set, and its session ID is not recorded for a fork).'
   fi
   local body
