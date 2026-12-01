@@ -62,7 +62,7 @@ Validate skill structure and links, check routing against representative request
 
 To check routing:
 
-- Keep realistic requests that do not name a skill, except cases that check that naming a skill loads it, with the skills that should load, in the collection's routing cases file, or `.scratch/skills/routing-cases.tsv` if none exists. Include near-misses that should route elsewhere.
+- Keep realistic requests that do not name a skill, with the skills that should load, in the collection's routing cases file, or `.scratch/skills/routing-cases.tsv` if none exists. Include near-misses that should route elsewhere. The exception is cases that check that naming a skill loads it, which may name one.
 - Each case runs in a fresh session, so write each request so that session can act on it, with any agreed decision stated in the request. Requests about the conversation itself, such as a recap, are the exception, because a fresh session has no conversation to act on. Such a case checks only which skill loads.
 - [routing-test.sh](scripts/routing-test.sh) runs each request in a fresh session that cannot edit files, in a temporary worktree when the project is a Git repository, and reports which skills actually loaded. It uses the skill copies installed for the agent. Treat a skill as unavailable rather than missed when the installed copy lacks it.
 - Add or update the cases for changed and new skills together with the change, and run them once the changes are installed. Each case costs a full agent run, so run the whole routing cases file only when the user asks.
