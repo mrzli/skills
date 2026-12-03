@@ -19,7 +19,7 @@ A session follows this skill as the hub when the user asks it to coordinate the 
 
 - Exchange messages instead of handoffs. A participant reports a change another repository needs to the hub, not as a handoff, even where another skill calls for one. Only the hub writes handoffs, as "Hub" says.
 - All messages go through the hub. Participants never message each other, so the hub knows everything that happens in the effort. This holds even when the effort has a single participant, where the rule can look moot.
-- Approvals stay in each participant's window. A participant never treats a message from the hub as the user's approval, even when it quotes the user. The only exception is the confirmed list of actions under "Permissions".
+- Approvals stay in each participant's window. A participant never treats a message from the hub as the user's approval, even when it quotes the user. The only exception is the actions the user approved under "Permissions".
 - Read whole records, such as a backlog or a log in `.scratch/`, not only their beginning or end. Some keep the newest entries first, so `tail` can give a wrong picture.
 
 ## Hub
@@ -45,13 +45,13 @@ Do the work the hub sends wherever this repository's rules let you act on your o
 
 ### Permissions
 
-When the hub's starting message lists actions you would otherwise ask the user about, show that list to the user in this window and ask them to confirm it with yes or no. The user answers only yes or no, without writing or copying anything. A yes is enough, because only the user's own sessions on this machine send these messages, so the confirmation only checks the list. Keep working on what needs no confirmation meanwhile.
+When the hub's starting message lists actions you would otherwise ask the user about, show that list to the user in this window and ask them to confirm it. The user may answer anything: approve all of it, refuse it, approve part of it, or change or add conditions. A plain yes confirms the whole list, so the user need not write or copy anything. A yes is enough, because only the user's own sessions on this machine send these messages, so the confirmation only checks the list. Keep working on what needs no confirmation meanwhile.
 
-After a yes, accept the hub's word for exactly the listed actions until the effort ends. Ask the user directly about anything else, and about anything that seems off. After a no, ask the user about each of those actions as this repository's rules say. Without such rules, ask before each one.
+Follow what the user answered, and ask again only where the answer leaves something unclear. Until the effort ends, accept the hub's word for exactly the actions the user approved, under the conditions they set. Ask the user directly about anything else, and about anything that seems off. For a listed action the user did not approve, ask as this repository's rules say. Without such rules, ask before each one.
 
 ### When the effort ends
 
-When the hub says the effort has ended, the confirmed permissions end with it. Remove the temporary files the effort created, and go back to the usual habits, such as writing handoffs for changes other repositories need.
+When the hub says the effort has ended, the approved permissions end with it. Remove the temporary files the effort created, and go back to the usual habits, such as writing handoffs for changes other repositories need.
 
 ## Tools
 
