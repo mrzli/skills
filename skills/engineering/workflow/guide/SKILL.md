@@ -41,6 +41,7 @@ Neighboring skills are easy to confuse:
   - Only the progress of queued work, with item times and estimates, belongs to `recap`, or to `progress` when the user calls it by name.
 - Restating the user's goal from their own words belongs to `restate`, not `recap`.
 - Continuing in another session, or passing agreed work to a session in another repository, belongs to `handoff`. Getting back into a project after a break belongs to `warmup`.
+- Running one effort across independent repositories that each have a live session, from one session that messages the others, belongs to `coordinate`. A repository without a live session gets a `handoff`.
 - Discussing one topic in its own session and bringing the result back belongs to `spawn`, `yield`, and `collect`. `spawn` is the user's to start, since it is user-invoked. Otherwise, `handoff` covers the separate session.
 - `queue-work` is the default for every implementation request from the user, including a single change or a passed-in handoff. It implements in the background, so the user keeps deciding items. `implement` builds one change when another skill or an agent delegated the work uses it, and when the user names it or asks for the work here and now.
 

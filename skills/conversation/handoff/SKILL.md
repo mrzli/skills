@@ -29,6 +29,10 @@ Redact any sensitive information, such as API keys, passwords, or personally ide
 
 Cover the scope's part of the work and the context it depends on, and leave out unrelated threads.
 
+## In a coordinated effort
+
+During an effort run with the `coordinate` skill, pass a change another repository needs to the hub session by message instead, as that skill says. Write a handoff only for a repository with no live session.
+
 ## In a fork
 
 In a fork opened by the `spawn` skill, pass a handoff to another repository up as that skill says for forks, instead of writing it.
