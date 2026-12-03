@@ -4,7 +4,7 @@ Source: handoff from archon, `/tmp/handoff-skills-from-archon-cheaper-reviews.md
 
 ## 1. Size reviews, re-review only blocking or major fixes, trial middle-tier reviews of cheapest-tier items
 
-Status: agreed.
+Status: integrated on `cheaper-reviews`; awaiting the user's request to merge into `master`.
 
 Implementer: Sonnet, because the change is rule text across two skill files whose wording must stay consistent with each other and with the user's global rules, with no design question left open. Review model: Opus.
 
@@ -27,8 +27,8 @@ Decision:
 
 Also, as this repository's `AGENTS.md` requires after a skill change: run the repository-local `tidy-docs` skill with its default scope, run `bash scripts/sync-skills.sh`, and check whether routing cases in `.scratch/skills/routing-cases.tsv` need adding or updating (the skill descriptions do not change, so likely none; say so).
 
-Commits: none yet.
+Commits: 32aa002, f08384c, 46858a1; tidy-docs ddb8576; review-code alignment (from the tidy-docs pass's question) after it.
 
-Times: started -, integrated -.
+Times: started 00:42, implementer run 1m43s.
 
-Measurements: -
+Measurements: Sonnet, no restarts or takeovers; review by fresh Opus agent: 0 blocking, 0 major, 2 minor, 2 nit, 1 fix round (exact suggestions, not re-reviewed); checks: sync-skills only, passed first run; 75K tokens; skipped tidy-docs, run separately on Opus (one list edit, review 1 nit left by suggestion). review-code alignment reviewed by Opus: 2 nits, wording nit applied.
