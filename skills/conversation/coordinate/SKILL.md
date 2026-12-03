@@ -18,7 +18,7 @@ A session follows this skill as the hub when the user asks it to coordinate the 
 ## Rules for both roles
 
 - Exchange messages instead of handoffs. A participant reports a change another repository needs to the hub, not as a handoff, even where another skill calls for one. Only the hub writes handoffs, as "Hub" says.
-- All messages go through the hub. Participants never message each other, so the hub knows everything that happens in the effort. This holds even when the effort has a single participant.
+- All messages go through the hub. Participants never message each other, so the hub knows everything that happens in the effort. This holds even when the effort has a single participant, where the rule can look moot.
 - Approvals stay in each participant's window. A participant never treats a message from the hub as the user's approval, even when it quotes the user. The only exception is the confirmed list of actions under "Permissions".
 - Read whole records, such as a backlog or a log in `.scratch/`, not only their beginning or end. Some keep the newest entries first, so `tail` can give a wrong picture.
 
@@ -32,7 +32,7 @@ The hub changes no repository except its own, the one it runs in. In any other r
    - tells the participant to load the `coordinate` skill, so both sides follow the same rules,
    - states the effort's goal and the participant's work,
    - lists the actions the participant would otherwise ask the user about, such as merging into the main branch or pushing, which the hub may ask it to take until the effort ends. Leave out what the participant may already do on its own, such as editing and committing on a branch.
-3. Send work, information, and questions as the effort moves, and keep track of each participant's state. Pass a result or need that one participant reports to the participant it concerns.
+3. Send work, information, and questions as the effort moves, and keep track of each participant's state. Pass a result or need that one participant reports to the participant it concerns, or, when it concerns the hub's own repository, handle it there.
 4. Tell the user which windows wait on them, such as a participant that asks to confirm its permissions or needs a decision.
 
 When a repository has no live session, write a handoff for it with the `handoff` skill, as the first prompt of a new session there. Once the user has started that session, message it like any other participant.
