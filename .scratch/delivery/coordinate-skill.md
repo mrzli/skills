@@ -19,7 +19,7 @@ Source: handoff `/tmp/handoff-skills-from-personal-coordination-skill.md` (2026-
 - Model: Sonnet, since judging wording across many documents needs judgment at each place.
 - Footprint: any documentation file in the repository.
 - Depends on: 1.
-- Status: in progress.
-- Commits:
-- Times: started 04:22.
-- Measurements:
+- Status: integrated.
+- Commits: cba93cb.
+- Times: started 04:22, integrated 04:25, 3 min (implementer run 1.3 min).
+- Measurements: Sonnet; no restarts; no review agent (wording only, read by the main session: no findings); 100k tokens.
