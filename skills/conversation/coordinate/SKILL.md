@@ -10,7 +10,7 @@ Use this skill for efforts across independent repositories, each with its own ru
 
 ## Roles
 
-- Hub: the session that starts the effort, where the user starts it, usually the repository session where the need came up. The hub is a role in one effort, not a special kind of session, and it differs by effort. It sends each participant its work, information, and questions, collects their reports, and tells the user which windows wait on them.
+- Hub: the session where the user starts the effort, usually the repository session where the need came up. The hub is a role in one effort, not a special kind of session, and it differs by effort. It sends each participant its work, information, and questions, collects their reports, and tells the user which windows wait on them.
 - Participant: the one session that owns a repository for the effort. It does all real work there, such as code, reviews, merges, and pushes, under that repository's own rules. It reports results and needs that concern other repositories to the hub.
 
 A session follows this skill as the hub when the user asks it to coordinate the effort, and as a participant when a message from a hub says to load it. Choosing the hub is the user's call. A session does not decide on its own to hand the effort to a separate hub session, such as one in a parent folder.
