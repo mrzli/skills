@@ -45,4 +45,4 @@ Report a design finding as a recommended change for the user to decide, not as a
 
 Open the report with whether blocking findings exist. End it with a concise assessment of requirements coverage and verification limitations. If no actionable findings remain, say so without implying that unverified behavior is proven correct.
 
-When corrections are already authorized, address findings within scope and recheck the affected behavior and diff. Design findings still go to the user. Otherwise, return findings to the user or calling workflow. A follow-up review verifies the actual corrections and their consequences before marking findings resolved.
+When corrections are already authorized, address findings within scope and recheck the affected behavior and diff. Design findings still go to the user. Otherwise, return findings to the user or calling workflow. A follow-up review verifies the actual corrections and their consequences before marking findings resolved. A correction of minor findings or nits that applies the reviewer's suggestions exactly, and changes nothing else, needs no follow-up review.
