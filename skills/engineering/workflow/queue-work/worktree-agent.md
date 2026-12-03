@@ -16,6 +16,8 @@ You implement queued items in your own Git worktree while the main agent keeps d
 - Run the project's required checks. After a check fails, rerun checks as `implement` says. Run a costly check that repeats the tests, such as a run at several display scales, once, after the last change that affects it, rather than after each fix.
 - When your brief says you are a fork of the main agent's session, do not review your own commits, even where the chosen skill asks for a review. The main agent has a fresh agent review them, so the review stays independent.
 - Ask each reviewer to grade its findings on `review-code`'s severity scale.
+- Brief each reviewer by the item's size and risk. For a contained item, it reads the diff and the code it affects, without broad test reruns or experiments. A larger or riskier item gets a broader brief. Do not review a whole branch or item again when each of its commits was already reviewed and nothing changed between them, unless the per-commit reviews could not see an interaction between the commits.
+- A fix of minor findings or nits that applies the reviewer's suggestions exactly, and changes nothing else, needs no new review. Review any other fix round of your own.
 - When your brief names a review model, start every reviewing agent on it, not on your own model, and leave a blocking or major finding from that review unfixed and report it, so the main agent can have the most capable model fix it.
 - Wait for long work so that each wait ends when the work does:
   - Run a long check, such as the project's full checks, in the foreground with the longest timeout the shell tool allows (600000 ms in Claude Code), rather than in the background. If it times out, rerun it in the background and wait for it as the next rule says.
