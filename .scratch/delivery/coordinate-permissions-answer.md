@@ -8,7 +8,7 @@ Source: the updated handoff `/tmp/handoff-skills-from-personal-coordinate-hub-ro
 - Model: fork of the main session (small change in one skill, no open design question).
 - Footprint: `skills/conversation/coordinate/SKILL.md`, README.md, `.scratch/skills/collection-state.md`.
 - Depends on: none.
-- Status: in progress.
-- Commits:
-- Times: started 04:49.
-- Measurements:
+- Status: integrated.
+- Commits: 0a79972, plus review fixes.
+- Times: started 04:49, integrated 04:50 (fork run 0.6 min).
+- Measurements: fork on Opus; review by a fresh Opus agent: 0 blocking, 0 major, 1 minor, 2 nits, all applied as suggested by the main session; 137k tokens.
