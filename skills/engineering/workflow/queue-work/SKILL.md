@@ -50,7 +50,10 @@ When the agent tool lets the caller choose a model, start each implementer on th
 
 Choose by the kind of work, not by the number of lines or files, since neither alone predicts where a cheaper model misses. Settling an item's design details with the user before queuing it, with the `design` skill when they need alternatives compared, so its decision leaves no design question open, lets it run on a cheaper tier. Note the model and the reason in the item's decision. The user may name a different model for an item. Note it in the decision too. A chain of items runs on the most capable tier any of its items needs. A fork runs on this session's model, which follows from sending the item to a fork, not from a model choice. The review model is the most capable model available, or this session's model when the tool offers no choice. Run each review of an implementer's commits on it, never on a cheaper implementer's model.
 
-Trial, to remove cleanly later: for an item implemented on the cheapest tier, the review model is the middle tier instead. The reviewer stays a different and stronger model than the implementer. Items implemented on the middle or most capable tier, forks, and fixes of blocking or major findings keep the most capable model. For the first two cheapest-tier items of each queue, also run `review-code` on the most capable model over the item's commits. Record both reviews' findings by severity, and each review's model and tokens or cost when the tools report them, in the item's measurements line, and name any finding the most capable review caught that the middle-tier review missed.
+Trial of middle-tier reviews of cheapest-tier items, to remove cleanly later:
+
+- For an item implemented on the cheapest tier, the review model is the middle tier instead. The reviewer stays a different and stronger model than the implementer. Items implemented on the middle or most capable tier, forks, and fixes of blocking or major findings keep the most capable model.
+- For the first two cheapest-tier items of each queue, also run `review-code` on the most capable model over the item's commits. Record both reviews' findings by severity, and each review's model and tokens or cost when the tools report them, in the item's measurements line, and name any finding the most capable review caught that the middle-tier review missed.
 
 Pass each agent a brief with:
 
@@ -88,7 +91,11 @@ Grade each review's findings on `review-code`'s severity scale, or have its revi
 - Give minor findings and nits to an agent on the implementer's model, such as the implementer resumed with them.
 - Run the fix of a blocking or major finding on the most capable model. If a blocking or major finding remains after that fix and the implementer ran on a cheaper model, have the most capable model redo the item from its base commit. Otherwise, report the remaining finding to the user.
 
-Always review the fix of a blocking or major finding on the most capable model, to decide whether the item must be redone. A fix of minor findings or nits that applies the reviewer's suggestions exactly, and changes nothing else, needs no new review. Review any other fix on the review model.
+Review each fix by what it fixes:
+
+- Always review the fix of a blocking or major finding on the most capable model, to decide whether the item must be redone.
+- A fix of minor findings or nits that applies the reviewer's suggestions exactly, and changes nothing else, needs no new review.
+- Review any other fix on the review model.
 
 Take an implementer's commits from its branch in Git, never from a hash in its report, since a reported hash may be wrong. Bring them onto the user's branch as the user's rules for Git and checks say. Without such rules, fast-forward, rebasing onto the branch tip first if it moved, and rerun the required checks if rebasing changed the commits. Record the checks it skipped for a shared resource in the queue, to run as the rule on shared-resource checks under "Run a batch" says. Run the rebase, the checks it reruns, any other checks it skipped, and the fast-forward as one background command, so the user can keep writing while they run, and report when it ends. If it stops on a conflict or a failing check, handle that in the foreground as the rules above say, then run the rest in the background again. Update the queue, including the item's times and measurements, remove the worktree, delete the implementer's branch with `git branch -d`, and start items that became ready. Stop the integrated implementer, and each implementer you replaced after a restart, a takeover, or a redo, if the tools still list it as running or waiting, such as with Claude Code's `TaskStop`, as the user's rules for delegating work say. Without such rules, do the same.
 
