@@ -32,7 +32,7 @@ I talk to the agent in one main session, mostly by voice dictation. My [global a
 - **A point that needs a longer discussion gets its own session,** so it doesn't crowd the main session. See [Forks](#forks).
 - **After a break,** [warmup](skills/conversation/warmup/SKILL.md) says where the work stopped and suggests a few small steps to get back into it. It reads Claude Code and Codex session files from their default locations.
 - **Work that belongs in another repository goes there as a handoff.** When a discussion in one repository settles a change that belongs in another, [handoff](skills/conversation/handoff/SKILL.md) writes a document describing the change and gives me its path. I paste the path to an agent working in that repository. For example, a new rule for my global instructions agreed while working on another project goes to Archon this way.
-- **An effort across several repositories runs from one session.** When each repository has its own session open, [coordinate](skills/conversation/coordinate/SKILL.md) makes one session the hub. It sends each repository's session its work by message and collects their reports, so I follow the effort in one window. Each session still asks me in its own window before steps that need my approval, apart from a list I confirm once at the start.
+- **An effort across repositories runs from one session.** When each repository has its own session open, [coordinate](skills/conversation/coordinate/SKILL.md) makes the session that starts the effort its hub, usually the one where the need came up. It sends each repository's session its work by message and collects their reports, so I follow the effort in one window. Each session still asks me in its own window before steps that need my approval, apart from a list I confirm once at the start.
 
 ### Forks
 
@@ -76,7 +76,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 | --- | --- |
 | [clarify](skills/conversation/clarify/SKILL.md) | Explain a topic, how something works, or part of the conversation more clearly, or check the user's understanding, splitting longer explanations into manageable parts and answering one point at a time once the user is lost. Defaults to the last response. |
 | [collect](skills/conversation/collect/SKILL.md) | Take in the notes of the sessions below this one, at any depth, apply their decisions, queue the changes agreed for now, add the rest to the backlog, and write the handoffs they call for. |
-| [coordinate](skills/conversation/coordinate/SKILL.md) | Run one effort across several repositories from one hub session that messages a live session in each, instead of passing handoffs between them. |
+| [coordinate](skills/conversation/coordinate/SKILL.md) | Run one effort across repositories from the session that started it, the hub, which messages a live session in each other repository, instead of passing handoffs between them. |
 | [handoff](skills/conversation/handoff/SKILL.md) | Write a document so another agent can continue the work, in a new session or in another repository. |
 | [interrogate](skills/conversation/interrogate/SKILL.md) | Stress-test a plan or idea through structured rounds of questions. |
 | [pending](skills/conversation/pending/SKILL.md) | List only what waits on the user: answers needed, actions to take, and one line on what is running. |

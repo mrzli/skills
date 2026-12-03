@@ -1,19 +1,19 @@
 ---
 name: coordinate
-description: Coordinate live agent sessions in other repositories by message during one effort across several repositories, either as the hub session that holds the whole effort or as a participant that owns one repository. Use when the user wants one session to run work across repositories that each have a session open, or when a message from a hub session says to load this skill. A repository without a live session gets a handoff instead.
+description: Coordinate live agent sessions in other repositories by message during one effort, either as the hub session that started the effort and holds its state or as a participant that owns one repository. Use when the user asks a session to run work that needs live sessions in other repositories, even just one, or when a message from a hub session says to load this skill. A repository without a live session gets a handoff instead.
 argument-hint: "[repositories or sessions in the effort, or 'end']"
 ---
 
-Run one effort across several repositories from one session, the hub, which sends messages to the participants, a live session in each repository. Because the hub holds the whole state of the effort, the user follows it in one window instead of passing handoffs between repositories.
+Run one effort across repositories from one session, the hub, which sends messages to the participants, a live session in each of the other repositories. The effort may have a single participant. Because the hub holds the whole state of the effort, the user follows it in one window instead of passing handoffs between repositories.
 
 Use this skill for efforts across independent repositories, each with its own rules. For a family of repositories that share their rules, such as a root repository over its libraries, one session that owns all of them works better.
 
 ## Roles
 
-- Hub: the session where the user starts the effort. It sends each participant its work, information, and questions, collects their reports, and tells the user which windows wait on them.
+- Hub: the session that starts the effort, where the user starts it, usually the repository session where the need came up. The hub is a role in one effort, not a special kind of session, and it differs by effort. It sends each participant its work, information, and questions, collects their reports, and tells the user which windows wait on them.
 - Participant: the one session that owns a repository for the effort. It does all real work there, such as code, reviews, merges, and pushes, under that repository's own rules. It reports results and needs that concern other repositories to the hub.
 
-A session follows this skill as the hub when the user asks it to coordinate the effort, and as a participant when a message from a hub says to load it.
+A session follows this skill as the hub when the user asks it to coordinate the effort, and as a participant when a message from a hub says to load it. Choosing the hub is the user's call. A session does not decide on its own to hand the effort to a separate hub session, such as one in a parent folder.
 
 ## Rules for both roles
 
@@ -24,9 +24,9 @@ A session follows this skill as the hub when the user asks it to coordinate the 
 
 ## Hub
 
-The hub never changes a repository. It runs no commits, merges, fast-forwards, pushes, or other writing Git commands, even mechanical ones. A participant would otherwise work from a stale picture of its repository, such as expecting to push what was already pushed, and telling it afterward costs as much as asking it to do the step. Reading is unrestricted. Read any repository directly, such as its Git history and its `.scratch/` records, rather than asking a participant for what the hub can read.
+The hub never changes another session's repository. It runs no commits, merges, fast-forwards, pushes, or other writing Git commands there, even mechanical ones. A participant would otherwise work from a stale picture of its repository, such as expecting to push what was already pushed, and telling it afterward costs as much as asking it to do the step. A hub that runs inside a repository keeps working on it under its own rules. It is that repository's owner for the effort, and no other session is a participant there. Reading is unrestricted. Read any repository directly, such as its Git history and its `.scratch/` records, rather than asking a participant for what the hub can read.
 
-1. Find the live sessions. Each repository has one participant for the effort, also a repository the hub runs in, since the hub does not change it. When two sessions could work in one repository, ask the user which one to message, and message only that one.
+1. Find the live sessions. Each other repository has one participant for the effort. The hub's own repository has no separate participant. When two sessions could work in one repository, ask the user which one to message, and message only that one.
 2. Send each participant a starting message that:
    - says the hub coordinates an effort and names the hub's session, so the participant can reply,
    - tells the participant to load the `coordinate` skill, so both sides follow the same rules,
