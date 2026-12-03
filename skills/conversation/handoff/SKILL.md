@@ -31,7 +31,7 @@ Cover the scope's part of the work and the context it depends on, and leave out 
 
 ## In a coordinated effort
 
-During an effort run with the `coordinate` skill, pass a change another repository needs to the hub session by message instead, as that skill says. Write a handoff only for a repository with no live session.
+As a participant in an effort run with the `coordinate` skill, report a change another repository needs to the hub by message instead of writing a handoff. As the hub, write a handoff only for a repository with no live session.
 
 ## In a fork
 
