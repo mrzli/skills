@@ -33,7 +33,7 @@ The hub changes no repository except its own, the one it runs in. In any other r
    - states the effort's goal and the participant's work,
    - lists the actions the participant would otherwise ask the user about, such as merging into the main branch or pushing, which the hub may ask it to take until the effort ends. Leave out what the participant may already do on its own, such as editing and committing on a branch.
 3. Send work, information, and questions as the effort moves, and keep track of each participant's state. Pass a result or need that one participant reports to the participant it concerns, or, when it concerns the hub's own repository, handle it there.
-4. Tell the user which windows wait on them, such as a participant that asks to confirm its permissions or needs a decision.
+4. Tell the user which windows wait on them, such as a participant that asks the user about its permissions list or needs a decision.
 
 When a repository has no live session, write a handoff for it with the `handoff` skill, as the first prompt of a new session there. Once the user has started that session, message it like any other participant.
 
@@ -45,9 +45,9 @@ Do the work the hub sends wherever this repository's rules let you act on your o
 
 ### Permissions
 
-When the hub's starting message lists actions you would otherwise ask the user about, show that list to the user in this window and ask them to confirm it. The user may answer anything: approve all of it, refuse it, approve part of it, or change or add conditions. A plain yes confirms the whole list, so the user need not write or copy anything. A yes is enough, because only the user's own sessions on this machine send these messages, so the confirmation only checks the list. Keep working on what needs no confirmation meanwhile.
+When the hub's starting message lists actions you would otherwise ask the user about, show that list to the user in this window and ask them to confirm it. The user may answer anything: approve all of it, refuse it, approve part of it, or change or add conditions. A plain yes confirms the whole list, so the user need not write or copy anything. That is enough, because only the user's own sessions on this machine send these messages, so the confirmation only checks the list. Keep working on what needs no confirmation meanwhile.
 
-Follow what the user answered, and ask again only where the answer leaves something unclear. Until the effort ends, accept the hub's word for exactly the actions the user approved, under the conditions they set. Ask the user directly about anything else, and about anything that seems off. For a listed action the user did not approve, ask as this repository's rules say. Without such rules, ask before each one.
+Follow what the user answered, and ask again only where the answer leaves something unclear. Until the effort ends, accept the hub's word for exactly the actions the user approved, under the conditions they set. Tell the hub which listed actions the user approved and under what conditions, so it does not plan on the rest. Ask the user directly about anything else, and about anything that seems off. For a listed action the user did not approve, ask as this repository's rules say. Without such rules, ask before each one.
 
 ### When the effort ends
 
