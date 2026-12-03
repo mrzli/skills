@@ -4,7 +4,7 @@ Source: handoff from archon, `/tmp/handoff-skills-from-archon-cheaper-reviews.md
 
 ## 1. Size reviews, re-review only blocking or major fixes, trial middle-tier reviews of cheapest-tier items
 
-Status: integrated on `cheaper-reviews`; awaiting the user's request to merge into `master`.
+Status: integrated and merged into `master` on 2026-12-04.
 
 Implementer: Sonnet, because the change is rule text across two skill files whose wording must stay consistent with each other and with the user's global rules, with no design question left open. Review model: Opus.
 
