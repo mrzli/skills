@@ -19,7 +19,7 @@ Source: handoff `/tmp/handoff-skills-from-personal-coordinate-hub-role.md` (2026
 - Model: Sonnet, since the tidy pass needs judgment across many documents.
 - Footprint: `skills/conversation/coordinate/SKILL.md`, `.scratch/skills/collection-state.md`, any documentation file.
 - Depends on: 1.
-- Status: in progress.
-- Commits:
-- Times: started 04:31.
-- Measurements:
+- Status: integrated.
+- Commits: 71c627c.
+- Times: started 04:31, integrated 04:32 (implementer run 0.8 min).
+- Measurements: Sonnet; no restarts; reviewed by the main session: no findings; tidy pass found nothing, reading in full only the files the change touched, the rest unchanged since the full pass earlier on 12-03; 89k tokens.
