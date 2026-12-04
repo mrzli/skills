@@ -1,5 +1,6 @@
 import re
 import subprocess
+import time
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -36,7 +37,8 @@ class QueueTimeTests(unittest.TestCase):
         self.assertEqual(int(minutes), elapsed.total_seconds() // 60)
 
     def test_since_across_midnight_counts_the_whole_span(self):
-        since = (datetime.now() - timedelta(days=1, minutes=15)).strftime(STAMP)
+        # A fixed number of minutes, not calendar days, so a DST change cannot shift the count.
+        since = datetime.fromtimestamp(time.time() - 1455 * 60).strftime(STAMP)
         result = run_script(since)
         self.assertEqual(result.returncode, 0, result.stderr)
         minutes = int(LINE.match(result.stdout.strip()).group(2))
