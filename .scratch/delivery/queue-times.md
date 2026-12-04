@@ -4,7 +4,7 @@ Source: handoff from `.meta`, `/tmp/handoff-skills-from-.meta-queue-times.md` (2
 
 ## 1. Read queue times from the clock in `queue-work`
 
-Status: in progress.
+Status: integrated.
 Depends on: none.
 
 Decision:
@@ -20,6 +20,6 @@ Decision:
 
 Footprint: `skills/engineering/workflow/queue-work/SKILL.md`, `skills/engineering/workflow/queue-work/scripts/queue-time.sh` (new), possibly `scripts/tests/`, `.scratch/skills/routing-cases.tsv`, and whatever `tidy-docs` touches.
 
-Commits: none yet.
-Times: started 2026-12-04 03:11.
-Measurements: implementer Haiku.
+Commits: df4d9bb, 42315ba, ccdc565, 43487b9.
+Times: started 2026-12-04 03:11, integrated 2026-12-04 03:16, 5 min in all (read with queue-time.sh); implementer run 2m24s, fix run 25s.
+Measurements: implementer Haiku, no restarts, stalls, or takeovers; first full check run passed (59 tests); implementer about 95k tokens, fix about 100k cumulative. Sonnet review (implementer-run): 0 blocking, 0 major, 2 minor, 1 nit; 1 fix round on Haiku. Opus review-code: 0 blocking, 0 major, 2 minor, 1 nit, about 64k tokens; it caught one minor Sonnet missed (integration step had no pointer to queue-time.sh). Its three suggestions applied exactly on Haiku in 43487b9, no further review.
