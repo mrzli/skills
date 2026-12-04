@@ -20,6 +20,7 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 
 case ${1:-} in
   -h|--help) usage 0 ;;
+  --) shift ;;
   -*) usage ;;
 esac
 (($# <= 1)) || usage

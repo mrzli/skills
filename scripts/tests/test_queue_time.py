@@ -33,8 +33,7 @@ class QueueTimeTests(unittest.TestCase):
         now, minutes, since_out = match.groups()
         self.assertEqual(since_out, since)
         # Compare with the printed time, so a minute boundary between calls cannot fail the test.
-        elapsed = datetime.strptime(now, STAMP) - datetime.strptime(since_out, STAMP)
-        self.assertEqual(int(minutes), elapsed.total_seconds() // 60)
+        self.assertEqual(int(minutes), int(datetime.strptime(now, STAMP).timestamp() - datetime.strptime(since_out, STAMP).timestamp()) // 60)
 
     def test_since_across_midnight_counts_the_whole_span(self):
         # A fixed number of minutes, not calendar days, so a DST change cannot shift the count.
