@@ -13,7 +13,7 @@ Source: handoff from mrzli.github.io (fix the global instructions link in the RE
   - Model: fork of the main session (small change, no design question).
 - Footprint: `README.md`, `AGENTS.md`, `.scratch/backlog.md`.
 - Depends on: none.
-- Status: in progress.
-- Commits: none yet.
-- Times: started 2026-12-12 13:27.
-- Measurements: fork on the session's model.
+- Status: integrated.
+- Commits: 3074d49 (README and backlog), 9ecd883 (AGENTS.md).
+- Times: started 2026-12-12 13:27, integrated 2026-12-12 13:28, 1 min; fork run 22 s, review 15 s.
+- Measurements: fork on the session's model (Opus 5.5), no restarts or stalls; review-code on Opus: no findings; no fix rounds; no checks required for text-only changes; fork 65k tokens, review 47k tokens.
