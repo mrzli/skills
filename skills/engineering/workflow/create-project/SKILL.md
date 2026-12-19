@@ -40,7 +40,7 @@ When the project needs something no layer gives, such as a language the template
 
 ## Create
 
-Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository. Do not pass `--push`, since the push comes after the second commit.
+Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository.
 
 `create` makes the first commit, the plain template that passed `bin/dev verify`.
 
