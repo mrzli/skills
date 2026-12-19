@@ -6,7 +6,7 @@ description: Create a new project repository from the user's project template, w
 Create a project that is ready to work in. The user should not have to point out missing setup afterward. The work is done when:
 
 - the project exists with the layers it needs, and its `bin/dev verify` passes;
-- its starting files describe this project, and a search for `<!-- fill:` across the project finds nothing;
+- its starting files describe this project, and `bin/dev unfilled` lists no fill mark;
 - the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
 - the user has a short report of what was made and what is still open.
 
@@ -33,7 +33,7 @@ A layer is a folder of the template under `layers/` that gives a project part of
 - one layer for each of the project's languages, and the layers for its frameworks;
 - every layer that a picked layer requires.
 
-Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, which records the template layers the project uses, lists exactly these layers.
+Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, `.project-template.json` at its root, records the template layers the project uses and lists exactly these layers.
 
 When the `--layers` list lacks a required layer, `create` refuses the list and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
 
@@ -53,16 +53,16 @@ When `create` fails, report its output to the user. Its output says where it fai
 
 ## Fill the starting files
 
-The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark, such as `<!-- fill: the project's purpose -->`, which `create` leaves in place. Replace every mark with the text it asks for, from what was gathered. What each file says:
+The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark in its file's format, such as `<!-- fill: the project's purpose -->` in Markdown, which `create` leaves in place. Replace every mark with the text it asks for, from what was gathered. What each file says:
 
 - AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
 - The README: what the project is for, what it needs, and how to run it.
 - The architecture: the units the project starts with, which may use which, and what it touches outside the repository, such as stored data, other projects, and secrets. Record only what is decided.
 - The backlog: the first items, starting with the first slice of work, then the follow-up work the conversation or handoff names. Put every undecided question here as an open item instead of deciding it in the other files.
 
-Write the text as the `writing-text` skill describes. When every file is filled, search the project for `<!-- fill:`. The search must find nothing.
+Write the text as the `writing-text` skill describes. When every file is filled, run `bin/dev unfilled <path>` from `project-template`. It lists the fill marks left in the layers' starting files and exits with status 1 when any remain. Fill what it lists, and run it again until it lists none.
 
-Files a layer owns whole, listed under `owned` in its `sync.json`, also belong to the template. Do not edit them.
+Some files belong to the template. Do not edit the marker file, `.project-template.json`, which only `create`, `add`, and `sync` write, or the files a layer owns whole, listed under `owned` in its `sync.json`.
 
 Some files are merged: the template owns part of each, and its `sync` command keeps that part up to date. In a JSON file, it owns some fields and entries. In a text file, it owns a block between marker comments, such as `# project-template begin` and `# project-template end`. Each picked layer's `sync.json` lists its merged files under `merged`. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
 
