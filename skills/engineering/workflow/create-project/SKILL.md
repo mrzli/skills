@@ -20,7 +20,7 @@ Collect, in one round of questions:
 
 - the project's purpose, in a few sentences, and the one-sentence description for GitHub;
 - its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app;
-- its path, where `create` takes the GitHub owner and the name from the last two folders. The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit. Suggest an owner from the existing folders there, such as the one the user's other projects use, and a name from the project's purpose;
+- its path, where `create` takes the GitHub owner and the name from the last two folders. The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit. Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use, and a name from the project's purpose;
 - whether to create the GitHub repository, private or public, and whether to push. Creating a repository on GitHub and pushing to it are outward-facing, so the user's answer here is what allows them. Ask again before either step if the plan changes afterward.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
