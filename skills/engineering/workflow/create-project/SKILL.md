@@ -46,9 +46,9 @@ Run `create` with the path, the layers, and the description. Add the GitHub visi
 
 When `create` fails, report its output to the user. Its output says where it failed, and that decides the next step:
 
-- In its checks, before it writes anything, nothing has changed. Examples are an existing path, a missing owner folder, an invalid name, uncommitted changes in the template, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name, ask the user. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again.
+- A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted changes in the template, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name or an existing GitHub repository, ask the user. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again.
 - While it makes the local project, `create` removes the unfinished folder. Fix the cause and run the same command again.
-- While it creates the GitHub repository, the local project stays. Go on with filling and committing. Once the cause is fixed, create the repository before the push with the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`.
+- While it creates the GitHub repository, the local project stays. Go on with filling and committing. Once the cause is fixed, and before any push, create the repository with the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`.
 
 ## Fill the starting files
 
