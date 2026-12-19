@@ -17,6 +17,7 @@ Use the map below as a starting point. Read the recommended skill before describ
 
 | Situation | Skill |
 | --- | --- |
+| Create a new project repository from the project template | `create-project` |
 | Answer a concrete unknown with evidence or an experiment | `investigate` |
 | Choose a technical approach or resolve design tradeoffs | `design` |
 | Assess an existing change before proceeding | `review-code` |

@@ -1,0 +1,69 @@
+---
+name: create-project
+description: Create a new project repository from the user's project template, with its layers, its starting files filled in for the project, and optionally its GitHub repository. Use when the user asks to create, start, set up, or scaffold a new project or repository. Not for adding the template to an existing project.
+---
+
+Create a project that is ready to work in. The user should not have to point out missing setup afterward. The work is done when:
+
+- the project exists with the layers it needs, and its `bin/dev verify` passes;
+- its starting files describe this project, with no placeholder or template text left;
+- the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
+- the user has a short report of what was made and what is still open.
+
+`create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, as `bin/dev create`. Read the template's README for its current interface and layers before you start, and follow it where it differs from this skill.
+
+This skill does not join an existing project to the template. Point the user to the template's `add` command for that.
+
+## Gather what the project needs
+
+Collect, in one round of questions:
+
+- the project's purpose, in a few sentences, and the one-sentence description for GitHub;
+- its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app;
+- its path, `<projects root>/<owner>/<name>`, where `create` takes the GitHub owner and the name from the last two folders. Suggest one from where the user's other projects live;
+- whether to create the GitHub repository, private or public, and whether to push. Creating a repository on GitHub and pushing to it are outward-facing, so the user's answer here is what allows them. Ask again before either step if the plan changes afterward.
+
+Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
+
+## Pick the layers
+
+A layer is a folder of the template under `layers/` that gives a project part of its files, such as general rules, the tooling, or one language. Pick from the layers the template's README lists:
+
+- the general and tooling layers, unless `create` adds them on its own;
+- one layer for each of the project's languages, and the layers for its frameworks.
+
+When the project needs something no layer gives, such as a language the template lacks, tell the user before creating. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
+
+## Create
+
+Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository. Do not pass `--push`, since the push comes after the second commit.
+
+`create` makes the first commit, the plain template that passed `bin/dev verify`. When it fails, report its output and fix the cause. Do not finish a half-made project by hand.
+
+## Fill the starting files
+
+The starting files are the ones the layers copy once for the project to own: AGENTS.md, the README, the architecture document, and the backlog. Find them through the template's README and the layers, not by guessing their paths. Fill each one from what was gathered:
+
+- AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
+- The README: what the project is for, what it needs, and how to run it.
+- The architecture: the units the project starts with, which may use which, and what it touches outside the repository, such as stored data, other projects, and secrets. Record only what is decided.
+- The backlog: the first items, starting with the first slice of work, then the follow-up work the conversation or handoff names. Put every undecided question here as an open item instead of deciding it in the other files.
+
+Remove every placeholder and every template instruction meant for this step. Write the text as the `writing-text` skill describes.
+
+Then check the setup as a whole for what this project needs and the layers did not give, such as a `.env.template` for its secrets, ignore rules for files it generates, or a data folder outside the repository that it writes to. Add what is specific to the project, and report the rest as gaps in the template.
+
+## Commit
+
+Run `bin/dev verify` in the new project, and commit the filled files as the second commit. Follow the user's rules for branches and review, since AGENTS.md holds rules that agents follow. Without such rules, commit on `master`.
+
+When the user asked for it, push `master` and set its upstream, once the second commit is on it.
+
+## Report
+
+Tell the user:
+
+- the path, the layers, and the GitHub repository with its visibility, or that none was made;
+- the starting files and what each now says, in a line each;
+- the open items in the backlog;
+- any gap found in the template, with a handoff for `project-template` when the user agrees to the change.
