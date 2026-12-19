@@ -15,3 +15,11 @@ Update to the draft `create-project` skill on branch `create-project`, from the 
 - Depends on: none.
 - Status: in progress.
 - Times: started 2026-12-19 16:59.
+
+## 2. Remove create's --push
+
+- Decision: `create` no longer has `--push`; its interface is `bin/dev create <path> --layers <layers> --description <text> [--repo private|public]`. In `skills/engineering/workflow/create-project/SKILL.md`, remove every mention of `create`'s `--push`, such as "Do not pass `--push`, since the push comes after the second commit." The skill's own push, `git push -u origin master` after the second commit is on `master`, stays as written.
+- Model: a fork of this session (a small change in one section). Review with `review-code` on the most capable model, together with item 1 if both are ready.
+- Footprint: the skill's SKILL.md, section "Create".
+- Depends on: item 1 (same section).
+- Status: agreed.
