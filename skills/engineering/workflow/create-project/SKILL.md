@@ -27,10 +27,14 @@ Use what the conversation and any handoff or design record already settle, such 
 
 ## Pick the layers
 
-A layer is a folder of the template under `layers/` that gives a project part of its files, such as general rules, the tooling, or one language. Pick from the layers the template's README lists:
+A layer is a folder of the template under `layers/` that gives a project part of its files, such as general rules, the tooling, or one language. Pick from the layers the template's README lists. `create` adds no layer on its own, so list every one the project needs:
 
-- the general and tooling layers, unless `create` adds them on its own;
+- the general and tooling layers;
 - one layer for each of the project's languages, and the layers for its frameworks.
+
+Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file records exactly this list.
+
+Each layer's `sync.json` lists the layers it requires, and `create` refuses a list that lacks one and names it. Add the missing layer when it fits the project. Otherwise ask the user.
 
 When the project needs something no layer gives, such as a language the template lacks, tell the user before creating. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
 
