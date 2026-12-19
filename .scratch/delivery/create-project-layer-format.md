@@ -14,5 +14,7 @@ Update to the draft `create-project` skill on branch `create-project`, from the 
 - Model: a fork of this session (several spots in one skill, decision fully specified). Review with `review-code` on the most capable model.
 - Footprint: the skill's SKILL.md.
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-19 17:11.
+- Status: integrated.
+- Commits: aa32eb7, fec918b.
+- Times: started 2026-12-19 17:11, integrated 2026-12-19 17:14, 3 minutes. Implementer run 38 s, fixes 12 s.
+- Measurements: fork on this session's model (Opus 5.5), no restarts, stalls, or takeovers. Review (Opus): 0 blocking, 0 major, 5 minor, 1 nit, fixed in one round exactly as suggested, no escalation. First run of the required checks passed. Tokens: implementer 176k, review 55k.
