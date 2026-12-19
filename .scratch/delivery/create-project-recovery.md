@@ -13,8 +13,10 @@ Update to the draft `create-project` skill on branch `create-project`, from the 
 - Model: a fork of this session (a small change in one section). Review with `review-code` on the most capable model.
 - Footprint: the skill's SKILL.md, section "Create".
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-19 16:59.
+- Status: integrated.
+- Commits: ad340de, bd36452 (review fixes, shared with item 2).
+- Times: started 2026-12-19 16:59, integrated 2026-12-19 17:01, 2 minutes. Implementer run 22 s.
+- Measurements: fork on this session's model (Opus 5.5), no restarts, stalls, or takeovers. Review (Opus, together with item 2): 0 blocking, 0 major, 2 minor, 2 nits, fixed in one round exactly as suggested, no escalation. No required checks apply. Tokens: implementer 125k, review 55k.
 
 ## 2. Remove create's --push
 
@@ -22,4 +24,7 @@ Update to the draft `create-project` skill on branch `create-project`, from the 
 - Model: a fork of this session (a small change in one section). Review with `review-code` on the most capable model, together with item 1 if both are ready.
 - Footprint: the skill's SKILL.md, section "Create".
 - Depends on: item 1 (same section).
-- Status: agreed.
+- Status: integrated.
+- Commits: 402aa73.
+- Times: started 2026-12-19 17:00, integrated 2026-12-19 17:01, 1 minute. Run in the same fork after item 1, 17 s.
+- Measurements: as item 1; the shared review had no finding on this commit.
