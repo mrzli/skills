@@ -6,11 +6,11 @@ description: Create a new project repository from the user's project template, w
 Create a project that is ready to work in. The user should not have to point out missing setup afterward. The work is done when:
 
 - the project exists with the layers it needs, and its `bin/dev verify` passes;
-- its starting files describe this project, with no placeholder or template text left;
+- its starting files describe this project, and a search for `<!-- fill:` across the project finds nothing;
 - the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
 - the user has a short report of what was made and what is still open.
 
-`create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, as `bin/dev create`. Read the template's README for its current interface and layers before you start, and follow it where it differs from this skill.
+`create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, as `bin/dev create`. Read the template's README for `create`'s current interface before you start, and follow it where it differs from this skill. The layers come from `bin/dev layers`, as "Pick the layers" describes.
 
 This skill does not join an existing project to the template. Point the user to the template's `add` command for that.
 
@@ -27,14 +27,15 @@ Use what the conversation and any handoff or design record already settle, such 
 
 ## Pick the layers
 
-A layer is a folder of the template under `layers/` that gives a project part of its files, such as general rules, the tooling, or one language. Pick from the layers the template's README lists. `create` adds no layer on its own, so list every one the project needs:
+A layer is a folder of the template under `layers/` that gives a project part of its files, such as general rules, the tooling, or one language. Run `bin/dev layers` from `project-template`. It prints each layer's path, its one-line description, the layers it requires, and its starting files. `create` adds no layer on its own, so pick every one the project needs from that output:
 
 - the general and tooling layers;
-- one layer for each of the project's languages, and the layers for its frameworks.
+- one layer for each of the project's languages, and the layers for its frameworks;
+- every layer that a picked layer requires.
 
 Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, which records the template layers the project uses, lists exactly these layers.
 
-Each layer's `sync.json` lists the layers it requires. When the list lacks one, `create` refuses it and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
+When the list lacks a required layer, `create` refuses it and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
 
 When the project needs something no layer gives, such as a language the template lacks, tell the user before creating. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
 
@@ -52,14 +53,16 @@ When `create` fails, report its output to the user. Its output says where it fai
 
 ## Fill the starting files
 
-The starting files are the ones the layers copy once for the project to own: AGENTS.md, the README, the architecture document, and the backlog. Find them through the template's README and the layers, not by guessing their paths. Fill each one from what was gathered:
+The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark, such as `<!-- fill: the project's purpose -->`, which `create` leaves in place. Replace every mark with the text it asks for, from what was gathered:
 
 - AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
 - The README: what the project is for, what it needs, and how to run it.
 - The architecture: the units the project starts with, which may use which, and what it touches outside the repository, such as stored data, other projects, and secrets. Record only what is decided.
 - The backlog: the first items, starting with the first slice of work, then the follow-up work the conversation or handoff names. Put every undecided question here as an open item instead of deciding it in the other files.
 
-Remove every placeholder and every template instruction meant for this step. Write the text as the `writing-text` skill describes.
+Write the text as the `writing-text` skill describes. When every file is filled, search the project for `<!-- fill:`. The search must find nothing.
+
+Merged files belong to the template. They are JSON files with fields the template owns, and text files with a marked block that the template's sync keeps up to date. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
 
 Then check the setup as a whole for what this project needs and the layers did not give, such as a `.env.template` for its secrets, ignore rules for files it generates, or a data folder outside the repository that it writes to. Add what is specific to the project, and report the rest as gaps in the template.
 
