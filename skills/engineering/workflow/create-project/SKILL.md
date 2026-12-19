@@ -6,7 +6,7 @@ description: Create a new project repository from the user's project template, w
 Create a project that is ready to work in. The user should not have to point out missing setup afterward. The work is done when:
 
 - the project exists with the layers it needs, and its `bin/dev verify` passes;
-- its starting files describe this project, and the template's `bin/dev unfilled <path>` lists no fill mark;
+- its starting files describe this project, the template's `bin/dev unfilled <path>` lists no fill mark, and the steps of the template's README "After create" section that apply are done;
 - the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
 - the user has a short report of what was made and what is still open.
 
@@ -49,18 +49,18 @@ When `create` fails, report its output to the user. Its output says where it fai
 
 - A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted changes in the template, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name or an existing GitHub repository, ask the user. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again.
 - While it makes the local project, `create` removes the unfinished folder. Fix the cause and run the same command again.
-- While it creates the GitHub repository, the local project stays. Go on with filling and committing. Before any push, fix the cause and run the step `create` names. When the repository was not created, that is the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`. When only setting `origin` failed, it prints the command that sets it.
+- While it creates the GitHub repository, the local project stays. Go on with filling and committing. Before any push, run the step `create` names, once any cause it reports is fixed. When the repository was not created, that is the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`. When only setting `origin` failed, it prints the command that sets it.
 
 ## Fill the starting files
 
-The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark in its file's format, such as `<!-- fill: the project's purpose -->` in Markdown, which `create` leaves in place. Replace each mark with the text it asks for, from what was gathered, or resolve it as the mark says, such as removing it when the mark says to. Some starting files carry no mark, such as the backlog. Write their content too. What each file says:
+The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark in its file's format, such as `<!-- fill: the project's purpose -->` in Markdown, which `create` leaves in place. Replace each mark with the text it asks for, from what was gathered, or do what the mark says instead, such as removing it when the project has nothing for it yet. The backlog carries no mark, so `bin/dev unfilled` does not list it. Write it as the list below describes. The project's tooling notes, `tools/docs/conventions/project.md`, carry none either, and the README's "After create" steps cover them. What each file says:
 
 - AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
 - The README: what the project is for, what it needs, and how to run it.
 - The architecture: the units the project starts with, which may use which, and what it touches outside the repository, such as stored data, other projects, and secrets. Record only what is decided.
 - The backlog: the first items, starting with the first slice of work, then the follow-up work the conversation or handoff names. Put every undecided question here as an open item instead of deciding it in the other files.
 
-Write the text as the `writing-text` skill describes. When every file is filled, run `bin/dev unfilled <path>` from `project-template`. It lists the fill marks left in the layers' starting files and exits with status 1 when any remain. Fill what it lists, and run it again until it lists none. It finds only marks, so it does not check the starting files that carry none.
+Write the text as the `writing-text` skill describes. When every file is filled, run `bin/dev unfilled <path>` from `project-template`. It lists the fill marks left in the layers' starting files and exits with status 1 when any remain. Fill what it lists, and run it again until it lists none.
 
 Some files belong to the template. Do not edit them:
 
@@ -69,7 +69,7 @@ Some files belong to the template. Do not edit them:
 
 Some files are merged: the template owns part of each, and its `sync` command keeps that part up to date. In a JSON file, it owns some fields and entries. In a text file, it owns a block between marker comments, such as `# project-template begin` and `# project-template end`. Each picked layer's `sync.json` lists its merged files under `merged`. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
 
-Then do the steps in the "After create" section of the template's README that apply to this project, such as writing the project's specifics in `tools/docs/conventions/project.md`. Its steps to fill the marks, commit, and push are this skill's own, here and in "Commit".
+Then do the steps in the "After create" section of the template's README that apply to this project, such as writing the project's specifics in `tools/docs/conventions/project.md`. Its steps to fill the marks, commit, and push are this skill's own, in this section and in "Commit".
 
 Last, check the setup as a whole for what this project needs and the layers did not give, such as a `.env.template` for its secrets, ignore rules for files it generates, or a data folder outside the repository that it writes to. Add what is specific to the project, and report the rest as gaps in the template.
 
