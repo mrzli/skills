@@ -20,7 +20,7 @@ Collect, in one round of questions:
 
 - the project's purpose, in a few sentences, and the one-sentence description for GitHub;
 - its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app;
-- its path, `<projects root>/<owner>/<name>`, where `create` takes the GitHub owner and the name from the last two folders. Suggest one from where the user's other projects live;
+- its path, where `create` takes the GitHub owner and the name from the last two folders. A project with the tooling layer must sit at `~/projects/personal/<owner>/<name>`, because the tooling finds the template's libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit;
 - whether to create the GitHub repository, private or public, and whether to push. Creating a repository on GitHub and pushing to it are outward-facing, so the user's answer here is what allows them. Ask again before either step if the plan changes afterward.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
@@ -53,7 +53,7 @@ When `create` fails, report its output to the user. Its output says where it fai
 
 ## Fill the starting files
 
-The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark in its file's format, such as `<!-- fill: the project's purpose -->` in Markdown, which `create` leaves in place. Replace each mark with the text it asks for, from what was gathered, or do what the mark says instead, such as removing it when the project has nothing for it yet. The backlog carries no mark, so `bin/dev unfilled` does not list it. Write it as the list below describes. The project's tooling notes, `tools/docs/conventions/project.md`, carry none either, and the README's "After create" steps cover them. What each file says:
+The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark in its file's format, such as `<!-- fill: the project's purpose -->` in Markdown, which `create` leaves in place. Replace each mark with the text it asks for, from what was gathered, or do what the mark says instead, such as removing it when the project has nothing for it yet. The project's tooling notes, `tools/docs/conventions/project.md`, carry no mark, so `bin/dev unfilled` does not list them. The README's "After create" steps cover them. What each file says:
 
 - AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
 - The README: what the project is for, what it needs, and how to run it.
