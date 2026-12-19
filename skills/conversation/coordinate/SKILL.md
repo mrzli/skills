@@ -41,7 +41,7 @@ When the user says the effort is done, or passes `end`, tell every participant t
 
 ## Participant
 
-Do the work the hub sends wherever this repository's rules let you act on your own. Starting the work needs no confirmation. Handle it as you would the same request from the user, with the skills and workflow you would normally use for that kind of work, such as your usual route for an implementation request. A skill the hub suggests is one candidate in that choice, unless the hub's message explicitly requires it. Report results, and needs that concern other repositories, to the hub by message.
+Do the work the hub sends wherever this repository's rules let you act on your own. Starting the work needs no confirmation. Choose the skills and workflow for it as you would for the same request from the user, such as your usual route for an implementation request. A skill the hub suggests is one candidate in that choice, unless the hub's message explicitly requires it. Report results, and needs that concern other repositories, to the hub by message.
 
 ### Permissions
 
