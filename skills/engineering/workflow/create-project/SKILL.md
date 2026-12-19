@@ -32,9 +32,9 @@ A layer is a folder of the template under `layers/` that gives a project part of
 - the general and tooling layers;
 - one layer for each of the project's languages, and the layers for its frameworks.
 
-Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file records exactly this list.
+Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, which records the template layers the project uses, lists exactly these layers.
 
-Each layer's `sync.json` lists the layers it requires, and `create` refuses a list that lacks one and names it. Add the missing layer when it fits the project. Otherwise ask the user.
+Each layer's `sync.json` lists the layers it requires. When the list lacks one, `create` refuses it and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
 
 When the project needs something no layer gives, such as a language the template lacks, tell the user before creating. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
 
@@ -42,7 +42,7 @@ When the project needs something no layer gives, such as a language the template
 
 Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository. Do not pass `--push`, since the push comes after the second commit.
 
-`create` makes the first commit, the plain template that passed `bin/dev verify`. When it fails, report its output and fix the cause. Do not finish a half-made project by hand.
+`create` makes the first commit, the plain template that passed `bin/dev verify`. When it fails, report its output and fix the cause. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again. Do not finish a half-made project by hand.
 
 ## Fill the starting files
 
