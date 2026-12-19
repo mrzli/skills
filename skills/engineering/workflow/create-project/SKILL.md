@@ -10,7 +10,7 @@ Create a project that is ready to work in. The user should not have to point out
 - the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
 - the user has a short report of what was made and what is still open.
 
-`create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, as `bin/dev create`. Read the template's README for `create`'s current interface before you start, and follow it where it differs from this skill. The layers come from `bin/dev layers`, as "Pick the layers" describes.
+`create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, as `bin/dev create`. Read the template's README for the current interface of `create` and `repo create` before you start, and follow it where it differs from this skill. The layers come from `bin/dev layers`, as "Pick the layers" describes.
 
 This skill does not join an existing project to the template. Point the user to the template's `add` command for that.
 
@@ -35,7 +35,7 @@ A layer is a folder of the template under `layers/` that gives a project part of
 
 Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, which records the template layers the project uses, lists exactly these layers.
 
-When the list lacks a required layer, `create` refuses it and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
+When the `--layers` list lacks a required layer, `create` refuses the list and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
 
 When the project needs something no layer gives, such as a language the template lacks, tell the user before creating. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
 
@@ -53,7 +53,7 @@ When `create` fails, report its output to the user. Its output says where it fai
 
 ## Fill the starting files
 
-The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark, such as `<!-- fill: the project's purpose -->`, which `create` leaves in place. Replace every mark with the text it asks for, from what was gathered:
+The starting files are the ones the layers copy once for the project to own, such as AGENTS.md, the README, the architecture document, and the backlog. `bin/dev layers` lists them for each picked layer. `create` fills in the project's name, owner, and description itself. Each part left to write carries a fill mark, such as `<!-- fill: the project's purpose -->`, which `create` leaves in place. Replace every mark with the text it asks for, from what was gathered. What each file says:
 
 - AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
 - The README: what the project is for, what it needs, and how to run it.
@@ -62,7 +62,9 @@ The starting files are the ones the layers copy once for the project to own, suc
 
 Write the text as the `writing-text` skill describes. When every file is filled, search the project for `<!-- fill:`. The search must find nothing.
 
-Merged files belong to the template. They are JSON files with fields the template owns, and text files with a marked block that the template's sync keeps up to date. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
+Files a layer owns whole, listed under `owned` in its `sync.json`, also belong to the template. Do not edit them.
+
+Some files are merged: the template owns part of each, and its `sync` command keeps that part up to date. In a JSON file, it owns some fields and entries. In a text file, it owns a block between marker comments, such as `# project-template begin` and `# project-template end`. Each picked layer's `sync.json` lists its merged files under `merged`. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
 
 Then check the setup as a whole for what this project needs and the layers did not give, such as a `.env.template` for its secrets, ignore rules for files it generates, or a data folder outside the repository that it writes to. Add what is specific to the project, and report the rest as gaps in the template.
 
