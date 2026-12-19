@@ -42,7 +42,13 @@ When the project needs something no layer gives, such as a language the template
 
 Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository. Do not pass `--push`, since the push comes after the second commit.
 
-`create` makes the first commit, the plain template that passed `bin/dev verify`. When it fails, report its output and fix the cause. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again. Do not finish a half-made project by hand.
+`create` makes the first commit, the plain template that passed `bin/dev verify`.
+
+When `create` fails, report its output to the user. Its output says where it failed, and that decides the next step:
+
+- In its checks, before it writes anything, nothing has changed. Examples are an existing path, a missing owner folder, an invalid name, uncommitted changes in the template, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name, ask the user. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again.
+- While it makes the local project, `create` removes the unfinished folder. Fix the cause and run the same command again.
+- While it creates the GitHub repository, the local project stays. Go on with filling and committing. Once the cause is fixed, create the repository before the push with the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`.
 
 ## Fill the starting files
 
