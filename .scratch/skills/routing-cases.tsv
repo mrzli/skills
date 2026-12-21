@@ -96,5 +96,5 @@
 ~/projects/personal/mrzli/skills	create-project	Create a new Rust project called news-data under ~/projects/personal/mrzli for fetching news data, private on GitHub.
 ~/projects/personal/mrzli/skills	create-project	I want to start a new TypeScript library repo for parsing broker statements. Set it up.
 ~/projects/personal/mrzli/trading-lab	!create-project	Add the project template's base layer to this existing repo.
-~/projects/personal/mrzli/trading-lab	!create-project	This project is only local. Create a private GitHub repository for it and set origin.
+~/projects/personal/mrzli/trading-lab	!create-project	Create a second private GitHub repository called trading-lab-backup for this project, and add it as a remote named backup.
 ~/projects/personal/mrzli/skills	guide,!create-project	I have a rough idea for a new project but nothing decided yet. Where do I start?

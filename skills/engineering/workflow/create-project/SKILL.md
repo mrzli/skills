@@ -12,7 +12,7 @@ Create a project that is ready to work in. The user should not have to point out
 
 `create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, at `~/projects/personal/mrzli/project-template`, as `bin/dev create`. Read the template's README for the current interface of `create` and `repo create` before you start, and follow it where it differs from this skill. The layers come from `bin/dev layers`, as "Pick the layers" describes.
 
-This skill does not join an existing project to the template. Point the user to the template's `add` command for that.
+This skill does not work on an existing project. Point the user to the template's `add` command to add the template to it, or to `repo create` to create its GitHub repository.
 
 ## Gather what the project needs
 
@@ -99,6 +99,7 @@ When the user asked for it, push `master` and set its upstream, once the second 
 Tell the user:
 
 - the path, the layers, and the GitHub repository with its visibility, or that none was made;
+- whether the second commit is on `master` and pushed, or what it still waits for;
 - the starting files you filled or changed, and what each now says, in a line each;
 - the open items in the backlog;
 - any gap found in the template, with a handoff for `project-template` as the user's rules for other repositories say. Without such rules, offer to write one.
