@@ -61,7 +61,7 @@ Trial of middle-tier reviews of cheapest-tier items, to remove cleanly later:
 
 Trial of middle-tier fixes of major findings, to remove cleanly later:
 
-- On an item implemented on the cheapest or middle tier, fix a major finding on the middle tier instead: by the implementer, resumed, when it runs on that tier, and otherwise by a fresh middle-tier agent. When the item also has a blocking finding, have one agent on the most capable model fix both. Major findings on items that a fork or the most capable tier implemented keep the most capable model.
+- On an item implemented on the cheapest or middle tier, fix a major finding on the middle tier instead: by the implementer, resumed, when it runs on that tier, and otherwise by a fresh middle-tier agent. Name the most capable model as the review model in the fresh agent's brief, so it leaves any remaining blocking or major finding to you. When the item also has a blocking finding, have one agent on the most capable model fix both. Major findings on items that a fork or the most capable tier implemented keep the most capable model.
 - If a blocking or major finding remains after a middle-tier fix, have the most capable model fix it. The rule on redoing the item, under "Integrate and report", applies only when one still remains after that second fix.
 - Record in the item's measurements line the model that fixed each major finding, and whether the review of that fix found a blocking or major finding.
 
@@ -99,7 +99,7 @@ Brief each review by the item's size and risk. For a contained item, the reviewe
 Grade each review's findings on `review-code`'s severity scale, or have its reviewer grade them. Design findings go to the user as recommended changes, as `review-code` says. Without a model choice, every fix runs on the session's model. Otherwise, fix the findings of your review, and those the implementer left unresolved, by their severity:
 
 - Give minor findings and nits to an agent on the implementer's model, such as the implementer resumed with them.
-- Run the fix of a blocking or major finding on the most capable model, except for the trial of middle-tier fixes of major findings. If a blocking or major finding remains after that fix and the implementer ran on a cheaper model, have the most capable model redo the item from its base commit. Otherwise, report the remaining finding to the user.
+- Run the fix of a blocking or major finding on the most capable model, except for the trial of middle-tier fixes of major findings. If a blocking or major finding remains after the most capable model's fix and the implementer ran on a cheaper model, have the most capable model redo the item from its base commit. Otherwise, report the remaining finding to the user.
 
 Review each fix by what it fixes:
 
