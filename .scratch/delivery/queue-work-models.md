@@ -8,8 +8,10 @@ Source: the user's approval on 2026-12-21, after a review of which models the sk
 - Model: a fork of this session (a few lines, decision fully specified).
 - Footprint: queue-work's SKILL.md.
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-21 23:09.
+- Status: integrated on branch `queue-work-models`.
+- Commits: 3a0c283, 7ce7278 (review fix).
+- Times: started 2026-12-21 23:09, integrated 2026-12-21 23:11, 2 min since 2026-12-21 23:09 (both items together).
+- Measurements: fork (Opus), no restarts, 207k tokens for both items; Opus review of both: 0 blocking, 0 major, 0 minor, 1 nit, applied exactly.
 
 ## 2. Trial: fix major findings on the middle tier
 
@@ -24,5 +26,7 @@ Source: the user's approval on 2026-12-21, after a review of which models the sk
 - Model: the same fork as item 1.
 - Footprint: queue-work's SKILL.md and worktree-agent.md, .scratch/skills/collection-state.md.
 - Depends on: 1.
-- Status: in progress.
-- Times: started 2026-12-21 23:09.
+- Status: integrated on branch `queue-work-models`.
+- Commits: daddb63, 7ce7278 (review fix).
+- Times: started 2026-12-21 23:09, integrated 2026-12-21 23:11, 2 min since 2026-12-21 23:09 (both items together).
+- Measurements: as item 1; Opus review: 0 blocking, 1 major (a fresh middle-tier fixer was not told the review model), applied exactly by the main session on Opus, re-reviewed on Opus: resolved, nothing new. Reviews 63k tokens before the re-review.
