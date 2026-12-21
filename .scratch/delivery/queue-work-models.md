@@ -1,6 +1,6 @@
 # Queue: queue-work's models for fixes and reviews
 
-Source: the user's approval on 2026-12-21, after a review of which models the skills use now that Opus 5.6 and Sonnet 5.6 are out. The two items share a file and one agent. The restart of the middle-tier review trial is a separate, undecided question: leave that trial's rules as they are.
+Source: the user's approval on 2026-12-21, after a review of which models the skills use now that Opus 5.6 and Sonnet 5.6 are out. The two items share a file and one agent. Item 3 was approved afterward, on the same day.
 
 ## 1. Name the most capable tier's model
 
@@ -30,3 +30,17 @@ Source: the user's approval on 2026-12-21, after a review of which models the sk
 - Commits: daddb63, 7ce7278 (review fix).
 - Times: started 2026-12-21 23:09, integrated 2026-12-21 23:11, 2 min since 2026-12-21 23:09 (both items together).
 - Measurements: as item 1; Opus review: 0 blocking, 1 major (a fresh middle-tier fixer was not told the review model), applied exactly by the main session on Opus, re-reviewed on Opus: resolved, nothing new. Reviews 63k tokens before the re-review.
+
+## 3. Restart the trial of middle-tier reviews
+
+- Decision: restart the trial of middle-tier reviews of cheapest-tier items for Sonnet 5.6:
+  - In queue-work's `SKILL.md`, the most capable model also reviews every cheapest-tier item while the trial runs, not only the first two of each queue. The middle tier still reviews each one first.
+  - The item's measurements line gives each review's model with its version, such as Sonnet 5.6, so results of different versions are not mixed. The rest of what it records stays.
+  - When the most capable review finds a blocking or major finding that the middle-tier review missed, the main agent tells the user in the item's report that this ends the trial.
+  - In `.scratch/skills/collection-state.md`, split the trial out of its row, which also covers review sizing and re-reviews. The sizing and re-review part keeps its row, date, and matching criteria. The restarted trial gets its own row, dated 12-21, with the earlier result: under Sonnet 5.5, in at least 3 of 22 compared items the Opus review found a blocking or major finding the Sonnet review missed (mrzli.github.io `how-i-work-restructure`, trading-lab `file-unit` and `index-holding-layout`). Keep if ten compared items reviewed by Sonnet 5.6, across all projects, have no such miss: then drop the extra review, so the middle tier alone reviews cheapest-tier items. Revise on the first such miss: end the trial, so the most capable model reviews these items.
+  - Items on the middle or most capable tier, forks, and reviews of fixes are unaffected.
+- Model: a fork of this session (a few lines, decision fully specified).
+- Footprint: queue-work's SKILL.md, .scratch/skills/collection-state.md.
+- Depends on: 2.
+- Status: in progress.
+- Times: started 2026-12-21 23:16.
