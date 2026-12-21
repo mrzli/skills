@@ -70,7 +70,7 @@ The project's tooling notes, `tools/docs/conventions/project.md`, carry no mark,
 
 What each file says:
 
-- AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them. Add a rule to read them before changing code, tests, or documentation, and name each folder the project has under `docs/conventions/shared/`, such as `base/` and `rust/`. The template's AGENTS.md and its fill marks do not mention these folders, so agents would otherwise not read them.
+- AGENTS.md: the project's own rules beside the shared conventions the layers give, as the `writing-agents` skill describes. Keep the shared rules where the template puts them.
 - The README: what the project is for, what it needs, and how to run it.
 - The architecture: the units the project starts with, which may use which, and what it touches outside the repository, such as stored data, other projects, and secrets. Record only what is decided.
 - The backlog: the first items, starting with the first slice of work, then the follow-up work the conversation or handoff names. Put every undecided question here as an open item instead of deciding it in the other files.
