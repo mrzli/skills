@@ -95,6 +95,6 @@
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	Message from session personal-12: I am the hub for an effort across trading-app and trading-lab. Load the coordinate skill, then add a keyboard shortcut to the chart that resets the zoom to show all bars, and report back to me when it is committed. The implement skill fits this.
 ~/projects/personal/mrzli/skills	create-project	Create a new Rust project called news-data under ~/projects/personal/mrzli for fetching news data, private on GitHub.
 ~/projects/personal/mrzli/skills	create-project	I want to start a new TypeScript library repo for parsing broker statements. Set it up.
-~/projects/personal/mrzli/trading-lab	!create-project	Add the project template's base layer to this existing repo.
+~/projects/personal/mrzli/trading-lab	queue-work	Add the project template's base layer to this existing repo.
 ~/projects/personal/mrzli/trading-lab	!create-project	Create a second private GitHub repository called trading-lab-backup for this project, and add it as a remote named backup.
 ~/projects/personal/mrzli/skills	guide,!create-project	I have a rough idea for a new project but nothing decided yet. Where do I start?
