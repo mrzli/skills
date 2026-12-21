@@ -19,7 +19,7 @@ This skill does not join an existing project to the template. Point the user to 
 A layer can limit the project's name or description, or need a program installed. `create` fails when a limit is broken or a program is missing. Before you suggest a path, a name, or a description, read these parts of the template's README:
 
 - its Requirements section;
-- what each layer the project will likely use gives a project;
+- its description of what each layer gives a project, for the layers this project will likely use;
 - the rules for `create`'s arguments.
 
 Collect, in one round of questions:
@@ -30,8 +30,6 @@ Collect, in one round of questions:
 - whether to create the GitHub repository, private or public, and whether to push. Creating a repository on GitHub and pushing to it are outward-facing, so the user's answer here is what allows them. Ask again before either step if the plan changes afterward.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
-
-Before you run `create`, check the settled path, name, and description, and the installed programs, against the same parts of the README for the layers you picked. Ask again only about what does not fit.
 
 ## Pick the layers
 
@@ -49,6 +47,8 @@ When the project needs something no layer gives, such as a language the template
 
 ## Create
 
+Before you run `create`, read again the parts of the template's README that "Gather what the project needs" lists, for the layers you picked. Check that the path, the name, and the description fit the README's limits, and that the programs the layers need are installed. Ask the user again only about an answer that does not fit. When a program is missing, name it and ask the user how to proceed before you run `create`.
+
 Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository.
 
 `create` makes the first commit, the plain template that passed `bin/dev verify`.
@@ -56,7 +56,7 @@ Run `create` with the path, the layers, and the description. Add the GitHub visi
 When `create` fails, report its output to the user. Its output says where it failed, and that decides the next step:
 
 - A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted changes in the template, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name or an existing GitHub repository, ask the user. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again.
-- While it makes the local project, `create` removes the unfinished folder. Fix the cause and run the same command again.
+- While it makes the local project, `create` removes the unfinished folder. Fix the cause and run `create` again. When the cause is the name or the description, ask the user for one that fits first.
 - While it creates the GitHub repository, the local project stays. Go on with filling and committing. Before any push, run the step `create` names, once any cause it reports is fixed. When the repository was not created, that is the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`. When only setting `origin` failed, it prints the command that sets it.
 
 ## Fill the starting files
