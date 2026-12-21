@@ -48,7 +48,7 @@ When the agent tool lets the caller choose a model, start each implementer on th
 
 - The cheapest tier, such as Haiku, for contained items, even across a few files, such as docs, tests, plain renames, a removal, or a change inside one or two units.
 - The middle tier, such as Sonnet, for work across several units that needs judgment at each place, such as a feature that spans several units, and for broad sweeps other than plain renames.
-- The most capable tier, such as Opus, for bugs, performance work, investigations, and items whose decision leaves design questions open. A repair whose cause `fix-bug` confirmed or the user or the report states as fact, with no design question open, is tiered like other contained items, by the kind of work. Reviews, including that of such a repair, and the fixes of blocking or major findings also run on this tier, as below, except for the trial of middle-tier reviews of cheapest-tier items.
+- The most capable tier, such as Opus, for bugs, performance work, investigations, and items whose decision leaves design questions open. A repair whose cause `fix-bug` confirmed or the user or the report states as fact, with no design question open, is tiered like other contained items, by the kind of work. Reviews, including that of such a repair, and the fixes of blocking or major findings also run on this tier, as below, except for the trials of middle-tier reviews of cheapest-tier items and of middle-tier fixes of major findings.
 
 Throughout this skill, "the most capable model" means the most capable tier's model, Opus in Claude Code, for implementers, reviews, and fixes alike. Use a costlier model, such as Fable, only when the user names it.
 
@@ -56,8 +56,14 @@ Choose by the kind of work, not by the number of lines or files, since neither a
 
 Trial of middle-tier reviews of cheapest-tier items, to remove cleanly later:
 
-- For an item implemented on the cheapest tier, the review model is the middle tier instead. The reviewer stays a different and stronger model than the implementer. Items implemented on the middle or most capable tier, forks, and fixes of blocking or major findings keep the most capable model.
+- For an item implemented on the cheapest tier, the review model is the middle tier instead. The reviewer stays a different and stronger model than the implementer. Items implemented on the middle or most capable tier, forks, and reviews of the fixes of blocking or major findings keep the most capable model.
 - For the first two cheapest-tier items of each queue, also run `review-code` on the most capable model over the item's commits. Record both reviews' findings by severity, and each review's model and tokens or cost when the tools report them, in the item's measurements line, and name any finding the most capable review caught that the middle-tier review missed.
+
+Trial of middle-tier fixes of major findings, to remove cleanly later:
+
+- On an item implemented on the cheapest or middle tier, fix a major finding on the middle tier instead: by the implementer, resumed, when it runs on that tier, and otherwise by a fresh middle-tier agent. When the item also has a blocking finding, have one agent on the most capable model fix both. Major findings on items that a fork or the most capable tier implemented keep the most capable model.
+- If a blocking or major finding remains after a middle-tier fix, have the most capable model fix it. The rule on redoing the item, under "Integrate and report", applies only when one still remains after that second fix.
+- Record in the item's measurements line the model that fixed each major finding, and whether the review of that fix found a blocking or major finding.
 
 Pass each agent a brief with:
 
@@ -84,7 +90,7 @@ Integrate finished items one at a time, in dependency order. Read each item's di
 
 - Use `review-code` unless the implementer reports that a fresh agent on the review model reviewed its commits. You did not write an item a fresh background agent implemented, so your review of it is independent.
 - Always review a fork's commits with `review-code` on the review model. A fork shares this session's context, so `review-code` runs the review in a fresh agent.
-- Also use it when an item's commits go beyond its decision or the implementer reports a finding it did not resolve, other than a blocking or major finding it left for the most capable model as `worktree-agent.md` says when its brief names a review model.
+- Also use it when an item's commits go beyond its decision or the implementer reports a finding it did not resolve, other than a blocking or major finding it left unfixed as `worktree-agent.md` says when its brief names a review model.
 - An item you implemented in the foreground was already reviewed through the skill it used, so do not review it again unless that review was a self-review.
 - Skip the review when an item's commits touch only work in progress in `.scratch/`, as the user's rules for Git and checks say. Without such rules, review them like other commits.
 
@@ -93,7 +99,7 @@ Brief each review by the item's size and risk. For a contained item, the reviewe
 Grade each review's findings on `review-code`'s severity scale, or have its reviewer grade them. Design findings go to the user as recommended changes, as `review-code` says. Without a model choice, every fix runs on the session's model. Otherwise, fix the findings of your review, and those the implementer left unresolved, by their severity:
 
 - Give minor findings and nits to an agent on the implementer's model, such as the implementer resumed with them.
-- Run the fix of a blocking or major finding on the most capable model. If a blocking or major finding remains after that fix and the implementer ran on a cheaper model, have the most capable model redo the item from its base commit. Otherwise, report the remaining finding to the user.
+- Run the fix of a blocking or major finding on the most capable model, except for the trial of middle-tier fixes of major findings. If a blocking or major finding remains after that fix and the implementer ran on a cheaper model, have the most capable model redo the item from its base commit. Otherwise, report the remaining finding to the user.
 
 Review each fix by what it fixes:
 
