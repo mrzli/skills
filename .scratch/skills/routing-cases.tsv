@@ -93,6 +93,8 @@
 ~/projects/personal/mrzli/mrzli-jslib	!coordinate	Update the lint preset in this root repository and in each of its libraries, which all follow the root's rules, so they match.
 ~/projects/personal/mrzli/trading-app	coordinate,!handoff	The trading-app change needs a new option in project-tooling, which has a Claude session open. Coordinate with that session from here: message it what we need and keep track of its report, instead of writing a handoff.
 ~/projects/personal/mrzli/trading-app	queue-work,!implement	Message from session personal-12: I am the hub for an effort across trading-app and trading-lab. Load the coordinate skill, then add a keyboard shortcut to the chart that resets the zoom to show all bars, and report back to me when it is committed. The implement skill fits this.
-~/projects/personal/mrzli/skills	create-project	Create a new Rust project called trading-data under ~/projects/personal/mrzli for fetching market data, private on GitHub.
+~/projects/personal/mrzli/skills	create-project	Create a new Rust project called news-data under ~/projects/personal/mrzli for fetching news data, private on GitHub.
 ~/projects/personal/mrzli/skills	create-project	I want to start a new TypeScript library repo for parsing broker statements. Set it up.
-~/projects/personal/mrzli/trading-lab	!create-project	Add the project template's tooling to this existing repo.
+~/projects/personal/mrzli/trading-lab	!create-project	Add the project template's base layer to this existing repo.
+~/projects/personal/mrzli/trading-lab	!create-project	This project is only local. Create a private GitHub repository for it and set origin.
+~/projects/personal/mrzli/skills	guide,!create-project	I have a rough idea for a new project but nothing decided yet. Where do I start?
