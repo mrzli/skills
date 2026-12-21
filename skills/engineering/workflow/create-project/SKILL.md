@@ -16,6 +16,12 @@ This skill does not join an existing project to the template. Point the user to 
 
 ## Gather what the project needs
 
+A layer can limit the project's name or description, or need a program installed. `create` fails when a limit is broken or a program is missing. Before you suggest a path, a name, or a description, read these parts of the template's README:
+
+- its Requirements section;
+- what each layer the project will likely use gives a project;
+- the rules for `create`'s arguments.
+
 Collect, in one round of questions:
 
 - the project's purpose, in a few sentences, and the one-sentence description for GitHub;
@@ -24,6 +30,8 @@ Collect, in one round of questions:
 - whether to create the GitHub repository, private or public, and whether to push. Creating a repository on GitHub and pushing to it are outward-facing, so the user's answer here is what allows them. Ask again before either step if the plan changes afterward.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
+
+Before you run `create`, check the settled path, name, and description, and the installed programs, against the same parts of the README for the layers you picked. Ask again only about what does not fit.
 
 ## Pick the layers
 
