@@ -57,7 +57,7 @@ Choose by the kind of work, not by the number of lines or files, since neither a
 Trial of middle-tier reviews of cheapest-tier items, to remove cleanly later:
 
 - For an item implemented on the cheapest tier, the review model is the middle tier instead. The reviewer stays a different and stronger model than the implementer. Items implemented on the middle or most capable tier, forks, and reviews of the fixes of blocking or major findings keep the most capable model.
-- After the middle-tier review of each cheapest-tier item, also run `review-code` on the most capable model over the item's commits. In the item's measurements line, record both reviews' findings by severity, each review's model with its version, such as Sonnet 5.6, and its tokens or cost when the tools report them. Name any finding the most capable review caught that the middle-tier review missed.
+- After the middle-tier review of each cheapest-tier item, and before any blocking or major finding is fixed, also run `review-code` yourself on the most capable model over the item's commits, even though they were already reviewed. In the item's measurements line, record both reviews' findings by severity, each review's model with its version, such as Sonnet 5.6, and its tokens or cost when the tools report them. Name any finding the most capable review caught that the middle-tier review missed.
 - When such a missed finding is blocking or major, tell the user in the item's report that it ends this trial.
 
 Trial of middle-tier fixes of major findings, to remove cleanly later:

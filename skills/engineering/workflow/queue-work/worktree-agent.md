@@ -47,7 +47,7 @@ Every report stays in the main agent's context for the rest of its session, so k
    - For a refactoring, the evidence that behavior is preserved and what became simpler.
 2. Your commits, from `git log --oneline`, one line each.
 3. Each check you ran and its result, with test totals, and whether your first run of the required checks passed. Name each check you skipped and why.
-4. Your review's findings by severity (blocking, major, minor, nit), the number of fix rounds they took, and who reviewed: a fresh agent and its model, self-review, or none, for a fork. Give each finding you left open in one line.
+4. Your review's findings by severity (blocking, major, minor, nit), the number of fix rounds they took, and who reviewed: a fresh agent and its model with its version, such as Sonnet 5.6, self-review, or none, for a fork. Give each finding you left open in one line.
 5. Each other choice your brief did not settle, in one line. Do not make a choice that changes something agreed or that the user's rules for approval say to ask about first. Stop at that item as the rule on the chosen skill's questions says, and give it under 6.
 6. Your questions for the main agent or the user, one line each.
 
