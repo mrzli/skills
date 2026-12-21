@@ -42,5 +42,7 @@ Source: the user's approval on 2026-12-21, after a review of which models the sk
 - Model: a fork of this session (a few lines, decision fully specified).
 - Footprint: queue-work's SKILL.md, .scratch/skills/collection-state.md.
 - Depends on: 2.
-- Status: in progress.
-- Times: started 2026-12-21 23:16.
+- Status: integrated on branch `queue-work-models`.
+- Commits: 04417d8, d1a57c5 (review fixes).
+- Times: started 2026-12-21 23:16, integrated 2026-12-21 23:17, 1 min since 2026-12-21 23:16.
+- Measurements: fork (Opus), no restarts, 222k tokens; Opus review: 0 blocking, 0 major, 2 minor, 0 nits, applied exactly by the main session.
