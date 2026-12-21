@@ -1,0 +1,28 @@
+# Queue: queue-work's models for fixes and reviews
+
+Source: the user's approval on 2026-12-21, after a review of which models the skills use now that Opus 5.6 and Sonnet 5.6 are out. The two items share a file and one agent. The restart of the middle-tier review trial is a separate, undecided question: leave that trial's rules as they are.
+
+## 1. Name the most capable tier's model
+
+- Decision: in `skills/engineering/workflow/queue-work/SKILL.md`, make clear that "the most capable model" means the most capable tier's model, Opus in Claude Code, for implementers, reviews, and fixes alike. A costlier model, such as Fable, runs only when the user names it. State it once, where the tiers are defined, and correct the sentence that says the review model is "the most capable model available". Keep the fallback to the session's model when the tool offers no choice. Do not name version numbers.
+- Model: a fork of this session (a few lines, decision fully specified).
+- Footprint: queue-work's SKILL.md.
+- Depends on: none.
+- Status: in progress.
+- Times: started 2026-12-21 23:09.
+
+## 2. Trial: fix major findings on the middle tier
+
+- Decision: in queue-work's `SKILL.md` and `worktree-agent.md`, as a trial marked for clean removal like the existing one:
+  - A major finding on an item implemented on the cheapest or middle tier is fixed on the middle tier: by the implementer resumed when it is on that tier, otherwise by a fresh middle-tier agent. When the item also has a blocking finding, one agent on the most capable model fixes both.
+  - Unchanged: blocking findings are fixed on the most capable model, and so are major findings on items that a fork or the most capable tier implemented.
+  - The most capable model always reviews the fix of a blocking or major finding, as now.
+  - If a blocking or major finding remains after a middle-tier fix, the most capable model fixes it. If one still remains after that, the existing rule on redoing the item applies.
+  - The item's measurements line records the model that fixed each major finding and whether the fix's review found a blocking or major finding.
+  - Update every other sentence in both files that says major fixes run on the most capable model, including the reason `worktree-agent.md` gives for leaving such findings unfixed. The implementer still leaves them for the main agent.
+  - Add a row to "Open trials" in `.scratch/skills/collection-state.md`, dated 12-21. Reason: Sonnet 5.6 scores above Opus 5.5 on Anthropic's FrontierCode (52.1% against 47.3%), at half of Opus's price per token. Keep if, over about ten such fixes, the reviews of the fixes rarely find a blocking or major finding. Revise or revert if they do so often, or fixes need more rounds than before.
+- Model: the same fork as item 1.
+- Footprint: queue-work's SKILL.md and worktree-agent.md, .scratch/skills/collection-state.md.
+- Depends on: 1.
+- Status: in progress.
+- Times: started 2026-12-21 23:09.
