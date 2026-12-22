@@ -14,5 +14,7 @@ Source: the user's request in the hub session's window on 2026-12-22, passed on 
 - Model: a fork of this session (one skill file, decision fully specified). Review with `review-code` on Opus.
 - Footprint: create-project's SKILL.md.
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-22 13:08.
+- Status: integrated on branch `create-project-confirm`.
+- Commits: 4b573f3, ae0b054 (review fixes).
+- Times: started 2026-12-22 13:08, integrated 2026-12-22 13:09, 1 min since 2026-12-22 13:08.
+- Measurements: fork (Opus), no restarts, 235k tokens; Opus review: 0 blocking, 0 major, 2 minor, 1 nit, applied exactly by the main session.
