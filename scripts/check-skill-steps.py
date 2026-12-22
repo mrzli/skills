@@ -45,6 +45,8 @@ What it cannot detect
       that was outside the repository and is now removed, or in a session whose
       log was deleted. They count as missing.
     - A changed author time, or a push that skips the hook.
+    - Whether a push from a checkout without this script changes skills. The hook
+      blocks every such push.
 
 Relies on Claude Code's session log format, which is undocumented. The user
 accepted relying on it. Tested by scripts/tests/test_check_skill_steps.py.
