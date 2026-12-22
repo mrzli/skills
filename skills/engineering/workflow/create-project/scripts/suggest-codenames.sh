@@ -16,7 +16,8 @@ named like the folder has no repository of that name. Case is ignored.
 The first form picks names at random from references/codenames.md and prints
 COUNT free ones, 3 by default, one per line. It prints fewer when fewer are free.
 
---check prints one line for each NAME and exits with status 1 when any is taken:
+--check prints one line for each NAME and exits with status 1 when any is taken
+or on an error, which it reports on standard error instead:
   NAME: free
   NAME: taken, folder exists
   NAME: taken, GitHub repository exists

@@ -39,7 +39,7 @@ Collect, in one round of questions:
 - Whether to create the GitHub repository, private or public, and whether to push.
 - Whether the filled starting files may go into `master` once their review leaves no blocking findings, when the user's rules require the user's word for that.
 
-Ask a question that needs the user's own words, such as the project's purpose, in plain text. A question with a few set answers may use the tool's choice dialog, when it has one.
+Ask a question that needs the user's own words, such as the project's purpose, in plain text. A question with a few set answers may use your tool's choice dialog, when it has one.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
 
