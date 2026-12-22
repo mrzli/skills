@@ -39,7 +39,7 @@ Read each time recorded in the queue, the start and integration times and the mi
 
 Make an item depend on an earlier item that is not yet integrated when it builds on that item's result, when their footprints overlap, or when either changes something many files rely on, such as a specification, a shared interface, or the build configuration. When unsure, add the dependency. An item is ready when the user has agreed to it and its dependencies are integrated. Update the dependencies whenever an item is added or changed.
 
-Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. These count as agreement:
+Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. Judge these cases as follows:
 
 - A request, or a handoff the user passes in to be done, is agreement to the changes it asks for, not to its open questions, options, or deferred changes.
 - A request to fix a bug, refactor, or improve performance is agreement to the repair, execution, or attempts that `fix-bug`, `refactor`, or `optimize` hands over, not to the questions its diagnosis, plan, or target raised.
@@ -56,7 +56,7 @@ Start a batch only in these cases:
 - `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts.
 - `collect` brings in agreed items marked `now`.
 
-For such a request or handoff, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
+When the user makes a request or hands over work, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
 
 Give each item its own background agent with a fresh context, not one that copies this conversation, unless it is a small change that goes to a fork, as below. Start it from the tip of the user's branch, with its own worktree and build directory when the tools allow. When the project documents how to seed a new worktree's build directory, such as by copying the main checkout's, seed it that way, or tell the agent to, before its first build. Otherwise the build starts empty. A chain of dependent items may go to one agent in order.
 
@@ -153,14 +153,14 @@ Bring in each item's commits by these rules:
 
 Then finish the item:
 
-- Update its measurements in the queue, and its integration time and the minutes since its start, read with [queue-time.sh](scripts/queue-time.sh) and the start time.
+- Update the queue, including the item's measurements, its integration time, and the minutes since its start, read with [queue-time.sh](scripts/queue-time.sh) and the start time.
 - Remove the worktree, and delete the implementer's branch with `git branch -d`.
 - Start items that became ready.
 - Stop the integrated implementer, and each implementer you replaced after a restart, a takeover, or a redo, if the tools still list it as running or waiting, such as with Claude Code's `TaskStop`, as the user's rules for delegating work say. Without such rules, do the same.
 
 A conflict or failing check between items run in parallel means their footprints were misjudged. Record the dependency, and report the miss so later footprint estimates improve.
 
-Start each item's report with its result, when its skill produces one, such as an investigation's answer, the metric's values, that a repair's reproduction now passes, or a refactoring's preservation evidence and what became simpler. Then give what changed, its commits, and the checks and their results. For the rest of the report:
+Start each item's report with its result, when its skill produces one, such as an investigation's answer, the metric's values, that a repair's reproduction now passes, or a refactoring's preservation evidence and what became simpler. Then give what changed, its commits, and the checks and their results. After that:
 
 - Order its questions, the choices to ask about, and the rest as the user's rules for writing say. Without such rules, give each question after what it depends on.
 - Report and judge the choices the implementer made beyond the agreed decision as the user's rules for approval say. Without such rules, list every one, and recommend changing any that `review-code` would report as a design finding. State when there were none.
