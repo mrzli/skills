@@ -8,8 +8,10 @@ Source: the user, on 2026-12-22. The `queue-work` model changes (a556f64..b3fdc1
 - Model: Opus, a fresh agent (judgment across all skill text, where a wording change can alter a rule).
 - Footprint: all Markdown in the repository.
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-22 13:11.
+- Status: integrated on branch `tidy-docs-after-skill-changes`.
+- Commits: cf0230e, d721292, 6529561, e0d4044.
+- Times: started 2026-12-22 13:11, integrated 2026-12-22 13:17, 6 min since 2026-12-22 13:11.
+- Measurements: Opus, no restarts, 219k tokens; Opus review: 0 blocking, 1 major (a list form dropped part of the queue update), 1 minor, 4 nits, 2 fix rounds by the implementer, none open.
 
 ## 2. Block pushing skill changes whose required steps did not run
 
