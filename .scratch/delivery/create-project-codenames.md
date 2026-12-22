@@ -15,5 +15,7 @@ Source: a change the user agreed to in the hub session's window on 2026-12-22, p
 - Model: Sonnet (one skill with a small script and tests, and a wording pass over the repository that needs judgment, with no design question open). Review on Opus.
 - Footprint: create-project's folder, scripts/tests/, and any Markdown that tidy-docs finds needs an edit.
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-22 13:47.
+- Status: integrated on branch `create-project-codenames`.
+- Commits: b8eb8e8, 7fe851c.
+- Times: started 2026-12-22 13:47, integrated 2026-12-22 13:53, 6 min since 2026-12-22 13:47.
+- Measurements: Sonnet 5.6, no restarts, 177k tokens; first run of the checks passed; Opus 5.6 review: 0 blocking, 0 major, 0 minor, 2 nits, both applied by the main session on Opus.
