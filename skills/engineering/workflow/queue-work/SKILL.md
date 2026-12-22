@@ -39,11 +39,24 @@ Read each time recorded in the queue, the start and integration times and the mi
 
 Make an item depend on an earlier item that is not yet integrated when it builds on that item's result, when their footprints overlap, or when either changes something many files rely on, such as a specification, a shared interface, or the build configuration. When unsure, add the dependency. An item is ready when the user has agreed to it and its dependencies are integrated. Update the dependencies whenever an item is added or changed.
 
-Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. A request, or a handoff the user passes in to be done, is agreement to the changes it asks for, not to its open questions, options, or deferred changes. A request to fix a bug, refactor, or improve performance is agreement to the repair, execution, or attempts that `fix-bug`, `refactor`, or `optimize` hands over, not to the questions its diagnosis, plan, or target raised. An item marked `now` in a note taken in with `collect` is agreed, because the user approved it in the fork. When later discussion changes an item that is not yet implemented, update its decision. When it changes an item already in progress or integrated, add a new item.
+Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. These count as agreement:
+
+- A request, or a handoff the user passes in to be done, is agreement to the changes it asks for, not to its open questions, options, or deferred changes.
+- A request to fix a bug, refactor, or improve performance is agreement to the repair, execution, or attempts that `fix-bug`, `refactor`, or `optimize` hands over, not to the questions its diagnosis, plan, or target raised.
+- An item marked `now` in a note taken in with `collect` is agreed, because the user approved it in the fork.
+
+When later discussion changes an item that is not yet implemented, update its decision. When it changes an item already in progress or integrated, add a new item.
 
 ## Run a batch
 
-Start a batch only when the user asks to implement or queue agreed items, such as "queue this" or "do the next three agreed items", when the user hands over work to be done, such as a single change or a handoff passed in to be done, when `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts, or when `collect` brings in agreed items marked `now`. For such a request or handoff, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
+Start a batch only in these cases:
+
+- The user asks to implement or queue agreed items, such as "queue this" or "do the next three agreed items".
+- The user hands over work to be done, such as a single change or a handoff passed in to be done.
+- `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts.
+- `collect` brings in agreed items marked `now`.
+
+For such a request or handoff, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
 
 Give each item its own background agent with a fresh context, not one that copies this conversation, unless it is a small change that goes to a fork, as below. Start it from the tip of the user's branch, with its own worktree and build directory when the tools allow. When the project documents how to seed a new worktree's build directory, such as by copying the main checkout's, seed it that way, or tell the agent to, before its first build. Otherwise the build starts empty. A chain of dependent items may go to one agent in order.
 
@@ -131,11 +144,27 @@ Review each fix by what it fixes:
 - A fix of minor findings or nits that applies the reviewer's suggestions exactly, and changes nothing else, needs no new review.
 - Review any other fix on the review model.
 
-Take an implementer's commits from its branch in Git, never from a hash in its report, since a reported hash may be wrong. Bring them onto the user's branch as the user's rules for Git and checks say. Without such rules, fast-forward, rebasing onto the branch tip first if it moved, and rerun the required checks if rebasing changed the commits. Record the checks it skipped for a shared resource in the queue, to run as the rule on shared-resource checks under "Run a batch" says. Run the rebase, the checks it reruns, any other checks it skipped, and the fast-forward as one background command, so the user can keep writing while they run, and report when it ends. If it stops on a conflict or a failing check, handle that in the foreground as the rules above say, then run the rest in the background again. Update the queue, including the item's integration time and the minutes since its start, read with [queue-time.sh](scripts/queue-time.sh) and the start time, and its measurements, remove the worktree, delete the implementer's branch with `git branch -d`, and start items that became ready. Stop the integrated implementer, and each implementer you replaced after a restart, a takeover, or a redo, if the tools still list it as running or waiting, such as with Claude Code's `TaskStop`, as the user's rules for delegating work say. Without such rules, do the same.
+Bring in each item's commits by these rules:
+
+- Take an implementer's commits from its branch in Git, never from a hash in its report, since a reported hash may be wrong.
+- Bring them onto the user's branch as the user's rules for Git and checks say. Without such rules, fast-forward, rebasing onto the branch tip first if it moved, and rerun the required checks if rebasing changed the commits.
+- Record the checks the implementer skipped for a shared resource in the queue, to run as the rule on shared-resource checks under "Run a batch" says.
+- Run the rebase, the checks it reruns, any other checks the implementer skipped, and the fast-forward as one background command, so the user can keep writing while they run, and report when it ends. If it stops on a conflict or a failing check, handle that in the foreground as the rules above say, then run the rest in the background again.
+
+Then finish the item:
+
+- Update its measurements in the queue, and its integration time and the minutes since its start, read with [queue-time.sh](scripts/queue-time.sh) and the start time.
+- Remove the worktree, and delete the implementer's branch with `git branch -d`.
+- Start items that became ready.
+- Stop the integrated implementer, and each implementer you replaced after a restart, a takeover, or a redo, if the tools still list it as running or waiting, such as with Claude Code's `TaskStop`, as the user's rules for delegating work say. Without such rules, do the same.
 
 A conflict or failing check between items run in parallel means their footprints were misjudged. Record the dependency, and report the miss so later footprint estimates improve.
 
-Start each item's report with its result, when its skill produces one, such as an investigation's answer, the metric's values, that a repair's reproduction now passes, or a refactoring's preservation evidence and what became simpler. Then give what changed, its commits, and the checks and their results. Order its questions, the choices to ask about, and the rest as the user's rules for writing say. Without such rules, give each question after what it depends on. Report and judge the choices the implementer made beyond the agreed decision as the user's rules for approval say. Without such rules, list every one, and recommend changing any that `review-code` would report as a design finding. State when there were none. Raise any blocking question in the discussion.
+Start each item's report with its result, when its skill produces one, such as an investigation's answer, the metric's values, that a repair's reproduction now passes, or a refactoring's preservation evidence and what became simpler. Then give what changed, its commits, and the checks and their results. For the rest of the report:
+
+- Order its questions, the choices to ask about, and the rest as the user's rules for writing say. Without such rules, give each question after what it depends on.
+- Report and judge the choices the implementer made beyond the agreed decision as the user's rules for approval say. Without such rules, list every one, and recommend changing any that `review-code` would report as a design finding. State when there were none.
+- Raise any blocking question in the discussion.
 
 Follow the user's and the project's rules for branches and commits. Without such rules, start from a branch other than the main branch, and bring the user's branch into the main branch only when the user asks. Run that merge and the checks it reruns as a background command too.
 
@@ -144,4 +173,7 @@ Follow the user's and the project's rules for branches and commits. Without such
 When the queue is done, finish the plan file in one of two ways:
 
 - With the project's conventions, follow them.
-- Without such conventions, record each item's final status and move lasting decisions into the permanent docs. Commit the move of lasting decisions into the permanent docs on its own first, after the checks the project requires for it. Stage only changes that belong with removing the queue, such as a closed backlog item, and run the checks the project requires for them. Then run [finish-queue.sh](scripts/finish-queue.sh) with the plan file's path. It commits the plan file alone, so the queue stays in history, and skips that commit when the file has no changes. It then deletes the file in a second commit together with everything else staged. Pass `--record-message` and `--remove-message` when the project's commit conventions call for messages other than the ones it derives from the file name, and `--trailer` for each trailer the commits need. Check the files it lists for each commit. If a commit fails, fix the cause and rerun the same command.
+- Without such conventions:
+  1. Record each item's final status and move lasting decisions into the permanent docs. Commit that move on its own first, after the checks the project requires for it.
+  2. Stage only changes that belong with removing the queue, such as a closed backlog item, and run the checks the project requires for them.
+  3. Run [finish-queue.sh](scripts/finish-queue.sh) with the plan file's path. It commits the plan file alone, so the queue stays in history, and skips that commit when the file has no changes. It then deletes the file in a second commit together with everything else staged. Pass `--record-message` and `--remove-message` when the project's commit conventions call for messages other than the ones it derives from the file name, and `--trailer` for each trailer the commits need. Check the files it lists for each commit. If a commit fails, fix the cause and rerun the same command.

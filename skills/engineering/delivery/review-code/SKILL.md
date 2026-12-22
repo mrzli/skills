@@ -5,7 +5,11 @@ description: Review a code change for correctness, alignment with the request, p
 
 Produce actionable findings about the requested change. A standalone review reports findings. Edits require a request to fix them or an enclosing implementation task that already authorizes corrections.
 
-Review from outside the author's context. When you wrote the change or have the author's conversation in context, run the review in a fresh agent if the tools allow, and give it the request, the change scope, and the verification results, not the conversation. Tell it to review directly and report findings only. You make any corrections that are authorized. Size the brief as the user's rules for reviews say. Without such rules, for a small, low-risk change, ask the reviewer to read the diff and the code it affects, without broad test reruns or experiments. When no fresh agent is available, review the change yourself and identify the result as self-review.
+Review from outside the author's context:
+
+- When you wrote the change or have the author's conversation in context, run the review in a fresh agent if the tools allow, and give it the request, the change scope, and the verification results, not the conversation. Tell it to review directly and report findings only. You make any corrections that are authorized.
+- Size the brief as the user's rules for reviews say. Without such rules, for a small, low-risk change, ask the reviewer to read the diff and the code it affects, without broad test reruns or experiments.
+- When no fresh agent is available, review the change yourself and identify the result as self-review.
 
 ## Establish the review scope
 

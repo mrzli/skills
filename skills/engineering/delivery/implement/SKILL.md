@@ -35,7 +35,11 @@ For work with several steps, keep a short plan or update the supplied task artif
 
 ## Build and verify
 
-Before settling on an approach, compare it with the realistic alternatives and build the better one, as the user's rules for recommendations and designs say. Without such rules, build the better one even when it takes more effort, unless the extra effort is large compared with the gain. Work in small, verifiable increments using the project's conventions and existing abstractions. Report deviations from an agreed design instead of absorbing them silently. Include documentation, configuration, and migration changes needed to make the requested behavior usable. Keep unrelated cleanup separate, in its own commit when committing.
+- Before settling on an approach, compare it with the realistic alternatives and build the better one, as the user's rules for recommendations and designs say. Without such rules, build the better one even when it takes more effort, unless the extra effort is large compared with the gain.
+- Work in small, verifiable increments using the project's conventions and existing abstractions.
+- Report deviations from an agreed design instead of absorbing them silently.
+- Include documentation, configuration, and migration changes needed to make the requested behavior usable.
+- Keep unrelated cleanup separate, in its own commit when committing.
 
 Choose checks that demonstrate observable behavior and protect affected existing behavior. For a reproducible bug, establish the failure before changing the code. Add regression coverage where practical. Use a failing test first when it provides a useful check of the change. Follow any project requirement for test-driven development.
 
@@ -53,4 +57,6 @@ Resolve actionable findings within scope, then rerun affected checks after corre
 
 Finish when the requested behavior is implemented, relevant verification has passed, and no known blocking review findings remain. If a blocker prevents completion, state the remaining work and the specific evidence or decision needed to proceed. For work continuing across sessions, update the existing task artifact or a concise progress note with completed work, verification, and next steps.
 
-Lead the report with the result: what changed, your choices beyond the request as the user's rules for approval say, the checks performed and their results, and any remaining limitations. Order the open questions and the rest as the user's rules for writing say. Without such rules, give each question after what it depends on. Without rules for approval, list every choice beyond the request. Commit as the user's and the project's rules for commits say. Without such rules, do not commit unless asked. Push, open a pull request, or release only when asked.
+Lead the report with the result: what changed, your choices beyond the request as the user's rules for approval say, the checks performed and their results, and any remaining limitations. Without rules for approval, list every choice beyond the request. Order the open questions and the rest as the user's rules for writing say. Without such rules, give each question after what it depends on.
+
+Commit as the user's and the project's rules for commits say. Without such rules, do not commit unless asked. Push, open a pull request, or release only when asked.

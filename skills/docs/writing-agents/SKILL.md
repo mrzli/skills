@@ -16,4 +16,3 @@ Keep repository-wide guidance in the root `AGENTS.md` and directory-specific gui
 Keep each instruction in one authoritative place. Reference existing guidance instead of repeating it, and state when linked material should be read. Add detail only when it changes how the agent should work.
 
 Finish when every instruction lives in one place and each one changes how the agent works.
-
