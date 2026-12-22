@@ -6,6 +6,8 @@ skills_root=$repo_root/skills
 
 # By default, link the skills into this repository's discovery directories.
 # With --user, link them into the user's, for every project.
+# The default also sets this repository's pre-push hook, which blocks a push of
+# skill changes whose required steps did not run.
 user=false
 if (($# == 1)) && [[ $1 == --user ]]; then
   user=true
@@ -139,3 +141,19 @@ done
 for destination in "${destinations[@]}"; do
   sync_dir "$destination"
 done
+
+# Sets KEY to one VALUE in this repository's own Git configuration.
+set_config() {
+  [[ $(git -C "$repo_root" config get --local --all "$1") == "$2" ]] && return
+  git -C "$repo_root" config set --local --all "$1" "$2"
+  printf 'Set %s to %s\n' "$1" "$2"
+}
+
+# A copy of the files that is not a repository, or that lies inside another
+# one, has no configuration of its own.
+if [[ $user == false && $(git -C "$repo_root" rev-parse --show-toplevel 2>/dev/null) == "$repo_root" ]]; then
+  # Git runs the hook at the root of the worktree that pushes, so the relative
+  # path finds that worktree's own copy of the script.
+  set_config hook.skill-steps.command scripts/check-skill-steps.py
+  set_config hook.skill-steps.event pre-push
+fi

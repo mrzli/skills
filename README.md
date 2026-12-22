@@ -18,6 +18,8 @@ To update, run `git pull` and the script again. The script links new skills, rem
 
 Without `--user`, the script links the skills only into this repository's own `.claude/skills` and `.agents/skills`. An agent started in this repository then finds them without a user-wide installation, which is a way to try them out.
 
+Without `--user`, the script also sets a hook in this repository's own Git configuration that runs [check-skill-steps.py](scripts/check-skill-steps.py) before each push. The hook blocks a push that changes files under `skills/` when Claude Code's session logs don't show that the skills required for a skill change were loaded: writing-skills, writing-text, and tidy-docs.
+
 ## Getting started
 
 You don't need to name a skill. The agent loads one on its own when a request matches it, such as "find out why the chart stutters and fix it" for [fix-bug](skills/engineering/delivery/fix-bug/SKILL.md). When you're not sure what to do next, ask, and [guide](skills/engineering/workflow/guide/SKILL.md) suggests the next skill.
