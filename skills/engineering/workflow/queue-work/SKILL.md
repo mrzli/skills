@@ -56,7 +56,7 @@ Start a batch only in these cases:
 - `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts.
 - `collect` brings in agreed items marked `now`.
 
-When the user makes a request or hands over work, queue each change it asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
+When the user asks to implement or queue agreed items, or hands over work to be done, queue each change the request or handoff asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
 
 Give each item its own background agent with a fresh context, not one that copies this conversation, unless it is a small change that goes to a fork, as below. Start it from the tip of the user's branch, with its own worktree and build directory when the tools allow. When the project documents how to seed a new worktree's build directory, such as by copying the main checkout's, seed it that way, or tell the agent to, before its first build. Otherwise the build starts empty. A chain of dependent items may go to one agent in order.
 
