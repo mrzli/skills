@@ -11,15 +11,18 @@ missing. It passes once all three are found, whatever else it could not read.
 When the work began
     At the commit time of the newest commit changing skills/ that the remote
     already has and that is older than the first pushed skill change. In short:
-    each skill change needs its steps after the skill change before it.
+    each push of skill changes needs the steps since the last skill change that
+    was pushed before them.
     - Work before its own first commit counts, because the start is the previous
       skill change, not the first pushed commit.
     - The first pushed skill change is dated by its author time, which amending
-      and rebasing keep. A skill change that others pushed after it was written
-      therefore does not move the start past the work's own steps.
+      and rebasing keep. A skill change pushed from other work after it was
+      written therefore does not move the start past the work's own steps.
     - Loads after the last pushed commit count, because a tidy-docs run that
       finds nothing to change makes no commit.
-    - When the remote has no such commit, a load at any time counts.
+    - A push to a URL shows what the remote has only for refs that exist there.
+      For a new ref, the branches known from all remotes stand in.
+    - When no such commit is known, a load at any time counts.
 
 What counts as a load
     A Skill tool call that succeeded, or the user's own slash command, made in
@@ -29,11 +32,15 @@ What counts as a load
 
 What it cannot detect
     - Whether a loaded skill was applied, or applied well.
+    - Whether every skill change in a push had the steps. One load of each skill
+      covers them all, however many changes the push holds and whenever each was
+      made. A draft with an old author time moves the start back for all of them.
     - Which work a load belongs to. A load for other work in this repository
       counts when it falls after the start, such as one for a change in another
       worktree, or a run for the previous skill change after its last commit.
-    - A step that ran before a skill change that others pushed, when the work's
-      own first commit came after that one. It has to be loaded again.
+    - A step that ran before a skill change pushed from other work, including
+      your own parallel work, when this work's first commit came after that one.
+      The skill has to be loaded again.
     - Steps run in Codex, from a directory outside the repository, in a worktree
       that was outside the repository and is now removed, or in a session whose
       log was deleted. They count as missing.
@@ -66,6 +73,8 @@ from pathlib import Path
 
 REQUIRED_SKILLS = ('writing-skills', 'writing-text', 'tidy-docs')
 
+# The local ref is as the user gave it, so it may hold spaces.
+PUSHED_REF = re.compile(r'.+ (?P<local_oid>[0-9a-f]+) \S+ (?P<remote_oid>[0-9a-f]+)')
 SLASH_COMMAND = re.compile(
     r'\s*<command-message>[^<]*</command-message>\s*<command-name>/([^<]+)</command-name>')
 MARKDOWN_PATH = re.compile(r'[^\s\'"`:;|&<>()=]+\.md\b')
@@ -102,14 +111,20 @@ def has_commit(oid):
 
 def work_start(remote, ref_lines):
     """Return when the pushed skill work began, or None without skill changes."""
-    pushed, held = [], [f'--remotes={remote}']
+    named_remote = remote in git('remote').splitlines()
+    pushed, held = [], [f'--remotes={remote}'] if named_remote else []
     for line in ref_lines:
-        _, local_oid, _, remote_oid = line.split()
+        ref = PUSHED_REF.fullmatch(line)
+        if not ref:
+            raise CheckError(f'Git described a pushed ref in an unknown form: {line}')
+        local_oid, remote_oid = ref['local_oid'], ref['remote_oid']
         # An all-zero ID stands for a ref that is deleted or does not exist yet.
         if local_oid.strip('0') and has_commit(local_oid):
             pushed.append(local_oid)
         if remote_oid.strip('0') and has_commit(remote_oid):
             held.append(remote_oid)
+        elif not named_remote:
+            held.append('--remotes')
     if not pushed:
         return None
     written = git('log', '--full-history', '--format=%at', *pushed, '--not', *held,

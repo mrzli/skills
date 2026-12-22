@@ -152,8 +152,16 @@ set_config() {
 # A copy of the files that is not a repository, or that lies inside another
 # one, has no configuration of its own.
 if [[ $user == false && $(git -C "$repo_root" rev-parse --show-toplevel 2>/dev/null) == "$repo_root" ]]; then
-  # Git runs the hook at the root of the worktree that pushes, so the relative
-  # path finds that worktree's own copy of the script.
-  set_config hook.skill-steps.command scripts/check-skill-steps.py
-  set_config hook.skill-steps.event pre-push
+  # An older Git would ignore the hook without a word, so ask this one whether it
+  # lists a hook from its configuration.
+  if git -C "$repo_root" -c hook.probe.command=true -c hook.probe.event=pre-push \
+    hook list pre-push 2>/dev/null | grep -qx probe; then
+    # Git runs the hook at the root of the worktree that pushes, so the relative
+    # path finds that worktree's own copy of the script. An older checkout has none.
+    script=scripts/check-skill-steps.py
+    set_config hook.skill-steps.command "test -x $script || { echo 'Push blocked: this checkout has no $script, which checks the steps that skill changes require. Rebase onto a commit that has it, or ask the user before skipping the check.' >&2; exit 1; }; $script"
+    set_config hook.skill-steps.event pre-push
+  else
+    printf 'This Git does not support hooks in its configuration, so pushes are not checked for the steps that skill changes require.\n' >&2
+  fi
 fi

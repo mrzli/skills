@@ -106,7 +106,7 @@ class CheckSkillStepsTests(unittest.TestCase):
                                 for entry in entries) + tail)
         return path
 
-    def check(self, remote='origin', local='master', local_oid=None, remote_oid=None):
+    def check(self, remote='origin', local='refs/heads/master', local_oid=None, remote_oid=None):
         """Run the script with the input that Git gives it for a push."""
         if local_oid is None:
             local_oid = self.git('rev-parse', local)
@@ -114,7 +114,7 @@ class CheckSkillStepsTests(unittest.TestCase):
             remote_oid = self.git('rev-parse', 'origin/master')
         return self.run_command(
             str(self.repo / 'scripts/check-skill-steps.py'), remote, str(self.remote),
-            input=f'refs/heads/{local} {local_oid} refs/heads/{local} {remote_oid}\n')
+            input=f'{local} {local_oid} refs/heads/master {remote_oid}\n')
 
     def assert_blocked(self, result, *missing):
         self.assertEqual(result.returncode, 1, result.stderr)
@@ -151,6 +151,27 @@ class CheckSkillStepsTests(unittest.TestCase):
         self.commit(10, 'skills/new/SKILL.md')
         self.write_log(self.log.loads(-5, *REQUIRED))
         self.assert_blocked(self.check(remote=str(self.remote)), *REQUIRED)
+
+    def test_new_branch_pushed_to_a_url_compares_with_the_known_remotes(self):
+        url = str(self.remote)
+        self.assert_passes(self.check(remote=url, remote_oid=ZERO))
+        self.commit(10, 'skills/new/SKILL.md')
+        self.write_log(self.log.loads(-5, *REQUIRED))
+        self.assert_blocked(self.check(remote=url, remote_oid=ZERO), *REQUIRED)
+
+    def test_remote_commit_unknown_here_is_ignored(self):
+        self.commit(10, 'skills/new/SKILL.md')
+        self.assert_blocked(self.check(remote_oid='1' * 40), *REQUIRED)
+
+    def test_local_ref_may_contain_spaces(self):
+        self.commit(10, 'skills/new/SKILL.md')
+        oid = self.git('rev-parse', 'master')
+        self.assert_blocked(self.check(local='HEAD^{/new skill}', local_oid=oid), *REQUIRED)
+
+    def test_unknown_input_from_git_blocks(self):
+        result = self.check(local_oid='unknown')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('unknown form', result.stderr)
 
     # Which loads count
 
@@ -218,7 +239,15 @@ class CheckSkillStepsTests(unittest.TestCase):
         self.commit(10, 'skills/new/SKILL.md', committed=30)
         self.assert_passes(self.check())
 
-    def test_each_skill_change_needs_its_own_steps(self):
+    def test_the_first_of_several_skill_changes_decides_the_start(self):
+        self.write_log(self.log.loads(5, *REQUIRED))
+        self.commit(20, 'skills/theirs/SKILL.md')
+        self.git('push', '--quiet', 'origin', 'master')
+        self.commit(10, 'skills/new/SKILL.md', committed=30)
+        self.commit(35, 'skills/new/SKILL.md')
+        self.assert_passes(self.check())
+
+    def test_each_push_of_skill_changes_needs_the_steps(self):
         self.write_log(self.log.loads(5, *REQUIRED))
         self.commit(10, 'skills/new/SKILL.md')
         self.assert_passes(self.check())
@@ -345,6 +374,27 @@ class CheckSkillStepsTests(unittest.TestCase):
         self.assertEqual(self.git('rev-parse', 'master', cwd=self.remote),
                          self.git('rev-parse', 'master'))
         self.assertTrue(ran.exists())
+
+    def test_git_push_from_a_checkout_without_the_script_is_blocked_with_a_reason(self):
+        self.sync()
+        (self.repo / 'scripts/check-skill-steps.py').unlink()
+        self.commit(10, 'notes.txt')
+        blocked = self.run_command('git', 'push', 'origin', 'master')
+        self.assertNotEqual(blocked.returncode, 0)
+        self.assertIn('this checkout has no scripts/check-skill-steps.py', blocked.stderr)
+
+    def test_sync_says_when_git_does_not_support_configured_hooks(self):
+        tools = self.base / 'bin'
+        tools.mkdir()
+        stub = tools / 'git'
+        stub.write_text('#!/bin/sh\ncase " $* " in *" hook list "*) exit 129 ;; esac\n'
+                        f'exec {shutil.which("git")} "$@"\n')
+        stub.chmod(0o755)
+        result = self.run_command('bash', 'scripts/sync-skills.sh', env={
+            **self.env, 'PATH': f'{tools}:{self.env["PATH"]}'})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('does not support hooks in its configuration', result.stderr)
+        self.assertNotIn('skill-steps', (self.repo / '.git/config').read_text())
 
     def test_git_push_from_a_worktree_runs_the_check(self):
         self.sync()
