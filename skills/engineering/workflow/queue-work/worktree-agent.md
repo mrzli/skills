@@ -16,9 +16,12 @@ You implement queued items in your own Git worktree while the main agent keeps d
 - Run the project's required checks. After a check fails, rerun checks as `implement` says. Run a costly check that repeats the tests, such as a run at several display scales, once, after the last change that affects it, rather than after each fix.
 - When your brief says you are a fork of the main agent's session, do not review your own commits, even where the chosen skill asks for a review. The main agent has a fresh agent review them, so the review stays independent.
 - Ask each reviewer to grade its findings on `review-code`'s severity scale.
-- Brief each reviewer by the item's size and risk. For a contained item, it reads the diff and the code it affects, without broad test reruns or experiments. A larger or riskier item gets a broader brief. Do not review a whole branch or item again when each of its commits was already reviewed and none changed since its review, unless the per-commit reviews could not see an interaction between the commits.
+- Brief each reviewer by the item's size and risk. For a contained item, it reads the diff and the code it affects, without broad test reruns or experiments. A larger or riskier item gets a broader brief.
+- Do not review a whole branch or item again when each of its commits was already reviewed and none changed since its review, unless the per-commit reviews could not see an interaction between the commits.
 - A fix of minor findings or nits that applies the reviewer's suggestions exactly, and changes nothing else, needs no new review. Have any other fix reviewed.
-- When your brief names a review model, start every reviewing agent on it, not on your own model, and leave a blocking or major finding from that review unfixed and report it, so the main agent can choose the model that fixes it.
+- When your brief names a review model:
+  - Start every reviewing agent on it, not on your own model.
+  - Leave a blocking or major finding from that review unfixed and report it, so the main agent can choose the model that fixes it.
 - Wait for long work so that each wait ends when the work does:
   - Run a long check, such as the project's full checks, in the foreground with the longest timeout the shell tool allows (600000 ms in Claude Code), rather than in the background. If it times out, rerun it in the background and wait for it as the next rule says.
   - Wait for a background command with a tool that waits for it, such as Claude Code's `Monitor`, or with a single command that ends when it ends, such as `tail --pid=<pid> -f /dev/null`. A condition loop inside `Monitor` is an exception to the shell-call rules below. Never poll with repeated shell calls that sleep for a fixed time and then check.
@@ -47,7 +50,10 @@ Every report stays in the main agent's context for the rest of its session, so k
    - For a refactoring, the evidence that behavior is preserved and what became simpler.
 2. Your commits, from `git log --oneline`, one line each.
 3. Each check you ran and its result, with test totals, and whether your first run of the required checks passed. Name each check you skipped and why.
-4. Your review's findings by severity (blocking, major, minor, nit), the number of fix rounds they took, and who reviewed: a fresh agent and its model with its version, such as Sonnet 5.6, self-review, or none, for a fork. Give each finding you left open in one line.
+4. Your review:
+   - Its findings by severity (blocking, major, minor, nit) and the number of fix rounds they took.
+   - Who reviewed: a fresh agent, self-review, or, for a fork, none. For a fresh agent, give its model with its version, such as Sonnet 5.6.
+   - Each finding you left open, in one line.
 5. Each other choice your brief did not settle, in one line. Do not make a choice that changes something agreed or that the user's rules for approval say to ask about first. Stop at that item as the rule on the chosen skill's questions says, and give it under 6.
 6. Your questions for the main agent or the user, one line each.
 

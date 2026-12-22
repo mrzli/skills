@@ -5,10 +5,10 @@ description: Create a new project repository from the user's project template, w
 
 Create a project that is ready to work in. The user should not have to point out missing setup afterward. The work is done when:
 
-- the project exists as the user confirmed it, with the layers it needs, and its `bin/dev verify` passes;
-- its starting files describe this project, the template's `bin/dev unfilled <path>` lists no fill mark, and the steps of the template's README "After create" section that apply are done;
-- the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
-- the user has a short report of what was made and what is still open.
+- The project exists as the user confirmed it, with the layers it needs, and its `bin/dev verify` passes.
+- Its starting files describe this project, the template's `bin/dev unfilled <path>` lists no fill mark, and the steps of the template's README "After create" section that apply are done.
+- The two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them.
+- The user has a short report of what was made and what is still open.
 
 `create` is the project template's command that makes the project. It runs from the template's repository, `project-template`, at `~/projects/personal/mrzli/project-template`, as `bin/dev create`. Read the template's README for the current interface of `create` and `repo create` before you start, and follow it where it differs from this skill. The layers come from `bin/dev layers`, as "Pick the layers" describes.
 
@@ -18,19 +18,22 @@ This skill does not work on an existing project. Point the user to the template'
 
 A layer can limit the project's name or description, or need a program installed. `create` fails when a limit is broken or a program is missing. Before you suggest a path, a name, or a description, read these parts of the template's README:
 
-- its Requirements section;
-- its description of what each layer gives a project, for the layers this project will likely use;
-- the rules for `create`'s arguments.
+- Its Requirements section.
+- Its description of what each layer gives a project, for the layers this project will likely use.
+- The rules for `create`'s arguments.
 
-Before the questions, say in one or two lines about how many there are, that a summary to confirm follows, and that answering them creates nothing.
+Before the questions, tell the user in one or two lines roughly how many there are, that a summary to confirm follows, and that answering them creates nothing.
 
 Collect, in one round of questions:
 
-- the project's purpose, in a few sentences, and the one-sentence description for GitHub;
-- its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app;
-- its path, where `create` takes the GitHub owner and the name from the last two folders. The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit. Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use, and a name from the project's purpose. Say that the name is hard to change later, because the folder, the GitHub repository, and the package names use it;
-- whether to create the GitHub repository, private or public, and whether to push;
-- whether the filled starting files may go into `master` once their review leaves no blocking findings, when the user's rules require the user's word for that.
+- The project's purpose, in a few sentences, and the one-sentence description for GitHub.
+- Its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app.
+- Its path, where `create` takes the GitHub owner and the name from the last two folders:
+  - The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit.
+  - Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use, and a name from the project's purpose.
+  - Say that the name is hard to change later, because the folder, the GitHub repository, and the package names use it.
+- Whether to create the GitHub repository, private or public, and whether to push.
+- Whether the filled starting files may go into `master` once their review leaves no blocking findings, when the user's rules require the user's word for that.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
 
@@ -38,9 +41,9 @@ Use what the conversation and any handoff or design record already settle, such 
 
 A layer is a folder of the template under `layers/` that gives a project part of its files, such as general rules, the tooling, or one language. Run `bin/dev layers` from `project-template`. It prints each layer's path, its one-line description, the layers it requires, and its starting files. `create` adds no layer on its own, so pick every one the project needs from that output:
 
-- the general and tooling layers;
-- one layer for each of the project's languages, and the layers for its frameworks;
-- every layer that a picked layer requires.
+- The general and tooling layers.
+- One layer for each of the project's languages, and the layers for its frameworks.
+- Every layer that a picked layer requires.
 
 Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, `.project-template.json` at its root, records the template layers the project uses: exactly these layers.
 
@@ -52,18 +55,22 @@ When the project needs something no layer gives, such as a language the template
 
 Create nothing, locally or on GitHub, until the user has confirmed a summary of what you are about to create. A wrong name or setting is a hassle to correct afterward, so ask for the confirmation even when the conversation or a handoff already settled every answer.
 
-First make sure the plan can work. Read again the parts of the template's README that "Gather what the project needs" lists, for the layers you picked. Check that the path, the name, and the description fit the README's limits, and that the programs the layers need are installed. Ask the user again only about an answer that does not fit. When a program is missing, name it and ask the user how to proceed.
+First make sure the plan can work:
+
+- Read again the parts of the template's README that "Gather what the project needs" lists, for the layers you picked.
+- Check that the path, the name, and the description fit the README's limits. Ask the user again only about an answer that does not fit.
+- Check that the programs the layers need are installed. When one is missing, name it and ask the user how to proceed.
 
 Then list what you are about to create:
 
-- the project's name and folder;
-- its description;
-- the layers in plain words, with what each gives the project, and anything the project needs that no layer gives;
-- the GitHub repository with its visibility, and whether you will push to it, or that none is made;
-- what goes into the starting files, in a line or two for each;
-- whether the filled files may go into `master` once their review leaves no blocking findings;
-- what you chose yourself, rather than the user;
-- what stays open for later.
+- The project's name and folder.
+- Its description.
+- The layers in plain words, with what each gives the project, and anything the project needs that no layer gives.
+- The GitHub repository with its visibility, and whether you will push to it, or that none is made.
+- What goes into the starting files, in a line or two for each.
+- Whether the filled files may go into `master` once their review leaves no blocking findings.
+- What you chose yourself, rather than the user.
+- What stays open for later.
 
 Ask the user to confirm the list or to give more information. When they change or add something, update the list, repeat the checks it affects, show it again, and ask again.
 
@@ -77,7 +84,9 @@ Run `create` with the path, the layers, and the description. Add the GitHub visi
 
 When `create` fails, report its output to the user. Its output says where it failed, and that decides the next step:
 
-- A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted or ignored files under the template's `layers/`, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name, an existing GitHub repository, or uncommitted work in the template, ask the user. Do not commit, stash, or discard that work yourself. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes, ask the user to confirm the changed plan, and run it again.
+- A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted or ignored files under the template's `layers/`, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again, with these exceptions:
+  - When the fix is the user's call, such as a taken name, an existing GitHub repository, or uncommitted work in the template, ask the user. Do not commit, stash, or discard that work yourself.
+  - When `create` refuses the list because a required layer is missing, handle it as "Pick the layers" describes, ask the user to confirm the changed plan, and run it again.
 - While it makes the local project, `create` removes the unfinished folder. Fix the cause and run `create` again. When the cause is the name or the description, first ask the user for one that fits.
 - While it creates the GitHub repository, the local project stays. Go on with filling and committing. Before any push, run the step `create` names, once any cause it reports is fixed. When the repository was not created, that is the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`. When only setting `origin` failed, it prints the command that sets it.
 
@@ -100,8 +109,8 @@ Write the text as the `writing-text` skill describes. When every file is filled,
 
 Some files belong to the template. Do not edit them:
 
-- the marker file, `.project-template.json`, which only `create`, `add`, and `sync` write;
-- the files a layer owns whole, listed under `owned` in its `sync.json`.
+- The marker file, `.project-template.json`, which only `create`, `add`, and `sync` write.
+- The files a layer owns whole, listed under `owned` in its `sync.json`.
 
 Some files are merged: the template owns part of each, and its `sync` command keeps that part up to date. In a JSON file, it owns some fields and entries. In a text file, it owns a block between marker comments, such as `# project-template begin` and `# project-template end`. Each picked layer's `sync.json` lists its merged files under `merged`. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
 
@@ -119,8 +128,8 @@ When the user asked for it, push `master` and set its upstream, once the second 
 
 Tell the user:
 
-- the path, the layers, and the GitHub repository with its visibility, or that none was made;
-- whether the second commit is on `master` and pushed, or what it still waits for;
-- the starting files you filled or changed, and what each now says, in a line each;
-- the open items in the backlog;
-- any gap found in the template, with a handoff for `project-template` as the user's rules for other repositories say. Without such rules, offer to write one.
+- The path, the layers, and the GitHub repository with its visibility, or that none was made.
+- Whether the second commit is on `master` and pushed, or what it still waits for.
+- The starting files you filled or changed, and what each now says, in a line each.
+- The open items in the backlog.
+- Any gap found in the template, with a handoff for `project-template` as the user's rules for other repositories say. Without such rules, offer to write one.
