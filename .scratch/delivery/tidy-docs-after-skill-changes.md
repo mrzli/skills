@@ -26,5 +26,7 @@ Source: the user, on 2026-12-22. The `queue-work` model changes (a556f64..b3fdc1
 - Model: Opus, a fresh agent (what counts as the start of the work, and as a load in the logs, is still open).
 - Footprint: scripts/check-skill-steps.py, scripts/sync-skills.sh, scripts/tests/, and a line in the README if it describes the scripts.
 - Depends on: none. Item 1 edits only Markdown.
-- Status: in progress.
-- Times: started 2026-12-22 13:17.
+- Status: integrated on branch `tidy-docs-after-skill-changes`. The hook is set by running `scripts/sync-skills.sh` after the merge.
+- Commits: 813bd66, 4ca21df, 1ac2a5f.
+- Times: started 2026-12-22 13:17, integrated 2026-12-22 13:28, 11 min since 2026-12-22 13:17.
+- Measurements: Opus, no restarts, 149k tokens; Opus review: 0 blocking, 2 major, 5 minor, 2 nits, then 0/0/1 minor/2 nits, 2 fix rounds by the implementer. One major is a stated limit: one load of each skill covers every skill change in a push. Acceptance holds for the logs as of each push, since later loads count too.
