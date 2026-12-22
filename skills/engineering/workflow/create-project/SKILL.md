@@ -5,7 +5,7 @@ description: Create a new project repository from the user's project template, w
 
 Create a project that is ready to work in. The user should not have to point out missing setup afterward. The work is done when:
 
-- the project exists with the layers it needs, and its `bin/dev verify` passes;
+- the project exists as the user confirmed it, with the layers it needs, and its `bin/dev verify` passes;
 - its starting files describe this project, the template's `bin/dev unfilled <path>` lists no fill mark, and the steps of the template's README "After create" section that apply are done;
 - the two commits exist, as "Commit" describes, and the GitHub repository and the push exist when the user asked for them;
 - the user has a short report of what was made and what is still open.
@@ -22,12 +22,14 @@ A layer can limit the project's name or description, or need a program installed
 - its description of what each layer gives a project, for the layers this project will likely use;
 - the rules for `create`'s arguments.
 
+Before the questions, say in one or two lines about how many there are, that a summary to confirm follows, and that answering them creates nothing.
+
 Collect, in one round of questions:
 
 - the project's purpose, in a few sentences, and the one-sentence description for GitHub;
 - its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app;
-- its path, where `create` takes the GitHub owner and the name from the last two folders. The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit. Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use, and a name from the project's purpose;
-- whether to create the GitHub repository, private or public, and whether to push. Creating a repository on GitHub and pushing to it are outward-facing, so the user's answer here is what allows them. Ask again before either step if the plan changes afterward;
+- its path, where `create` takes the GitHub owner and the name from the last two folders. The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit. Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use, and a name from the project's purpose. Say that the name is hard to change later, because the folder, the GitHub repository, and the package names use it;
+- whether to create the GitHub repository, private or public, and whether to push;
 - whether the filled starting files may go into `master` once their review leaves no blocking findings, when the user's rules require the user's word for that.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
@@ -44,11 +46,30 @@ Pass them to `create` as `--layers`, a comma-separated list of their paths under
 
 When the `--layers` list lacks a required layer, `create` refuses the list and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
 
-When the project needs something no layer gives, such as a language the template lacks, tell the user before creating. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
+When the project needs something no layer gives, such as a language the template lacks, tell the user in the summary that "Confirm the plan" describes. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
+
+## Confirm the plan
+
+Create nothing, locally or on GitHub, until the user has confirmed a summary of what you are about to create. A wrong name or setting is a hassle to correct afterward, so ask for the confirmation even when the conversation or a handoff already settled every answer.
+
+First make sure the plan can work. Read again the parts of the template's README that "Gather what the project needs" lists, for the layers you picked. Check that the path, the name, and the description fit the README's limits, and that the programs the layers need are installed. Ask the user again only about an answer that does not fit. When a program is missing, name it and ask the user how to proceed.
+
+Then list what you are about to create:
+
+- the project's name and folder;
+- its description;
+- the layers in plain words, with what each gives the project, and anything the project needs that no layer gives;
+- the GitHub repository with its visibility, and whether you will push to it, or that none is made;
+- what goes into the starting files, in a line or two for each;
+- whether the filled files may go into `master` after their review;
+- what you chose yourself, rather than the user;
+- what stays open for later.
+
+Ask the user to confirm the list or to give more information. When they change or add something, update the list, repeat the checks it affects, show it again, and ask again.
+
+Creating a repository on GitHub and pushing to it are outward-facing, and the confirmed summary is what allows them. When the plan changes after the confirmation, such as through the fix of a failed `create`, confirm the changed plan before you go on.
 
 ## Create
-
-Before you run `create`, read again the parts of the template's README that "Gather what the project needs" lists, for the layers you picked. Check that the path, the name, and the description fit the README's limits, and that the programs the layers need are installed. Ask the user again only about an answer that does not fit. When a program is missing, name it and ask the user how to proceed before you run `create`.
 
 Run `create` with the path, the layers, and the description. Add the GitHub visibility only when the user asked for the repository.
 
