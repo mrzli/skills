@@ -30,10 +30,16 @@ Collect, in one round of questions:
 - Its languages, and any framework or kind of program, such as a CLI, a library, or a desktop app.
 - Its path, where `create` takes the GitHub owner and the name from the last two folders:
   - The project must sit at `~/projects/personal/<owner>/<name>`, because the tooling layer finds the `@mrzli-jslib` libraries two folders up. The Requirements section of the template's README is the authority on where a project may sit.
-  - Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use, and a name from the project's purpose.
+  - Suggest an owner from the existing folders in `~/projects/personal/`, such as the one the user's other projects use.
+  - Unless the name is already settled, run `scripts/suggest-codenames.sh <owner-folder>` and offer the three codenames it prints, so the user can pick one or give their own. A name is free when neither the owner folder nor the GitHub owner uses it. Say that a codename says nothing about the project, so its real title can be chosen later.
+  - The script picks from `references/codenames.md`, which you need not read. Those names are examples. When none suits the project, you may suggest another name.
+  - Check any other name, such as the user's own or yours, with `scripts/suggest-codenames.sh --check <owner-folder> <name>...`, and do the same when the owner changes.
+  - When the script says GitHub was not fully checked, or not checked at all, tell the user.
   - Say that the name is hard to change later, because the folder, the GitHub repository, and the package names use it.
 - Whether to create the GitHub repository, private or public, and whether to push.
 - Whether the filled starting files may go into `master` once their review leaves no blocking findings, when the user's rules require the user's word for that.
+
+Ask a question that needs the user's own words, such as the project's purpose, in plain text. A question with a few set answers may use the tool's choice dialog, when it has one.
 
 Use what the conversation and any handoff or design record already settle, such as a handoff that names the language and the first slice, and ask only for the rest. Read such records in full, since they hold the material for the starting files.
 
@@ -57,6 +63,7 @@ Create nothing, locally or on GitHub, until the user has confirmed a summary of 
 
 First make sure the plan can work:
 
+- Settle the name with the user. The summary never holds a placeholder or a name the user has not chosen.
 - Read again the parts of the template's README that "Gather what the project needs" lists, for the layers you picked.
 - Check that the path, the name, and the description fit the README's limits. Ask the user again only about an answer that does not fit.
 - Check that the programs the layers need are installed. When one is missing, name it and ask the user how to proceed.
