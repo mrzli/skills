@@ -79,7 +79,7 @@ Then list what you are about to create:
 - What you chose yourself, rather than the user.
 - What stays open for later.
 
-Ask the user to confirm the list or to give more information. When they change or add something, update the list, repeat the checks it affects, show it again, and ask again.
+Ask the user to confirm the list or to give more information. When they change or add something, update the list, repeat the checks it affects, show it again, and ask again. Only a clear yes to the complete, final summary counts as confirmation, also after the plan changes. An answer to another question, such as which name to use, never counts as that yes, so do not offer to take it as one.
 
 Creating a repository on GitHub and pushing to it are outward-facing, and the confirmed summary is what allows them. When the plan changes after the confirmation, such as when a failed `create` needs another name or layer, show the user the updated list and ask them to confirm it before you go on.
 
