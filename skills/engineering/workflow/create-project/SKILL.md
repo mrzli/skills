@@ -61,13 +61,13 @@ Then list what you are about to create:
 - the layers in plain words, with what each gives the project, and anything the project needs that no layer gives;
 - the GitHub repository with its visibility, and whether you will push to it, or that none is made;
 - what goes into the starting files, in a line or two for each;
-- whether the filled files may go into `master` after their review;
+- whether the filled files may go into `master` once their review leaves no blocking findings;
 - what you chose yourself, rather than the user;
 - what stays open for later.
 
 Ask the user to confirm the list or to give more information. When they change or add something, update the list, repeat the checks it affects, show it again, and ask again.
 
-Creating a repository on GitHub and pushing to it are outward-facing, and the confirmed summary is what allows them. When the plan changes after the confirmation, such as through the fix of a failed `create`, confirm the changed plan before you go on.
+Creating a repository on GitHub and pushing to it are outward-facing, and the confirmed summary is what allows them. When the plan changes after the confirmation, such as when a failed `create` needs another name or layer, show the user the updated list and ask them to confirm it before you go on.
 
 ## Create
 
@@ -77,7 +77,7 @@ Run `create` with the path, the layers, and the description. Add the GitHub visi
 
 When `create` fails, report its output to the user. Its output says where it failed, and that decides the next step:
 
-- A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted or ignored files under the template's `layers/`, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name, an existing GitHub repository, or uncommitted work in the template, ask the user. Do not commit, stash, or discard that work yourself. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes and run it again.
+- A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted or ignored files under the template's `layers/`, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again. When the fix is the user's call, such as a taken name, an existing GitHub repository, or uncommitted work in the template, ask the user. Do not commit, stash, or discard that work yourself. When it refuses the list because a required layer is missing, handle it as "Pick the layers" describes, ask the user to confirm the changed plan, and run it again.
 - While it makes the local project, `create` removes the unfinished folder. Fix the cause and run `create` again. When the cause is the name or the description, first ask the user for one that fits.
 - While it creates the GitHub repository, the local project stays. Go on with filling and committing. Before any push, run the step `create` names, once any cause it reports is fixed. When the repository was not created, that is the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`. When only setting `origin` failed, it prints the command that sets it.
 
