@@ -9,5 +9,7 @@ Source: a rule the user approved in the hub session's window on 2026-12-22, pass
 - Model: Sonnet (a small edit, but the wording pass over the repository's rules needs judgment). Review on Opus.
 - Footprint: create-project's SKILL.md, and any Markdown that tidy-docs finds needs an edit.
 - Depends on: none.
-- Status: in progress.
-- Times: started 2026-12-22 13:53.
+- Status: integrated on branch `create-project-clear-yes`.
+- Commits: 53529f1, 148780f.
+- Times: started 2026-12-22 13:53, integrated 2026-12-22 13:55, 2 min since 2026-12-22 13:53.
+- Measurements: Sonnet 5.6, no restarts, 152k tokens; first run of the checks passed; Opus 5.6 review: 0 blocking, 0 major, 1 minor (applied exactly by the implementer), 1 nit (left), 1 fix round.
