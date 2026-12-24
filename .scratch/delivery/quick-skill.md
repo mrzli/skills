@@ -4,7 +4,7 @@ From a handoff the user passed in on 2026-12-24, written in the nereus repositor
 
 ## 1. Add the `quick` skill
 
-Status: in progress
+Status: integrated with item 2
 
 Started: 2026-12-24 07:01
 
@@ -39,7 +39,7 @@ Model: the middle tier (Sonnet), for work across several skills that needs judgm
 
 ## 2. Start `quick` only when the user calls it by name
 
-Status: in progress, passed to item 1's implementer while it runs
+Status: integrated. The routing cases await installation
 
 Started: 2026-12-24 07:02
 
@@ -57,3 +57,9 @@ Footprint: the same files as item 1.
 Depends on: 1, in one chain with the same implementer.
 
 Model: as item 1.
+
+Commits: 74ff3cd, ab66bc8, 7faf51b, 2160d2e, and the review's wording fixes after them.
+
+Integrated: 2026-12-24 07:05. Implementer's run time: 3 min, for items 1 and 2 together.
+
+Measurements, items 1 and 2 together: Sonnet implementer, about 191k tokens, no restarts. Opus reviews: 1 blocking (the `guide` map row left uncommitted, committed by the implementer), 0 major, 5 minor, 1 nit, in 2 fix rounds, all resolved. No automated checks apply to skill text.
