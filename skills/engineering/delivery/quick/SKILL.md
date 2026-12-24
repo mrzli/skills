@@ -10,7 +10,7 @@ Try changes out so the user sees each one at once and later decides what to keep
 
 - Work on a branch, never on the main branch. Continue on the open branch, or create one when on the main branch.
 - Work where the user sees the result at once, such as the main checkout their development server runs from, not a separate worktree.
-- Note the commit the mode starts from and any uncommitted changes already there. When the branch already has a list of shortcuts from an earlier session (see "While on"), continue that list and keep the start commit it records. Keep those changes out of your commits.
+- Note the commit the mode starts from and any uncommitted changes already there. Keep those changes out of your commits. When the branch already has a list of shortcuts from an earlier session (see "While on"), continue that list and keep the start commit it records.
 
 ## While on
 
