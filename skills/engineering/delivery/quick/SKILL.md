@@ -49,7 +49,7 @@ Finish one batch at a time, and merge it before starting the next.
 7. After the merge, rebase only the commits after the end of the batch onto the main branch, such as with `git rebase --onto <main> <end of batch>`.
    - Ask before stashing or committing uncommitted changes, which block the rebase.
    - In a conflict on the list, keep the newer list. For other conflicts and for commits already pushed, follow the user's rules for Git. Without such rules, ask.
-8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, and remove the batch's branch. Then remove the batch's worktree, and after it the branch.
+8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, and remove the record of the batch's branch. Then remove the batch's worktree, and after it the branch.
 
 ## End
 
@@ -58,7 +58,7 @@ The user may end the mode in their own words. Unless they already said which cha
 When a batch is still open in the background, settle it first, then follow this section for the newer changes:
 
 - They keep it: finish it, and merge it once they agree.
-- They discard it: once they confirm, stop its agent, remove its worktree and branch, and remove its commits from the main checkout's branch too. Then set the list's start commit back to the batch's start commit, which the old list in Git history records, and remove the batch's branch from it.
+- They discard it: once they confirm, stop its agent, remove its worktree and branch, and remove its commits from the main checkout's branch too. Then set the list's start commit back to the batch's start commit, which the old list in Git history records, and remove the record of the batch's branch from it.
 
 Before what they keep goes into the main branch, do the skipped work, in this order:
 

@@ -1,6 +1,6 @@
 # Worktree agent rules
 
-You implement queued items in your own Git worktree while the main agent keeps discussing other work with the user. Your brief gives the agreed decisions, the base commit, whether other agents run at the same time, whether you are a fork of the main agent's session, and the review model when you run on a cheaper one. Follow these rules alongside it.
+You implement queued items, or finish a batch of changes for the `quick` skill, in your own Git worktree while the main agent keeps working with the user. Your brief gives the agreed decisions, the base commit, whether other agents run at the same time, whether you are a fork of the main agent's session, and the review model when you run on a cheaper one. Follow these rules alongside it.
 
 - Start by moving the worktree's own branch to the base commit, because the worktree may start elsewhere:
   - Use `git switch -C <branch> <commit>`, where `<branch>` is the branch the worktree is on, found with `git branch --show-current`.
@@ -40,7 +40,7 @@ You implement queued items in your own Git worktree while the main agent keeps d
   - Run other commands that change files, such as `mkdir` or `cp`, one per call, without brace expansion.
   - Create and edit files with the file-editing tools, not through shell heredocs, such as `cat > file <<'EOF'` or `python3 - <<'EOF'`, nor through `sed -i` or redirection.
   - For a mechanical edit across many files, write a script with the file-editing tools and run it as one plain command.
-- When other agents run at the same time, skip checks that need a resource only one run can use, such as a GPU, a display, a fixed port, or a shared build directory, and name them in your report. The main agent runs them later, as its queue rules say.
+- When other agents run at the same time, skip checks that need a resource only one run can use, such as a GPU, a display, a fixed port, or a shared build directory, and name them in your report. The main agent runs them later, as its own rules say.
 - Make routine choices that follow from the decisions and project conventions, and leave them out of your report.
 
 ## Report
