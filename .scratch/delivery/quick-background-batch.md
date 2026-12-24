@@ -4,7 +4,7 @@ From a handoff the user passed in on 2026-12-24, written in the nereus repositor
 
 ## 1. Let `quick` finish a batch in the background
 
-Status: in progress
+Status: done
 
 Started: 2026-12-24 13:40
 
@@ -27,3 +27,9 @@ Footprint: `skills/engineering/delivery/quick/SKILL.md`. No routing case, since 
 Depends on: nothing.
 
 Model: a fork, on the session's model (Opus 5.6), for a short addition to one skill with its design settled above. Review on Opus.
+
+Commits: 102d52d, 2ba3c29, bfb67dc.
+
+Integrated: 2026-12-24 13:43, 3 min since 2026-12-24 13:40. Implementer's run time: 48 s over two runs.
+
+Measurements: a fork on Opus 5.6, about 97k tokens with the inherited context, no restarts. Opus reviews: first 0 blocking, 2 major (ending the mode with an open batch merged it before asking, and the agent's brief lacked the skill's path and the purpose of each change), 4 minor, 2 nits. Both major findings were fixed on Opus 5.6, and the review of that fix found nothing blocking or major, 5 minor, 1 nit, applied exactly as suggested. 2 fix rounds. The review tested the merge, rebase, and cleanup commands in throwaway repositories. No automated checks apply to skill text.
