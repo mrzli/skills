@@ -11,6 +11,10 @@ Try changes out so the user sees each one at once and later decides what to keep
 - Work on a branch, never on the main branch. Continue on the open branch, or create one when on the main branch.
 - Work where the user sees the result at once, such as the main checkout their development server runs from, not a separate worktree.
 - Note the commit the mode starts from and any uncommitted changes already there. Keep those changes out of your commits. When the branch already has a list of shortcuts from an earlier session (see "While on"), continue that list and keep the start commit it records.
+- When that list names a batch's branch, finish that batch first (see "Finish a batch in the background"):
+  - The branch is already merged: do the steps after the merge.
+  - The old list is still on the branch: have a new agent continue there.
+  - Otherwise: report the batch as ready to merge.
 
 ## While on
 
@@ -30,18 +34,31 @@ When the user asks to make the changes so far ready for the main branch, tell fr
 - **They are done**, such as "let's move this to production, I'm off": follow "End".
 - **Their words leave it open:** do not ask. Finish the batch as below, and say in one line that they can go on with quick changes meanwhile.
 
-Their quick work stays in the main checkout, on its branch. Finish one batch at a time, and merge it before starting the next.
+Finish one batch at a time, and merge it before starting the next.
 
 1. Settle which changes to keep, as "End" says. "Finish this batch" means all of them. Remove discarded changes in the main checkout first, so the batch ends at a commit that holds only what they keep. Note that commit.
-2. Start one background agent in its own worktree, on a new branch from that commit. Brief it as `queue-work` briefs an implementer, on the most capable model, to do the numbered steps of "End" for the batch and then remove the list of shortcuts on its branch.
-3. In the main checkout, start the list over in a commit of its own, with the end of the batch as the new start commit. Record the batch's branch there too, until it is merged, so a later session finds it.
+2. Start one background agent in its own worktree, on a new branch from that commit, on the most capable model. Brief it as `queue-work` briefs an implementer, to do the numbered steps of "End" for the batch and then remove the list of shortcuts on its branch. An agent cannot load this skill by name and does not know the conversation, so also give it, for itself and its reviewer:
+   - The absolute path of this file and the path of the list.
+   - The batch's start and end commits.
+   - What the user wanted from each change.
+   - That other work runs at the same time, so it skips checks that could collide with the user's running program, such as on a port or display, and names them in its report.
+3. In the main checkout, start the list over in a commit of its own, with the end of the batch as the new start commit. Record the batch's branch there too, so a later session finds it.
 4. Tell the user in one line that new changes to the code being cleaned up make it harder to combine the two later, and that the full checks can slow the machine down.
-5. When the agent is done, report the result. Merging and pushing still wait for the user's word.
-6. After the merge, rebase only the commits after the end of the batch onto the main branch, such as with `git rebase --onto <main> <end of batch>`. In a conflict on the list, keep the newer list. For other conflicts and for commits already pushed, follow the user's rules for Git. Without such rules, ask. Then run the quick checks again, set the list's start commit to the main branch's commit you rebased onto, and remove the batch's branch from the list.
+5. When the agent is done, run the checks it skipped, asking first if they would interrupt what the user is running. Then report the result. Merging and pushing still wait for the user's word.
+6. Merge without switching the main checkout's branch, so the user's running program keeps the newer changes. For example, `git fetch . <batch branch>:<main>` fast-forwards the main branch.
+7. After the merge, rebase only the commits after the end of the batch onto the main branch, such as with `git rebase --onto <main> <end of batch>`.
+   - Uncommitted changes block the rebase. Ask the user before stashing or committing them.
+   - In a conflict on the list, keep the newer list. For other conflicts and for commits already pushed, follow the user's rules for Git. Without such rules, ask.
+8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, and remove the batch's branch. Then remove the batch's worktree, and after it the branch.
 
 ## End
 
-The user may end the mode in their own words. If a batch is still being finished in the background, complete and merge it first, then follow this section for the newer changes. Unless they already said which changes to keep, have them choose to keep all of the changes, keep some, or discard them, meaning only the commits made since the mode started. Discarding is destructive, so confirm it first. Ending the mode is not approval to merge or push. The suspended rules apply again.
+The user may end the mode in their own words. Unless they already said which changes to keep, have them choose to keep all of the changes, keep some, or discard them, meaning only the commits since the start commit in the list. Discarding is destructive, so confirm it first. Ending the mode is not approval to merge or push. The suspended rules apply again.
+
+When a batch is still open in the background, settle it first, then follow this section for the newer changes:
+
+- They keep it: finish it, and merge it once they agree.
+- They discard it: once they confirm, stop its agent, remove its worktree and branch, and remove its commits from the main checkout's branch too. Then update the start commit in the list and remove the batch's branch from it.
 
 Before what they keep goes into the main branch, do the skipped work, in this order:
 
