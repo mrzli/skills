@@ -4,9 +4,13 @@ From a handoff the user passed in on 2026-12-24, written in the nereus repositor
 
 ## 1. Limit longer checks in `quick` to changes that do not work yet
 
-Status: in progress
+Status: integrated
 
-Started: 2026-12-24 22:28
+Started: 2026-12-24 22:28, integrated: 2026-12-24 22:29, 1 min in total (implementer 26 s, review 22 s)
+
+Commits: c1dd8c3, 550a16f
+
+Measurements: fork on Opus 5.6 (88,171 tokens), no restarts, stalls, or takeovers. Review on Opus (53,469 tokens): 0 blocking, 0 major, 2 minor, 0 nits, one fix round applying the suggestions exactly. First run of the required checks passed.
 
 Decision:
 
