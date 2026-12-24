@@ -63,3 +63,20 @@ Commits: 74ff3cd, ab66bc8, 7faf51b, 2160d2e, and the review's wording fixes afte
 Integrated: 2026-12-24 07:05. Implementer's run time: 3 min, for items 1 and 2 together.
 
 Measurements, items 1 and 2 together: Sonnet implementer, about 191k tokens, no restarts. Opus reviews: 1 blocking (the `guide` map row left uncommitted, committed by the implementer), 0 major, 5 minor, 1 nit, in 2 fix rounds, all resolved. No automated checks apply to skill text.
+
+## 3. Say in the two descriptions how quick mode starts
+
+Status: in progress
+
+Started: 2026-12-24 07:09
+
+Decision, approved by the user on 2026-12-24: the plain-words routing case, run after installation, did not start the mode or queue anything, but the agent was unsure of the command. It had seen only the descriptions of `queue-work` and `implement`, which do not say how the mode starts. So replace the last sentence of each description:
+
+- `queue-work`: "Only the user starts quick mode, by typing /quick. While it is on, implementation requests belong to quick, unless the user names queue-work."
+- `implement`: "Only the user starts quick mode, by typing /quick. While it is on, those requests belong to quick instead."
+
+Footprint: the descriptions in `queue-work/SKILL.md` and `implement/SKILL.md`.
+
+Depends on: 2.
+
+Model: a fork, on the session's model (Opus 5.6), for a two-line change.
