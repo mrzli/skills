@@ -3,7 +3,7 @@ name: review-architecture
 description: Assess an existing codebase's structure against the project's and the user's architecture rules and identify evidence-backed improvement opportunities. Use for a periodic structural review, architectural friction, coupling, unclear responsibilities, code that breaks the project's rules, misleading central names, difficulty changing and testing a subsystem, or code and concepts shared with the user's other projects, from one project or across all of them, that might move into a shared library, rather than review of one diff.
 ---
 
-Produce a scoped assessment, a summary of the modules in scope, and prioritized recommendations. The summary and the rule check let a reader who has not read the code judge its structure. Architecture review identifies worthwhile work. It does not automatically redesign or refactor the codebase.
+Produce a scoped assessment, a summary of the modules in scope, and prioritized recommendations. The summary and the rule check let a reader who has not read the code judge its structure. Architecture review identifies worthwhile work. It does not automatically redesign or refactor the codebase. For questions wider than the code's structure, such as what the project is missing, use `review-project`.
 
 ## Select the scope
 

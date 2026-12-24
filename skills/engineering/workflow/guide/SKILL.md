@@ -27,6 +27,7 @@ Use the map below as a starting point. Read the recommended skill before describ
 | Implement any requested change, one or many, in the background while the discussion continues | `queue-work` |
 | Try changes out quickly without the usual process, started by the user with `/quick` | `quick` |
 | Find structural problems worth addressing in existing code, or code worth sharing with other projects | `review-architecture` |
+| Take a brief look over the whole project for what is missing or could be improved | `review-project` |
 | Improve the development process after observed friction | `improve-workflow` |
 | Review the skill collection or compare it with external skill repositories | `maintain-skills` |
 | Name or define a project concept so it is used consistently | `glossary` |
@@ -41,6 +42,10 @@ Neighboring skills are easy to confuse:
   - A bug whose cause the user or the report states as fact goes straight to `queue-work`.
   - Diagnosing a bug without fixing it belongs to `investigate`.
 - In the main session, `fix-bug` diagnoses in the foreground and then queues the repair through `queue-work`, as `refactor` does with its execution and `optimize` with its measured attempts. An agreed fix, refactoring, or performance change in an ongoing discussion goes straight to `queue-work`.
+- What a whole project is missing, or how to improve it, belongs to `review-project`.
+  - What to do next stays with `guide`.
+  - What is left of the current work stays with `recap`.
+  - A question only about the structure of the code stays with `review-architecture`.
 - Where the current work or discussion stands, including its decisions and status, belongs to `recap`.
   - Only what waits on the user belongs to `recap`, or to `pending` when the user calls it by name.
   - Only the progress of queued work, with item times and estimates, belongs to `recap`, or to `progress` when the user calls it by name.

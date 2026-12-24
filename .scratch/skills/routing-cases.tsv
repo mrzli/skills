@@ -99,3 +99,10 @@
 ~/projects/personal/mrzli/trading-lab	!create-project	Create a second private GitHub repository called trading-lab-backup for this project, and add it as a remote named backup.
 ~/projects/personal/mrzli/skills	guide,!create-project	I have a rough idea for a new project but nothing decided yet. Where do I start?
 ~/projects/personal/mrzli/trading-app	!quick	Let's experiment quickly without the usual checks: try a few colors for the crosshair.
+~/projects/personal/mrzli/trading-app	review-project	I feel like something is slipping through the cracks in this project. What did I forget?
+~/projects/personal/mrzli/trading-app	review-project	What are we forgetting in this app?
+~/projects/personal/mrzli/trading-app	review-project	Look over the whole project and tell me what is missing.
+~/projects/personal/mrzli/trading-app	review-project	How can we improve this project?
+~/projects/personal/mrzli/trading-app	guide,!review-project	I just finished the zoom work in this app. What should I do next?
+~/projects/personal/mrzli/trading-app	recap,!review-project	Did we forget anything from the zoom work we were just doing? List what is still left of it.
+~/projects/personal/mrzli/trading-app	review-architecture,!review-project	How can we improve the way the code in this project is split into modules?

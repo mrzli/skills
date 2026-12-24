@@ -124,6 +124,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 | --- | --- |
 | [investigate](skills/engineering/investigation/investigate/SKILL.md) | Resolve a concrete unknown through inspection, research, or experiments. |
 | [review-architecture](skills/engineering/investigation/review-architecture/SKILL.md) | Check code structure against the project's and my architecture rules, check its central names, summarize its modules, and prioritize evidence-backed improvements. Can also look across my other projects for code worth moving into a shared library. |
+| [review-project](skills/engineering/investigation/review-project/SKILL.md) | Look briefly over a whole project for what I forgot and what to improve, and name the skill that would follow up each point. |
 
 #### [Workflow](skills/engineering/workflow)
 
