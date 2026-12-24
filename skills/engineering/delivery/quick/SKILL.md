@@ -19,7 +19,7 @@ These rules of the user and the project are suspended: choosing a skill and nami
 - Make each change yourself, in the foreground, with no background agents or queue. When `fix-bug`, `refactor`, or `optimize` applies, use it to diagnose or plan, then make its repair, execution, or attempts here instead of queuing them or running `implement`.
 - Run only checks that finish within about 3 seconds in total, such as compiling, the type check, lint, or a few unit tests. Skip longer ones. Time the checks once per project rather than guessing which fit, and note the result in a place Git ignores, such as `.scratch/temp/quick-checks.md`, for later sessions.
 - Commit each change separately, so each is easy to undo.
-- Keep a list of each shortcut you take, such as repeated code, a skipped test, or outdated documentation. Keep it in a file Git tracks, such as `.scratch/quick-changes.md`, so a later session finds it. At its top, record the commit the mode started from, and say that the "End" section of the `quick` skill must be followed before these changes go into the main branch. Create it with the first change, even without a shortcut, and commit each entry with the change that took the shortcut.
+- Keep a list of each shortcut you take, such as repeated code, a skipped test, or outdated documentation. Keep it in a file Git tracks, such as `.scratch/quick-changes.md`, so a later session finds it. At its top, record the commit the mode started from, and say that the "End" section of the `quick` skill must be followed before these changes go into the main branch. Create it in a commit of its own before the first change, and commit each entry with the change that took the shortcut.
 - Keep responses short: what changed and what to look at.
 
 ## End
