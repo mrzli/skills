@@ -23,8 +23,9 @@ These rules of the user and the project are suspended: choosing a skill and nami
 - Make each change yourself, in the foreground, with no background agents or queue, except to finish a batch (see "Finish a batch in the background"). When `fix-bug`, `refactor`, or `optimize` applies, use it to diagnose or plan, then make its repair, execution, or attempts here instead of queuing them or running `implement`.
 - Once the user can see the change working, run only checks that finish within about 3 seconds in total, such as compiling, the type check, lint, or a few unit tests. Skip longer ones. Run a longer check only while the change does not work yet and the check is needed to make it work, such as a test that shows what is wrong.
 - Time the checks once per project rather than guessing which fit, stopping each one that passes the limit, and note the result in a place Git ignores, such as `.scratch/temp/quick-checks.md`, for later sessions.
+- Leave tests that a change makes outdated until the user ends the mode or finishes a batch, and note them in the list of shortcuts (below). Update them earlier only when the change cannot work without them.
 - Commit each change separately, so each is easy to undo. Commit to the branch the user is looking at, unless they explicitly ask for something else.
-- Keep a list of each shortcut you take, such as repeated code, a skipped test, or outdated documentation. Keep it in a file Git tracks, such as `.scratch/quick-changes.md`, so a later session finds it. At its top, record the commit the mode started from, and say that the "End" section of the `quick` skill must be followed before these changes go into the main branch. Create it in a commit of its own before the first change, and commit each entry with the change that took the shortcut.
+- Keep a list of each shortcut you take, such as repeated code, a skipped or outdated test, or outdated documentation. Keep it in a file Git tracks, such as `.scratch/quick-changes.md`, so a later session finds it. At its top, record the commit the mode started from, and say that the "End" section of the `quick` skill must be followed before these changes go into the main branch. Create it in a commit of its own before the first change, and commit each entry with the change that took the shortcut.
 - Keep responses short: what changed and what to look at.
 
 ## Finish a batch in the background
@@ -64,7 +65,7 @@ When a batch is still open in the background, settle it first, then follow this 
 Before what they keep goes into the main branch, do the skipped work, in this order:
 
 1. Clean up. Go through the list of shortcuts, then through the kept code itself, for repetition, code in the wrong place, and names that no longer fit. Drop list entries that belong only to discarded changes.
-2. Add the missing tests, update the documentation, and run the project's full checks.
+2. Update the outdated tests, add the missing ones, update the documentation, and run the project's full checks.
 3. Have all the kept changes reviewed together, as one change, by an independent reviewer. Many small changes can each look fine and still add up to a poor design. Ask for a review of design and repetition as well as correctness, with a broad brief, not the short one for small, low-risk changes.
 
 Remove the list once everything in it is done, before the merge.
