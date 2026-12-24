@@ -4,7 +4,7 @@ From a handoff the user passed in on 2026-12-24, written in the nereus repositor
 
 ## 1. Add a thorough check to the end of `quick`
 
-Status: integrated
+Status: done
 
 Started: 2026-12-24 07:36
 
@@ -33,7 +33,7 @@ Measurements: a fork on Opus 5.6, about 105k tokens with the inherited context, 
 
 ## 2. Add the `review-project` skill
 
-Status: integrated. Its routing cases run after the user installs the change
+Status: done. After installation, all 7 routing cases passed in one run each
 
 Started: 2026-12-24 07:36
 
