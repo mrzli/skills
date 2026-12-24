@@ -4,7 +4,7 @@ From a handoff the user passed in on 2026-12-24, written in the nereus repositor
 
 ## 1. Add the `quick` skill
 
-Status: integrated with item 2
+Status: done
 
 Started: 2026-12-24 07:01
 
@@ -39,7 +39,7 @@ Model: the middle tier (Sonnet), for work across several skills that needs judgm
 
 ## 2. Start `quick` only when the user calls it by name
 
-Status: integrated. The routing cases await installation
+Status: done
 
 Started: 2026-12-24 07:02
 
@@ -66,7 +66,7 @@ Measurements, items 1 and 2 together: Sonnet implementer, about 191k tokens, no 
 
 ## 3. Say in the two descriptions how quick mode starts
 
-Status: integrated. The plain-words routing case awaits installation
+Status: done. After installation, the plain-words case passed in 3 of 3 runs, each naming `/quick` without hedging and queuing nothing
 
 Started: 2026-12-24 07:09
 
