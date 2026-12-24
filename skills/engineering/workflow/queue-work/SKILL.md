@@ -8,7 +8,7 @@ Implement the user's requested work in background agents, so the user does not w
 
 - A direct request to fix a reported failure whose cause is unknown or only guessed, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. In the main session, each works out its diagnosis, plan, or target in the foreground, then hands its repair, execution, or attempts back here as one item.
 - When the user names `implement` or asks for the work to be done here and now, in the main session, the work runs in the foreground. Waiting or urgency alone is not such a request.
-- While quick mode is on, implementation requests belong to `quick`, unless the user names `queue-work`.
+- While quick mode is on, implementation requests belong to `quick`, unless the user names `queue-work`. When the user asks for quick mode in plain words, do not start it. Tell them to type `/quick`.
 
 Agreed or queued bug fixes, refactorings, and performance items stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
 
