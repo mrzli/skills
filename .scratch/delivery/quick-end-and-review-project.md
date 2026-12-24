@@ -4,7 +4,7 @@ From a handoff the user passed in on 2026-12-24, written in the nereus repositor
 
 ## 1. Add a thorough check to the end of `quick`
 
-Status: in progress
+Status: integrated
 
 Started: 2026-12-24 07:36
 
@@ -24,6 +24,12 @@ Footprint: `skills/engineering/delivery/quick/SKILL.md`. The README's mention of
 Depends on: nothing.
 
 Model: a fork, on the session's model (Opus 5.6), for a few lines in one skill. Review on Opus.
+
+Commits: 1588c37, 14e5eb4, c371895, and the fix of the last nit after them.
+
+Integrated: 2026-12-24 07:38, 2 min since 2026-12-24 07:36. Implementer's run time: 55 s over three runs.
+
+Measurements: a fork on Opus 5.6, about 105k tokens with the inherited context, no restarts. Opus reviews: 0 blocking, 1 major (a later session would find the list but not the End steps), 2 minor, 2 nits, in 2 fix rounds, all resolved. The major finding was fixed on Opus 5.6, and its review found nothing blocking or major. No automated checks apply to skill text.
 
 ## 2. Add the `review-project` skill
 
