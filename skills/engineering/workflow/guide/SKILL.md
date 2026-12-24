@@ -48,6 +48,7 @@ Neighboring skills are easy to confuse:
   - Running one effort across independent repositories that each have a live session, from the session that started it, which messages the others, belongs to `coordinate` instead. A repository without a live session still gets a `handoff`.
 - Discussing one topic in its own session and bringing the result back belongs to `spawn`, `yield`, and `collect`. `spawn` is the user's to start, since it is user-invoked. Otherwise, `handoff` covers the separate session.
 - `queue-work` is the default for every implementation request from the user, including a single change or a passed-in handoff. It implements in the background, so the user keeps deciding items. `implement` builds one change when another skill or an agent delegated the work uses it, and when the user names it or asks for the work here and now.
+- Trying changes out quickly, without the usual process, is `quick`. It is the user's to start, since it is user-invoked, so when they ask for quick mode in plain words, tell them to type `/quick` (`$quick` in Codex). While the mode is on, implementation requests belong to `quick`, not `queue-work` or `implement`.
 
 Choose the activity that resolves the immediate obstacle. Evidence gathering precedes decisions that depend on it. Settled decisions do not need another interview. A small, clear change can go straight to `queue-work` without a separate design.
 

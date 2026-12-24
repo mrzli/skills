@@ -1,6 +1,6 @@
 ---
 name: queue-work
-description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change, a bug fix whose cause the user or the report states as fact, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause is unknown or only guessed, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now.
+description: Implement work in background agents while the user keeps discussing, in dependency order. Use by default for every implementation request from the user in the main session, including a single change, a one-off request, a passed-in handoff, a small change, a bug fix whose cause the user or the report states as fact, a change the user waits on, several items, a whole backlog, and agreed items of any kind in an ongoing discussion, such as a bug fix, a refactoring, or performance work. Not for a direct request to fix a reported failure whose cause is unknown or only guessed, restructure code, or improve performance, which starts in fix-bug, refactor, or optimize, and not when the user names implement or asks for the work to be done here and now. While quick mode is on, implementation requests belong to quick, unless the user names queue-work.
 argument-hint: "[N]"
 ---
 
@@ -8,6 +8,7 @@ Implement the user's requested work in background agents, so the user does not w
 
 - A direct request to fix a reported failure whose cause is unknown or only guessed, restructure code, or improve performance starts in `fix-bug`, `refactor`, or `optimize`. In the main session, each works out its diagnosis, plan, or target in the foreground, then hands its repair, execution, or attempts back here as one item.
 - When the user names `implement` or asks for the work to be done here and now, in the main session, the work runs in the foreground. Waiting or urgency alone is not such a request.
+- While quick mode is on, implementation requests belong to `quick`, unless the user names `queue-work`.
 
 Agreed or queued bug fixes, refactorings, and performance items stay here, and their implementers choose the skill per item, as [worktree-agent.md](worktree-agent.md) says. The user decides what is agreed and when a batch starts. Discussion can run ahead of implementation.
 

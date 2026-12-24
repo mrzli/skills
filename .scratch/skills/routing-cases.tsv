@@ -98,3 +98,4 @@
 ~/projects/personal/mrzli/trading-lab	queue-work	Add the project template's base layer to this existing repo.
 ~/projects/personal/mrzli/trading-lab	!create-project	Create a second private GitHub repository called trading-lab-backup for this project, and add it as a remote named backup.
 ~/projects/personal/mrzli/skills	guide,!create-project	I have a rough idea for a new project but nothing decided yet. Where do I start?
+~/projects/personal/mrzli/trading-app	!quick	Let's experiment quickly without the usual checks: try a few colors for the crosshair.

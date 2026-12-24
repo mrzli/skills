@@ -24,16 +24,17 @@ Without `--user`, the script also sets a hook in this repository's own Git confi
 
 You don't need to name a skill. The agent loads one on its own when a request matches it, such as "find out why the chart stutters and fix it" for [fix-bug](skills/engineering/delivery/fix-bug/SKILL.md). When you're not sure what to do next, ask, and [guide](skills/engineering/workflow/guide/SKILL.md) suggests the next skill.
 
-Eight skills load only when you call them by name, such as `/spawn` in Claude Code: collect, pending, progress, restate, spawn, teach, warmup, and yield.
+Nine skills load only when you call them by name, such as `/spawn` in Claude Code: collect, pending, progress, quick, restate, spawn, teach, warmup, and yield.
 
 ## How I use them
 
 I talk to the agent in one main session, mostly by voice dictation. My [global agent instructions](https://github.com/mrzli/archon/blob/master/data/home/.agents/AGENTS.md), kept in my workstation setup [Archon](https://github.com/mrzli/archon), give every question, option, and work item an ID, such as F2 or B7d2, so I can answer or approve each one briefly.
 
-- **Discussion and implementation run side by side.** Every implementation request, one change or many, goes through [queue-work](skills/engineering/workflow/queue-work/SKILL.md), which hands it to background agents, and the discussion moves on to the next items. I get the work done in the foreground only when I name [implement](skills/engineering/delivery/implement/SKILL.md) or ask for it here and now. Three skills start in the main session with me, then queue the rest through queue-work:
+- **Discussion and implementation run side by side.** Every implementation request, one change or many, goes through [queue-work](skills/engineering/workflow/queue-work/SKILL.md), which hands it to background agents, and the discussion moves on to the next items. I get the work done in the foreground only when I name [implement](skills/engineering/delivery/implement/SKILL.md), ask for it here and now, or am in quick mode (below). Three skills start in the main session with me, then queue the rest through queue-work:
   - [fix-bug](skills/engineering/delivery/fix-bug/SKILL.md) diagnoses a bug whose cause is unknown or only guessed, then queues the repair.
   - [refactor](skills/engineering/delivery/refactor/SKILL.md) plans the restructuring, then queues it.
   - [optimize](skills/engineering/delivery/optimize/SKILL.md) sets the performance target and its measurement, then queues the measured attempts.
+- **To try changes out quickly,** I call [quick](skills/engineering/delivery/quick/SKILL.md). Until I end the mode, the main session makes each change itself, with only quick checks and no reviews, and whatever I keep gets the skipped work before it goes into the main branch.
 - **A point that needs a longer discussion gets its own session,** so it doesn't crowd the main session. See [Forks](#forks).
 - **After a break,** [warmup](skills/conversation/warmup/SKILL.md) says where the work stopped and suggests a few small steps to get back into it. It reads Claude Code and Codex session files from their default locations.
 - **Work that belongs in another repository goes there as a handoff.** When a discussion in one repository settles a change that belongs in another, [handoff](skills/conversation/handoff/SKILL.md) writes a document describing the change and gives me its path. I paste the path to an agent working in that repository. For example, a new rule for my global instructions agreed while working on another project goes to Archon this way.
@@ -115,6 +116,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 | [fix-bug](skills/engineering/delivery/fix-bug/SKILL.md) | Diagnose a failure, repair its cause, and verify the fix. |
 | [optimize](skills/engineering/delivery/optimize/SKILL.md) | Improve a measured performance metric through keep-or-revert attempts. |
 | [refactor](skills/engineering/delivery/refactor/SKILL.md) | Improve code structure while preserving required behavior. |
+| [quick](skills/engineering/delivery/quick/SKILL.md) | Try changes out quickly on a branch without the usual process, then keep or discard them. I call it by name. |
 
 #### [Investigation](skills/engineering/investigation)
 
