@@ -12,7 +12,7 @@ Decision:
 
 - New skill `quick` in `skills/engineering/delivery/quick/`, with `SKILL.md` and `agents/openai.yaml`. It is a mode for a stretch of work, not for one change, and works in any project.
 - Description: it applies only when the user explicitly asks for it, such as "quick mode" or "experiment quickly without the usual checks". An agent never chooses it on its own to skip checks. A small or urgent change, or one the user waits on, is not such a request.
-- Invocation: like the other skills that load from the user's words, so no `disable-model-invocation`, and `allow_implicit_invocation: true`. Open question to the user: whether only `/quick` should start it. If so, a new item adds the settings.
+- Invocation: built first to load from the user's words. Item 2 changes it.
 - Start:
   - Work on a branch for the experiments: continue on the open one, or create one when on the main branch. Never work on the main branch.
   - Work where the user sees the result at once, such as the main checkout their development server runs from, not a separate worktree.
@@ -36,3 +36,24 @@ Footprint: `skills/engineering/delivery/quick/`, `implement/SKILL.md`, `queue-wo
 Depends on: nothing.
 
 Model: the middle tier (Sonnet), for work across several skills that needs judgment at each place, with its design settled above. Review on the most capable tier (Opus).
+
+## 2. Start `quick` only when the user calls it by name
+
+Status: in progress, passed to item 1's implementer while it runs
+
+Started: 2026-12-24 07:02
+
+Decision, from the user on 2026-12-24 ("only typing quick"):
+
+- Only the user calling the skill by name, such as `/quick`, starts it. Set `disable-model-invocation: true` in the frontmatter and `allow_implicit_invocation: false` in `agents/openai.yaml`, as `spawn` does.
+- The description no longer lists plain-words triggers. It says what the mode does.
+- When the user asks for quick mode in plain words, the agent does not start it, and tells them to type `/quick`. `guide` says this in its neighboring-skills list, as it does for `spawn`.
+- `queue-work` and `implement` still leave requests to `quick` while the mode is on, and only then.
+- README: count and list `quick` among the skills that load only when called by name.
+- Routing cases: a plain-words request for quick mode must not load `quick`. This replaces the cases in item 1 that expect it to load.
+
+Footprint: the same files as item 1.
+
+Depends on: 1, in one chain with the same implementer.
+
+Model: as item 1.
