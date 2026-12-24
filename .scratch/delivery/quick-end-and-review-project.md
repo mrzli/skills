@@ -33,7 +33,7 @@ Measurements: a fork on Opus 5.6, about 105k tokens with the inherited context, 
 
 ## 2. Add the `review-project` skill
 
-Status: in progress
+Status: integrated. Its routing cases run after the user installs the change
 
 Started: 2026-12-24 07:36
 
@@ -59,3 +59,9 @@ Footprint: `skills/engineering/investigation/review-project/`, `review-architect
 Depends on: nothing.
 
 Model: the middle tier (Sonnet), for work across several skills with its design settled above. Review on Opus.
+
+Commits: aeb949c.
+
+Integrated: 2026-12-24 07:39, 3 min since 2026-12-24 07:36. Implementer's run time: 2 min 4 s.
+
+Measurements: Sonnet 5.6 implementer, about 161k tokens, no restarts. Opus 5.6 review: 0 blocking, 0 major, 0 minor, 1 nit, in 1 fix round, resolved. First run of the checks passed.
