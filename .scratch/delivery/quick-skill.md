@@ -66,7 +66,7 @@ Measurements, items 1 and 2 together: Sonnet implementer, about 191k tokens, no 
 
 ## 3. Say in the two descriptions how quick mode starts
 
-Status: in progress
+Status: integrated. The plain-words routing case awaits installation
 
 Started: 2026-12-24 07:09
 
@@ -80,3 +80,9 @@ Footprint: the descriptions in `queue-work/SKILL.md` and `implement/SKILL.md`.
 Depends on: 2.
 
 Model: a fork, on the session's model (Opus 5.6), for a two-line change.
+
+Commits: ddc36de.
+
+Integrated: 2026-12-24 07:11. Implementer's run time: 33 s.
+
+Measurements: a fork on Opus 5.6, about 200k tokens with the inherited context, no restarts. Opus review: 1 nit, left (the descriptions give only `/quick`, not Codex's `$quick`).
