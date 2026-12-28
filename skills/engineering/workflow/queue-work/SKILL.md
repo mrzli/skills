@@ -124,7 +124,7 @@ Integrate finished items one at a time, in dependency order. Read each item's di
 
 Brief each review by the item's size and risk. For a contained item, the reviewer reads the diff and the code it affects, without broad test reruns or experiments. A larger or riskier item gets a broader brief. Do not review a whole branch or item again when each of its commits was already reviewed and none changed since its review, unless the per-commit reviews could not see an interaction between the commits.
 
-Grade each review's findings on `review-code`'s severity scale, or have its reviewer grade them. Design findings go to the user as recommended changes, as `review-code` says. Without a model choice, every fix runs on the session's model. Otherwise, fix the findings of your review, and those the implementer left unresolved, by their severity:
+Grade each review's findings on `review-code`'s severity scale, or have its reviewer grade them. Design findings go to the user as recommended changes, as `review-code` says. Pass on to the user any note from a review that real saved data would be lost, also when an implementer reports it. Without a model choice, every fix runs on the session's model. Otherwise, fix the findings of your review, and those the implementer left unresolved, by their severity:
 
 - Give minor findings and nits to an agent on the implementer's model, such as the implementer resumed with them.
 - Run the fix of a blocking or major finding on the most capable model, except in the trial of middle-tier fixes of major findings, below.
