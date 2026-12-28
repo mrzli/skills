@@ -7,7 +7,7 @@ Produce a technical decision that fits the requirements and existing system. Kee
 
 ## Understand the constraints
 
-Read the request or specification, project instructions, relevant code, tests, and existing architectural decisions. Identify required behavior, compatibility obligations, operating constraints, and the decision that remains open. Design the target directly, without transitional layers, except where the user's rules for code design call for a compatible form. Without such rules, keep one only for consumers outside the repository, persisted data, or an explicit user request. Preserve settled product choices. Expose contradictions rather than silently redesigning the feature.
+Read the request or specification, project instructions, relevant code, tests, and existing architectural decisions. Identify required behavior, compatibility obligations, operating constraints, and the decision that remains open. Design the target directly, without transitional layers, except where the user's rules for code design call for a compatible form. Without such rules, keep one only for consumers outside the repository, or when the project or the user asks for one. Persisted data is no exception. Preserve settled product choices. Expose contradictions rather than silently redesigning the feature.
 
 Inspect the current approach before introducing a new abstraction or dependency. Trace who calls the affected interfaces and what they rely on, including errors, ordering, data ownership, and side effects. Resolve factual uncertainty through inspection or focused investigation.
 
@@ -19,7 +19,7 @@ Favor interfaces that hide complexity from callers and keep related behavior und
 
 For a new interface, write two or three realistic call sites before the types and fit the types to them. Reject shapes that offer two ways to do one task, require keeping parallel lists in sync by hand, expose internals to callers, or give one piece of state more than one writer.
 
-Describe the important interfaces, state transitions, data changes, and failure behavior. Include migration, rollout, and recovery where the design affects existing users or stored data. Use a small diagram, contract, or code sketch when it makes the decision clearer than prose.
+Describe the important interfaces, state transitions, data changes, and failure behavior. Include rollout and recovery where the design affects existing users or stored data, and migration where a compatible form is kept. Otherwise, say which stored data would be lost. Use a small diagram, contract, or code sketch when it makes the decision clearer than prose.
 
 Identify how the design can be tested through observable behavior. If a choice depends on uncertain feasibility, performance, or undocumented library behavior, gather evidence with a focused experiment before presenting it as settled. Rely on behavior a library or tool does not document only as the user's rules for code design say. Without such rules, ask the user first. Separate evidence, assumptions, and expected benefits.
 
