@@ -66,6 +66,6 @@ Before what they keep goes into the main branch, do the skipped work, in this or
 
 1. Clean up. Go through the list of shortcuts, then through the kept code itself, for repetition, code in the wrong place, and names that no longer fit. Drop list entries that belong only to discarded changes.
 2. Update the outdated tests, add the missing ones, update the documentation, and run the project's full checks.
-3. Have all the kept changes reviewed together, as one change, by an independent reviewer. Many small changes can each look fine and still add up to a poor design. Ask for a review of design and repetition as well as correctness, with a broad brief, not the short one for small, low-risk changes.
+3. Have all the kept changes reviewed together, as one change, by an independent reviewer with `review-code`. Many small changes can each look fine and still add up to a poor design. Ask for a review of design and repetition as well as correctness, with a broad brief, not the short one for small, low-risk changes.
 
 Remove the list once everything in it is done, before the merge.
