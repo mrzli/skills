@@ -7,7 +7,7 @@ Produce actionable findings about the requested change. A standalone review repo
 
 Review from outside the author's context:
 
-- When you wrote the change or have the author's conversation in context, run the review in a fresh agent if the tools allow, and give it the request, the change scope, and the verification results, not the conversation. Tell it to review directly and report findings only. You make any corrections that are authorized.
+- When you wrote the change or have the author's conversation in context, run the review in a fresh agent if the tools allow, and give it the request, the change scope, and the verification results, not the conversation. Tell it to use this skill, review directly, and report findings only. You make any corrections that are authorized.
 - Size the brief as the user's rules for reviews say. Without such rules, for a small, low-risk change, ask the reviewer to read the diff and the code it affects, without broad test reruns or experiments.
 - When no fresh agent is available, review the change yourself and identify the result as self-review.
 
@@ -23,22 +23,24 @@ Read applicable project instructions and the originating request, specification,
 
 Read the full diff, new files, and enough surrounding code, callers, and tests to understand the effect. Follow affected interfaces beyond changed lines when needed to check compatibility and regressions. Concentrate on problems introduced or exposed by this change. Distinguish pre-existing issues.
 
+After reading the diff, read [checks.md](checks.md) and use the entries that fit the change. They are questions to investigate, not findings by themselves.
+
 Check:
 
-- **Intended behavior:** requirements and acceptance criteria are met, relevant failure cases are handled, existing behavior remains compatible where required, changes stay within scope, and no lasting structure, such as a new package, service, or module, was added without approval in the request or from the user.
+- **Intended behavior:** requirements and acceptance criteria are met, existing behavior remains compatible where required, which includes any interface that consumers outside the repository rely on, changes stay within scope, and no lasting structure, such as a new package, service, or module, was added without approval in the request or from the user.
 - **Engineering quality:** correctness, project conventions, the user's rules for code design, maintainability, meaningful verification, and reliance on undocumented library behavior. Examine security, data integrity, performance, and operational concerns where the changed behavior makes them relevant.
 - **Secrets, in every review:** API keys, tokens, passwords, private keys, credential files such as `.env`, and personal paths or identifiers that should not be committed. For a branch or commit range, check what each commit adds, because a secret a later commit removes stays in the history.
 - **Unexplained behavior, in every review:** behavior the request does not account for, such as new network access, downloading and running code, broader permissions or privileges, obfuscated or encoded code, new or changed dependencies and their sources, and weakened verification, such as disabled or deleted tests, loosened linters, or edited hooks and CI.
 
-Treat complexity, duplication, and naming as findings when they have a concrete cost or violate an applicable convention. Treat a working design as a finding when an alternative is clearly better and its gain justifies its cost, as the user's rules for recommendations and designs say. Without such rules, report it unless its cost is large compared with the gain. An alternative is better when it is simpler to reason about, harder to break later, or better structured. Name the alternative and what it improves. Support the finding with concrete evidence of the current design's cost, as for other findings, such as a rule that future work must remember or two ways of doing one thing. Separate those judgments from demonstrated defects. Prefer useful evidence over stylistic preferences or a fixed catalog of code smells.
+Treat complexity and naming as findings when they have a concrete cost or violate an applicable convention. Treat a working design as a finding when an alternative is clearly better and its gain justifies its cost, as the user's rules for recommendations and designs say. Without such rules, report it unless its cost is large compared with the gain. An alternative is better when it is simpler to reason about, harder to break later, or better structured. Name the alternative and what it improves. Support the finding with concrete evidence of the current design's cost, as for other findings, such as a rule that future work must remember or two ways of doing one thing. Separate those judgments from demonstrated defects. Prefer useful evidence over stylistic preferences or a fixed catalog of code smells.
 
 Check that tests exercise the intended behavior and could detect relevant failures. A test that would still pass if the code under test returned nothing does not verify behavior. Read supplied verification results and run focused checks when they can resolve a concern. State which checks you ran, which results were supplied by others, and what remains unverified. Passing tests alone do not establish that the requirements are met.
 
-Investigate suspected problems before reporting them. Trace a realistic failing case, reproduce it where practical, unless the review brief rules out experiments, or explain the code path and evidence. When evidence is incomplete, make the uncertainty explicit rather than presenting a guess as a defect. For a risky change, name the fact its safety depends on and how it was established: asserted, located in code, reasoned through, or demonstrated by running it. Look beyond symbol search for affected persisted formats, file or protocol contracts, configuration, and readers in other languages.
+Investigate suspected problems before reporting them. Trace a realistic failing case, reproduce it where practical, unless the review brief rules out experiments, or explain the code path and evidence. When evidence is incomplete, make the uncertainty explicit rather than presenting a guess as a defect. For a risky change, name the fact its safety depends on and how it was established: asserted, located in code, reasoned through, or demonstrated by running it.
 
 ## Report and follow through
 
-Present findings in priority order. For each, give the affected file and location, the triggering situation, the consequence, and the supporting evidence or requirement. Suggest a correction when useful. Avoid duplicating the same underlying problem across findings. Grade each finding on this scale:
+Present findings in priority order. For each, give the affected file and location, the triggering situation, the consequence, and the supporting evidence or requirement. Suggest a correction when useful. When a finding came from a `checks.md` entry, name the entry. Avoid duplicating the same underlying problem across findings. Grade each finding on this scale:
 
 - **Blocking:** the change must not be completed as it stands, such as a defect in the requested behavior, an unmet requirement, or a safety problem. A secret is always blocking. Say that it must also be revoked if it was pushed.
 - **Major:** a real problem worth fixing with the change, although the change works, such as a risky path without a test.
