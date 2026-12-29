@@ -11,6 +11,7 @@ An in-depth `maintain-skills` review: a text review of the skills, the README, a
 - 2, and 3 as a trial: approved by the user on 2026-12-29 and applied.
 - 10: approved by the user on 2026-12-29 and applied.
 - 14, applied: the user said on 2026-12-29 that their approval counts whichever session they gave it in. The exception is merging and pushing, which the session doing them asks about once in its own window.
+- 6, 16, and 18: approved by the user on 2026-12-29. For 6, only the word "migration" is dropped and nothing is added.
 - The rest are still open.
 
 ## Sources

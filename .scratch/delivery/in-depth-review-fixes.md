@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 3, 4, 5, 7, 8, 9, 9a, 10, 11, 12, 13, and 14 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 14, 9a, 16, and 18 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -103,9 +103,27 @@ Decision, approved 2026-12-29, for an effort run with `coordinate`:
 
 Keep it short and prefer replacing text over adding it. The user does not want points added only because they were discussed. Update the open trial row for `coordinate` in `collection-state.md` where its signals contradict this, such as "a participant treats a hub message as approval for an action outside the user's answer".
 
+## 6. Drop "migration" from implement
+
+Status: in progress. Depends on: none. Started 2026-12-29 10:17.
+
+Decision, approved 2026-12-29: in `implement`, "Include documentation, configuration, and migration changes needed to make the requested behavior usable" becomes "Include documentation and configuration changes needed to make the requested behavior usable". Add nothing.
+
+## 16. Count main sessions and background agents separately
+
+Status: in progress. Depends on: none. Started with 6.
+
+Decision, approved 2026-12-29: `skill-usage.sh` reports the user's main sessions and background agents (subagents) in separate columns, instead of counting each subagent's log as a session. Update its header comment and usage text, the `maintain-skills` sentence that describes it, and the method note in `collection-state.md`. Cover it with tests. Tell the two apart by where Claude Code keeps the logs or by their fields, and name what is undocumented in the header, as the script already does for the log layout. Codex logs keep their current treatment unless they show the same split.
+
+## 18. Correct the old project name in the routing cases
+
+Status: in progress. Depends on: none. Started with 6.
+
+Decision, approved 2026-12-29: in `routing-cases.tsv`, `project-tooling` becomes `project-template` in the three cases that name it. Change nothing else in them.
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout.
 
 ## Measurements
 
