@@ -37,8 +37,8 @@ the project and load the skills it would use, but it cannot edit files with a
 tool, start agents, message sessions, or schedule work. Calls that need
 permission, such as Bash commands that are not read-only, are denied unless the
 user's or the project's settings allow them. Codex runs use a read-only
-sandbox. It does not cover commands that the user's Codex rules allow, MCP
-servers, apps, or web search.
+sandbox. It does not cover MCP servers, apps, web search, or commands that the
+user's Codex rules allow.
 Prints each case with the skills the agent invoked or read and a verdict:
   pass     an expected skill loaded (or nothing loaded for "none")
   missed   an expected skill did not load
