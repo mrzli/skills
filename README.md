@@ -134,7 +134,7 @@ The reviews and their results are kept in [.scratch/skills](.scratch/skills).
 | [create-project](skills/engineering/workflow/create-project/SKILL.md) | Create a new project from my project template, with its layers, its starting files filled in, and optionally its GitHub repository. |
 | [guide](skills/engineering/workflow/guide/SKILL.md) | Choose the next activity or skill from the user's situation, with a concrete example invocation. |
 | [improve-workflow](skills/engineering/workflow/improve-workflow/SKILL.md) | Improve the development process using evidence from completed work. |
-| [maintain-skills](skills/engineering/workflow/maintain-skills/SKILL.md) | Review the skill collection and external sources for useful additions, improvements, consolidation, or retirement, or read all its text in depth. |
+| [maintain-skills](skills/engineering/workflow/maintain-skills/SKILL.md) | Review the skill collection and external sources for useful additions, improvements, consolidation, or retirement, or review it in depth, reading all its text and searching for new sources. |
 
 ## Credits and license
 

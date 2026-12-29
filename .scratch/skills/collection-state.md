@@ -2,7 +2,7 @@
 
 Where the collection stands, for the next `maintain-skills` review. Keep only what is still open or still guides decisions. Dated reviews in this folder hold the evidence behind each decision. Remove one once nothing in it is open and this record no longer points to it, as the user's rules for project knowledge say. Git history keeps it. The latest is the [2026-11-02 review](2026-11-02-collection-review.md).
 
-## Last in-depth text review
+## Last in-depth review
 
 2026-12-01, [text review](2026-12-01-text-review.md), against archon `33ee589` and the skills at master `c886153`. All its items are decided and applied. Recommend the next one when the global rules or many skills have changed substantially since then.
 
