@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, and 9 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, 8, 9, 9a, and 11 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -32,9 +32,27 @@ Status: integrated. Depends on: none. Started 2026-12-29 09:39, integrated 2026-
 
 Decision: `routing-test.sh` gives a case whose project folder is missing, or whose run produced no agent output, its own verdict `error`, documented in the usage text and covered by tests, with a stub agent and no real agent run. In `routing-cases.tsv`, correct `~/projects/personal/mrzli/mrzli-jslib` to `~/projects/personal/mrzli-jslib`. Leave the `project-tooling` cases alone (item 18, not approved).
 
+## 8. Keep a trace of items dropped from the queue
+
+Status: in progress. Depends on: none. Started 2026-12-29 09:46.
+
+Decision, approved 2026-12-29: `queue-work` gets the status "dropped". In `collect`, for a replacing item marked `dropped`: in the backlog, remove the replaced item as now. In the queue, if not yet started, set its status to dropped instead of removing it, and record beside it every source ID it replaces with the version. An item already dropped in the queue with the same decision is skipped, and the question for a changed decision stays. The text on comparing a later note with the replaced version also covers the dropped queue entry.
+
+## 11. Report how long a review took
+
+Status: in progress. Depends on: 8 (same file). Started with 8.
+
+Decision, approved 2026-12-29: the "Who reviewed" part of the report in `worktree-agent.md` also gives how long the review took, when the tools report it. `queue-work`'s measurements line records it with the review's findings, so it is there at the merge.
+
+## 9a. Show error for a routing run that fails partway
+
+Status: in progress. Depends on: 9. Started with 8.
+
+Decision, approved 2026-12-29: `routing-test.sh` also gives `error` to a run that produced agent output and then failed, such as on a rate limit: a Claude `result` record with `is_error`, or a Codex `turn.failed`. First find from the official documentation how a stop at `--max-budget-usd` reports itself. A run stopped by the budget is not a failure for this purpose, because the limit is part of the test's design, so it is judged as before. If the documentation does not separate the two, stop and report it. Cover it with stub-agent tests, and update the usage text and header.
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment.
 
 ## Measurements
 
