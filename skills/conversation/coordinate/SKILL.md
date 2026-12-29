@@ -31,6 +31,8 @@ The hub changes no repository except its own, the one it runs in:
 - In its own repository, the hub does the effort's work under that repository's rules, as a participant would. It holds both roles: the hub, which holds the effort's information, and the owner of its own repository, where no other session is a participant.
 - Reading is unrestricted. Read any repository directly, such as its Git history and its `.scratch/` records, rather than asking a participant for what the hub can read.
 
+Run the effort in these steps:
+
 1. Find the live sessions. Each other repository has one participant for the effort. The hub's own repository has no separate participant. When two sessions could work in one repository, ask the user which one to message, and message only that one.
 2. Send each participant a starting message that:
    - says the hub coordinates an effort and names the hub's session, so the participant can reply,
