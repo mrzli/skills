@@ -10,7 +10,7 @@ Before it, 2026-12-01, [text review](2026-12-01-text-review.md), against archon 
 
 ## Next review
 
-Start from Matt Pocock `558baad`, pstack `572c116`, and transcripts after 2026-11-02. Most 10-27 trials barely ran, because the longest session used older skill copies, so judge them again.
+Start from Matt Pocock `558baad`, pstack `572c116`, Superpowers `522986d`, and transcripts after 2026-11-02. Most 10-27 trials barely ran, because the longest session used older skill copies, so judge them again.
 
 ## Open trials
 
