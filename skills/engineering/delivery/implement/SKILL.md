@@ -38,7 +38,7 @@ For work with several steps, keep a short plan or update the supplied task artif
 - Before settling on an approach, compare it with the realistic alternatives and build the better one, as the user's rules for recommendations and designs say. Without such rules, build the better one even when it takes more effort, unless the extra effort is large compared with the gain.
 - Work in small, verifiable increments using the project's conventions and existing abstractions.
 - Report deviations from an agreed design instead of absorbing them silently.
-- Include documentation, configuration, and migration changes needed to make the requested behavior usable.
+- Include documentation and configuration changes needed to make the requested behavior usable.
 - Keep unrelated cleanup separate, in its own commit when committing.
 
 Choose checks that demonstrate observable behavior and protect affected existing behavior. For a reproducible bug, establish the failure before changing the code. Add regression coverage where practical. Use a failing test first when it provides a useful check of the change. Follow any project requirement for test-driven development.
