@@ -31,7 +31,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 - Its measurements, on one line. Across many items, these show which tier holds up for which kind of work. The review's findings alone miss most of a cheaper model's failures. The line holds:
   - The implementer's model.
   - Its restarts, stalls, and takeovers by a more capable model before the review.
-  - The findings of its review by severity (blocking, major, minor, nit), how many fix rounds they took, and whether a fix escalated to the most capable model.
+  - The findings of its review by severity (blocking, major, minor, nit), how many fix rounds they took, whether a fix escalated to the most capable model, and how long the review took, when the tools report it.
   - Whether the implementer's first run of the required checks passed.
   - The implementer's cost or tokens, when the tools report them.
 - Its source ID, when it came from a fork's note through `collect`, in the full form `collect` records, such as `1a2b3c4d/Claude-1/A1a`.

@@ -56,7 +56,7 @@ Every report stays in the main agent's context for the rest of its session, so k
 3. Each check you ran and its result, with test totals, and whether your first run of the required checks passed. Name each check you skipped and why.
 4. Your review:
    - Its findings by severity (blocking, major, minor, nit) and the number of fix rounds they took.
-   - Who reviewed: a fresh agent, self-review, or, for a fork, none. For a fresh agent, give its model with its version, such as Sonnet 5.6.
+   - Who reviewed: a fresh agent, self-review, or, for a fork, none. For a fresh agent, give its model with its version, such as Sonnet 5.6, and how long the review took, when the tools report it.
    - Each finding you left open, in one line.
    - Any note from the review that real saved data would be lost, in one line, for the main agent to pass on to the user.
 5. Each other choice your brief did not settle, in one line. Do not make a choice that changes something agreed or that the user's rules for approval say to ask about first. Stop at that item as the rule on the chosen skill's questions says, and give it under 6.
