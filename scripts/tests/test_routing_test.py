@@ -109,6 +109,30 @@ class RoutingTestTests(unittest.TestCase):
         for records in ([], [*started, {'type': 'turn.failed'}], [*started, warning]):
             self.assert_errors('codex', records)
 
+    def test_claude_run_that_failed_partway_is_an_error(self):
+        for subtype in ('success', 'error_during_execution'):
+            result = {'type': 'result', 'subtype': subtype, 'is_error': True}
+            self.assert_errors('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE, result])
+
+    def test_codex_run_that_failed_partway_is_an_error(self):
+        self.assert_errors('codex', [CODEX_ITEM, {'type': 'turn.failed'}])
+
+    def test_claude_run_stopped_by_the_budget_is_judged(self):
+        result = {'type': 'result', 'subtype': 'error_max_budget_usd', 'is_error': True}
+        self.fake('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE, result])
+        rows = self.run_script('claude', 'alpha', 'none')
+        self.assertEqual([(r[2], r[3]) for r in rows], [('alpha', 'pass'), ('alpha', 'extra')])
+
+    def test_finished_run_is_judged(self):
+        for agent, records, skill in (
+            ('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE,
+                        {'type': 'result', 'subtype': 'success', 'is_error': False}], 'alpha'),
+            ('codex', [CODEX_ITEM, {'type': 'turn.completed'}], 'some-skill'),
+        ):
+            self.fake(agent, records)
+            rows = self.run_script(agent, skill)
+            self.assertEqual([(r[2], r[3]) for r in rows], [(skill, 'pass')])
+
     def test_codex_message_counts_as_agent_output(self):
         self.fake('codex', [{'type': 'item.completed', 'item': {
             'type': 'agent_message', 'text': 'Paris.'}}])

@@ -12,6 +12,9 @@
 #   stream, its item.* events, and command_execution items with command text
 #   are documented, but how file reads appear in them is not. That warnings
 #   arrive as items of type "error" is not documented either.
+# A run that failed is recognized by documented output: Claude's result record
+# with is_error, whose subtype error_max_budget_usd marks a stop at the budget,
+# and Codex's turn.failed event.
 set -euo pipefail
 
 usage() { # [STATUS]: prints the usage to standard output for status 0, else to standard error
@@ -36,8 +39,10 @@ Prints each case with the skills the agent invoked or read and a verdict:
   missed   an expected skill did not load
   extra    a skill loaded when "none" was expected, or a "!" skill loaded
   absent   no expected skill was available to the agent (Claude only)
-  error    the project folder is missing, so no agent ran, or the run produced
-           no agent output, such as when it could not reach the model
+  error    the project folder is missing, so no agent ran, the run produced
+           no agent output, such as when it could not reach the model, or it
+           failed partway, such as on a rate limit
+A Claude run stopped by --budget has not failed and is judged as usual.
 Runs use the skills installed for the agent, not the copies in this repository.
 Claude runs stop if ANTHROPIC_API_KEY is set, since it would bill the API
 instead of the subscription, unless --allow-api-key is given.
@@ -115,6 +120,17 @@ has_agent_output() {
       end)' "$1" >/dev/null
 }
 
+# Succeeds when the log reports that the run failed. Claude's stop at the budget
+# is part of the test's design, so it is not a failure.
+run_failed() {
+  jq -e -R -n --arg agent "$agent" '
+    any(inputs | fromjson? | objects;
+      if $agent == "claude" then
+        .type == "result" and .is_error == true and .subtype != "error_max_budget_usd"
+      else .type == "turn.failed"
+      end)' "$1" >/dev/null
+}
+
 # Skills the session offered the agent, from Claude's init event. Empty for Codex.
 available_skills() {
   jq -r 'select(.type? == "system" and .subtype? == "init") | .skills[]? | sub("^.*:"; "")' "$1" 2>/dev/null | sort -u | paste -sd, -
@@ -165,7 +181,7 @@ while IFS=$'\t' read -r dir expected request || [[ -n ${dir:-} ]]; do
     printf 'Case %d: no project folder %s\n' "$n" "$dir" >&2
     : >"$log"
   fi
-  if has_agent_output "$log"; then
+  if has_agent_output "$log" && ! run_failed "$log"; then
     loaded=$(loaded_skills "$log")
     verdict=$(judge "$expected" "$loaded" "$log")
   else
