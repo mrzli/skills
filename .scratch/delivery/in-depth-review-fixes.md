@@ -71,13 +71,13 @@ Nothing applies when no such work is running. Keep "Start", "While on", "Finish 
 
 ## 2. Date each handoff
 
-Status: in progress. Depends on: none. Started 2026-12-29 09:57.
+Status: integrated. Depends on: none. Started 2026-12-29 09:57, integrated 2026-12-29 09:58, 1 min since 2026-12-29 09:57. Commit `a51dea3`.
 
 Decision, approved 2026-12-29: in `handoff`, right after the title line, which stays first because `warmup` checks it, a handoff has a line with the date and time it was written, the commit it describes when it describes a repository's state, and a reminder to check what is already done before starting, such as "Written 2026-12-29 10:05, at commit c33c025. Check what's already done before you start." The agent reads the time from the clock.
 
 ## 3. Trial: test new wording for a rule agents ignore
 
-Status: in progress. Depends on: none. Started with 2.
+Status: integrated. Depends on: none. Started and integrated with 2. Commits `7969184`, `0907379`.
 
 Decision, approved 2026-12-29 as a trial: a short paragraph in `writing-skills`. It applies only when rewording a rule that agents were seen not to follow. Before relying on the new wording, give the same small task to about five fresh agents for each of three versions: the old wording, the new wording, and no rule. Run them side by side, in a place where they cannot change a real project. Count how many do what the rule wants. If the new wording does better, use it. If both wordings do equally badly, look for something else, such as an automatic check. If agents do fine without the rule, propose deleting it. Say that the result is a hint, not proof. Do not name the source of the idea in the skill.
 
@@ -93,3 +93,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 7, 9, and 1: Sonnet, 124,948 tokens, 207 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 70 s: 0 blocking, 0 major, 2 minor (left open as questions), 1 nit, 1 fix round.
 - 8, 11, and 9a: Sonnet, 147,368 tokens, 195 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 58 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round. One minor finding left open as a question.
 - 13 and 12: Sonnet, 110,741 tokens, 168 s. No restarts, stalls, or takeovers. First check run passed. First review on Opus, about 47 s: 0 blocking, 1 major, 4 minor, 0 nits. The major finding was fixed on Sonnet. Second review on Opus 5.6, 51 s: 0 blocking, 0 major, 2 minor, fixed as suggested. 3 fix rounds, no escalation.
+- 2 and 3: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 23 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
