@@ -4,7 +4,8 @@ An in-depth `maintain-skills` review: a text review of the skills, the README, a
 
 ## Decisions
 
-None yet.
+- 1, 4, 5, 7, and 9: approved by the user on 2026-12-29.
+- The rest are still open.
 
 ## Sources
 
