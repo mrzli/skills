@@ -109,6 +109,12 @@ class RoutingTestTests(unittest.TestCase):
         for records in ([], [*started, {'type': 'turn.failed'}], [*started, warning]):
             self.assert_errors('codex', records)
 
+    def test_codex_message_counts_as_agent_output(self):
+        self.fake('codex', [{'type': 'item.completed', 'item': {
+            'type': 'agent_message', 'text': 'Paris.'}}])
+        rows = self.run_script('codex', 'none')
+        self.assertEqual([(r[2], r[3]) for r in rows], [('-', 'pass')])
+
     def test_claude_passes_disallowed_tools_as_separate_arguments(self):
         self.fake('claude', [CLAUDE_INIT])
         self.run_script('claude', 'none')
