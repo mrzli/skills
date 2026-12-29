@@ -39,9 +39,9 @@ Prints each case with the skills the agent invoked or read and a verdict:
   missed   an expected skill did not load
   extra    a skill loaded when "none" was expected, or a "!" skill loaded
   absent   no expected skill was available to the agent (Claude only)
-  error    the project folder is missing, so no agent ran, the run produced
-           no agent output, such as when it could not reach the model, or it
-           failed partway, such as on a rate limit
+  error    no usable run: the project folder is missing, the run produced no
+           agent output (such as when it could not reach the model), or it
+           failed partway (such as on a rate limit)
 A Claude run stopped by --budget has not failed and is judged as usual.
 Runs use the skills installed for the agent, not the copies in this repository.
 Claude runs stop if ANTHROPIC_API_KEY is set, since it would bill the API
