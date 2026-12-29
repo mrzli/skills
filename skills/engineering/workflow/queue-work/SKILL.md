@@ -155,6 +155,7 @@ Bring in each item's commits by these rules:
 Then finish the item:
 
 - Update the queue, including the item's measurements, its integration time, and the minutes since its start, read with [queue-time.sh](scripts/queue-time.sh) and the start time.
+- Update or remove the backlog items the item finished or changed, as the user's rules for project knowledge say, and commit that. Without such rules, do the same.
 - Remove the worktree, and delete the implementer's branch with `git branch -d`.
 - Start items that became ready.
 - Stop the integrated implementer, and each implementer you replaced after a restart, a takeover, or a redo, if the tools still list it as running or waiting, such as with Claude Code's `TaskStop`, as the user's rules for delegating work say. Without such rules, do the same.
@@ -169,6 +170,8 @@ Start each item's report with its result, when its skill produces one, such as a
 
 Follow the user's and the project's rules for branches and commits. Without such rules, start from a branch other than the main branch, and bring the user's branch into the main branch only when the user asks. Run that merge and the checks it reruns as a background command too.
 
+Before bringing the user's branch into the main branch, check the project's backlog for other items the work made outdated, update or remove them, and commit that, as the user's rules for project knowledge say. Without such rules, do the same.
+
 ## Finish the queue
 
 When the queue is done, finish the plan file in one of two ways:
@@ -176,5 +179,5 @@ When the queue is done, finish the plan file in one of two ways:
 - With the project's conventions, follow them.
 - Without such conventions:
   1. Record each item's final status and move lasting decisions into the permanent docs. Commit that move on its own first, after the checks the project requires for it.
-  2. Stage only changes that belong with removing the queue, such as a closed backlog item, and run the checks the project requires for them.
+  2. Stage only changes that belong with removing the queue, such as removing a pointer to the queue from another record, and run the checks the project requires for them.
   3. Run [finish-queue.sh](scripts/finish-queue.sh) with the plan file's path. It commits the plan file alone, so the queue stays in history, and skips that commit when the file has no changes. It then deletes the file in a second commit together with everything else staged. Pass `--record-message` and `--remove-message` when the project's commit conventions call for messages other than the ones it derives from the file name, and `--trailer` for each trailer the commits need. Check the files it lists for each commit. If a commit fails, fix the cause and rerun the same command.

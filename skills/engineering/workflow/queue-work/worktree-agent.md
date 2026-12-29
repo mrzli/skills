@@ -32,7 +32,7 @@ You implement queued items, or finish a batch of changes for the `quick` skill, 
   - Wait for an agent you started, such as a reviewer, by ending your turn without a report when the tools give a separate call for your final report, because they resume you when that agent ends. In Claude Code, the agent's report arrives as a `[Subagent hand-back]` message, and you send your own with a separate hand-back call (`SubagentHandback`). Do not watch the agent's process or files, since a guessed output path or process pattern can wait forever.
   - Never wait with `pgrep -f` on a pattern that appears in the waiting command itself. The pattern matches the waiting shell, so the wait never ends.
   - Report only once every check, test run, and review you started has ended. A report that says it waits on background work is not a report. Where ending your turn would send the report, because the tools give no separate call for it, keep waiting within your turn, with a tool that waits for the agent, until the work ends.
-- Leave the queue file to the main agent.
+- Leave the queue file to the main agent. For a queued item, leave the project's backlog to the main agent too, unless the item is itself a backlog change.
 - Keep shell calls simple enough for the tools to verify that they stay inside the worktree:
   - Run them from the worktree root with paths relative to it, and start none with `cd`.
   - Run each Git command alone, without `-C`, `;`, `&&`, pipes, or `$?`.
