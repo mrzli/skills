@@ -4,7 +4,7 @@ Branch `maintain-skills-sources`, from master `96b786b`.
 
 ## 1. Let maintain-skills propose changes to its source list
 
-Status: in progress
+Status: integrated
 
 Decision, agreed with the user on 2026-12-29. Two topics stay separate: changes to the list of sources (`references/sources.md`), and changes to our skills based on those sources. Approving one does not approve the other.
 
@@ -21,8 +21,8 @@ Depends on: none
 
 Model: a background fork, on the session's model (Opus 5.6), since it is a small change to one skill with no open design question.
 
-Commits:
+Commits: `ab216d5`, `80627a0`
 
-Times: started 2026-12-29 08:42
+Times: started 2026-12-29 08:41, integrated 2026-12-29 08:43, 2 min. Implementer run 63 s, review 26 s.
 
-Measurements:
+Measurements: fork on Opus 5.6, 129,778 tokens. No restarts, stalls, or takeovers. First check run passed. Review on Opus, 60,310 tokens: 0 blocking, 0 major, 1 minor, 2 nits, fixed in 1 round exactly as suggested by the main session.
