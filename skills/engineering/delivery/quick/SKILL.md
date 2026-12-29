@@ -34,7 +34,7 @@ These rules apply to `queue-work` items that started before the mode and are not
 
 - Let them run to the end, including their reviews. Start no other queued items while the mode is on, unless the user names `queue-work` for them.
 - Leave their results on their own branches until the mode ends. When the mode starts, say so in one line.
-- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits, including those that update the queue and the backlog, as not part of the quick changes. Discarding changes, also from a batch, leaves marked commits in place. When removing or rebasing commits changes a marked commit's hash, update it in the list.
+- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits, including those that update the queue and the backlog, as not part of the quick changes. Mark the commits of an item the user queues with `queue-work` during the mode the same way. Discarding changes, also from a batch, leaves marked commits in place. When removing or rebasing commits changes a marked commit's hash, update it in the list.
 
 ## Finish a batch in the background
 
