@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
 # Summarize skill use recorded in local Claude Code and Codex transcripts.
 #
-# Relies on transcript layouts that neither Claude Code nor Codex documents.
-# The user accepted relying on them. Tested by scripts/tests/test_skill_usage.py.
-# - Both keep sessions as *.jsonl files under ~/.claude/projects and
-#   ~/.codex/sessions, one session per file, with a timestamp on each record.
+# Relies on transcript layouts and records that Claude Code and Codex mostly do
+# not document. The user accepted relying on them. Tested by
+# scripts/tests/test_skill_usage.py.
+# - Both keep *.jsonl files under ~/.claude/projects and ~/.codex/sessions, one
+#   main session or background agent per file, with a timestamp on each record.
+# - Claude Code documents that a background agent's file is in its session's
+#   subagents folder, <project>/<session>/subagents/. The script takes every
+#   file below that folder, at any depth, because workflow agents' files are
+#   deeper, which the docs do not say.
+# - Codex marks a background agent's file with "subagent" in the "session_meta"
+#   record's payload.thread_source.
 # - Claude Code records carry cwd. It reads "user" records' message.content
 #   for <command-name> tags, and "assistant" records' tool_use blocks (name,
 #   input; the Skill tool's input.skill).
@@ -21,9 +28,13 @@ usage() { # [STATUS]: prints the usage to standard output for status 0, else to 
 Usage: skill-usage.sh [--since YYYY-MM-DD] [--exclude-cwd PATH]... SKILLS_ROOT
 
 Lists every skill under SKILLS_ROOT (directories containing SKILL.md) with:
-  invoked   sessions where the skill was invoked (slash command, $name, or Skill tool)
-  read      sessions where an agent read the skill's SKILL.md without invoking it
-  last      date of the most recent invocation or read
+  invoked        main sessions where the skill was invoked (slash command, $name,
+                 or Skill tool)
+  read           main sessions where the agent read the skill's SKILL.md without
+                 invoking it
+  agent_invoked  background agents (subagents) that invoked the skill
+  agent_read     background agents that read its SKILL.md without invoking it
+  last           date of the most recent invocation or read by either
 Transcripts: ~/.claude/projects and ~/.codex/sessions (override with
 CLAUDE_TRANSCRIPTS and CODEX_TRANSCRIPTS). Matching is by skill name only.
 EOF
@@ -78,10 +89,15 @@ extract='
   { find "$claude_dir" "$codex_dir" -name '*.jsonl' -print0 2>/dev/null || true; } |
     while IFS= read -r -d '' file; do
       session=${file##*/}
-      # Codex records cwd once in session_meta; Claude records it on each line.
-      session_cwd=$(jq -r 'select(.type == "session_meta") | .payload.cwd' "$file" 2>/dev/null | head -n1)
+      # Codex records these once in session_meta; Claude records cwd on each line.
+      mapfile -t meta < <(jq -r 'select(.type == "session_meta") | .payload | .thread_source // "", .cwd // ""' "$file" 2>/dev/null | head -n2)
+      role=main
+      if [[ ${meta[0]-} == subagent ]] ||
+        [[ $file == "$claude_dir"* && ${file#"$claude_dir"} == */subagents/* ]]; then
+        role=agent
+      fi
       jq -r "$extract" "$file" 2>/dev/null |
-        awk -F'\t' -v OFS='\t' -v s="$session" -v c="$session_cwd" '{ if ($4 == "") $4 = c; print $1, $2, $3, $4, s }'
+        awk -F'\t' -v OFS='\t' -v s="$session" -v c="${meta[1]-}" -v r="$role" '{ if ($4 == "") $4 = c; print $1, $2, $3, $4, s, r }'
     done
 } |
   awk -F'\t' -v OFS='\t' -v since="$since" -v excl="$(IFS=$'\n'; printf '%s' "${excludes[*]}")" \
@@ -91,7 +107,7 @@ extract='
       m = split(excl, ex, "\n")
     }
     {
-      kind = $1; skill = $2; date = $3; cwd = $4; session = $5
+      kind = $1; skill = $2; date = $3; cwd = $4; session = $5; role = $6
       sub(/^.*:/, "", skill)
       if (!(skill in known) || (since != "" && date < since)) next
       for (i = 1; i <= m; i++) {
@@ -99,17 +115,18 @@ extract='
         sub_prefix = (ex[i] == "/") ? "/" : ex[i] "/"
         if (cwd == ex[i] || index(cwd, sub_prefix) == 1) next
       }
-      key = skill SUBSEP session
-      if (kind == "invoked") { if (!(key in inv)) { inv[key] = 1; invoked[skill]++ } }
-      else if (!(key in rd)) { rd[key] = 1; reads[skill]++ }
+      key = skill SUBSEP kind SUBSEP role SUBSEP session
+      if (!(key in seen)) { seen[key] = 1; count[skill, kind, role]++ }
       if (date > last[skill]) last[skill] = date
     }
     END {
-      print "skill", "invoked", "read", "last"
+      print "skill", "invoked", "read", "agent_invoked", "agent_read", "last"
       for (i = 1; i <= n; i++) {
         s = list[i]
-        print s, invoked[s] + 0, reads[s] + 0, (s in last && last[s] != "" ? last[s] : "never")
+        print s, count[s, "invoked", "main"] + 0, count[s, "read", "main"] + 0,
+          count[s, "invoked", "agent"] + 0, count[s, "read", "agent"] + 0,
+          (s in last && last[s] != "" ? last[s] : "never")
       }
     }' |
-  { IFS= read -r header; printf '%s\n' "$header"; sort -t$'\t' -k2,2n -k3,3n -k1,1; } |
+  { IFS= read -r header; printf '%s\n' "$header"; sort -t$'\t' -k2,2n -k3,3n -k4,4n -k5,5n -k1,1; } |
   column -t -s$'\t'

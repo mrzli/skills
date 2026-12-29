@@ -16,7 +16,7 @@ Check each skill's name, description, and invocation settings. The name should m
 
 Compare the skills with the user's own agent instructions when the project says where they live. Check each skill's references to their rules, its fallbacks, and where each rule lives, as `writing-skills` says. A change to the instructions is for the repository that manages them.
 
-When local transcripts are available, run [skill-usage.sh](scripts/skill-usage.sh) on the collection root, excluding the collection's own repository with `--exclude-cwd`. It counts sessions that invoked or read each skill in Claude Code and Codex transcripts. Save its output in the maintenance record, because transcripts can expire. Counts show recorded use, not opportunity.
+When local transcripts are available, run [skill-usage.sh](scripts/skill-usage.sh) on the collection root, excluding the collection's own repository with `--exclude-cwd`. In Claude Code and Codex transcripts, it counts the main sessions that invoked or read each skill and, in separate columns, the background agents that did. Save its output in the maintenance record, because transcripts can expire. Counts show recorded use, not opportunity.
 
 ## Explore sources
 
