@@ -17,6 +17,7 @@ Check where each rule belongs:
 
 - When a rule must apply whatever the agent is doing, propose it for the user's instructions instead of putting it only in the skill.
 - When a rule in the user's instructions matters only within one skill, propose moving it into that skill.
+- When a rule would help only one project, make it more general, or propose it for that project instead. A skill for one kind of work, such as backend, is fine, and examples can be specific.
 
 When you reword a rule that agents were seen not to follow, test the new wording before relying on it. Give the same small task to about five fresh agents for each of three versions: the old wording, the new wording, and no rule. Run them side by side, where they cannot change a real project, and count how many do what the rule wants. If the new wording does better than the old, use it. If both wordings do equally badly, look for something else, such as an automatic check. If agents do fine without the rule, propose deleting it. The result is a hint, not proof.
 
