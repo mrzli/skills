@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, 8, 9, 9a, and 11 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, 8, 9, 9a, 11, and 13 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -49,6 +49,12 @@ Decision, approved 2026-12-29: the "Who reviewed" part of the report in `worktre
 Status: integrated. Depends on: 9. Started and integrated with 8. Commits `6fae76f`, `6e36c40`.
 
 Decision, approved 2026-12-29: `routing-test.sh` also gives `error` to a run that produced agent output and then failed, such as on a rate limit: a Claude `result` record with `is_error`, or a Codex `turn.failed`. First find from the official documentation how a stop at `--max-budget-usd` reports itself. A run stopped by the budget is not a failure for this purpose, because the limit is part of the test's design, so it is judged as before. If the documentation does not separate the two, stop and report it. Cover it with stub-agent tests, and update the usage text and header.
+
+## 13. Let quick mode win over collect
+
+Status: agreed. Depends on: 8 (same file). Starts with the next approved items that touch `collect`.
+
+Decision, approved 2026-12-29: while quick mode is on, `collect` has the items marked `now` made as the `quick` skill says, by the main session in the foreground, instead of through `queue-work`.
 
 ## Models
 
