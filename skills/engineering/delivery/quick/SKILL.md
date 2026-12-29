@@ -34,7 +34,7 @@ These rules apply to `queue-work` items that started before the mode and are not
 
 - Let them run to the end, including their reviews. Start no other queued items while the mode is on.
 - Leave their results on their own branches until the mode ends. When the mode starts, say so in one line.
-- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits as not part of the quick changes. Discarding changes, also from a batch, leaves marked commits in place.
+- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits, including those that update the queue and the backlog, as not part of the quick changes. Discarding changes, also from a batch, leaves marked commits in place. When removing or rebasing commits changes a marked commit's hash, update it in the list.
 
 ## Finish a batch in the background
 
@@ -59,7 +59,7 @@ Finish one batch at a time, and merge it before starting the next.
 7. After the merge, rebase only the commits after the end of the batch onto the main branch, such as with `git rebase --onto <main> <end of batch>`.
    - Ask before stashing or committing uncommitted changes, which block the rebase.
    - In a conflict on the list, keep the newer list. For other conflicts and for commits already pushed, follow the user's rules for Git. Without such rules, ask.
-8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, update the hashes of marked commits that the rebase changed, and remove the record of the batch's branch. Then remove the batch's worktree, and after it the branch.
+8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, and remove the record of the batch's branch. Then remove the batch's worktree, and after it the branch.
 
 ## End
 
