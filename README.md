@@ -18,7 +18,7 @@ To update, run `git pull` and the script again. The script links new skills, rem
 
 Without `--user`, the script links the skills only into this repository's own `.claude/skills` and `.agents/skills`. An agent started in this repository then finds them without a user-wide installation, which is a way to try them out.
 
-Without `--user`, the script also sets a hook in this repository's own Git configuration that runs [check-skill-steps.py](scripts/check-skill-steps.py) before each push. The hook blocks a push that changes files under `skills/` when Claude Code's session logs don't show that the skills required for a skill change were loaded: writing-skills, writing-text, and tidy-docs.
+Without `--user`, the script also sets a hook in this repository's own Git configuration that runs [check-skill-steps.py](scripts/check-skill-steps.py) before each push. The hook blocks a push that changes files under `skills/` when Claude Code's session logs don't show that the skills required for a skill change were loaded: writing-skills, writing-text, and tidy-docs. For such a push, it also warns, without blocking, about Markdown files that seem not to have been opened since the work began, because tidy-docs covers the whole repository.
 
 ## Getting started
 
