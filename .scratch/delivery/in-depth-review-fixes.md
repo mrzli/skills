@@ -34,19 +34,19 @@ Decision: `routing-test.sh` gives a case whose project folder is missing, or who
 
 ## 8. Keep a trace of items dropped from the queue
 
-Status: in progress. Depends on: none. Started 2026-12-29 09:46.
+Status: integrated. Depends on: none. Started 2026-12-29 09:46, integrated 2026-12-29 09:50, 4 min since 2026-12-29 09:46. Commits `ff41f05`, `463b11c`.
 
 Decision, approved 2026-12-29: `queue-work` gets the status "dropped". In `collect`, for a replacing item marked `dropped`: in the backlog, remove the replaced item as now. In the queue, if not yet started, set its status to dropped instead of removing it, and record beside it every source ID it replaces with the version. An item already dropped in the queue with the same decision is skipped, and the question for a changed decision stays. The text on comparing a later note with the replaced version also covers the dropped queue entry.
 
 ## 11. Report how long a review took
 
-Status: in progress. Depends on: 8 (same file). Started with 8.
+Status: integrated. Depends on: 8 (same file). Started and integrated with 8. Commits `e61eccf`.
 
 Decision, approved 2026-12-29: the "Who reviewed" part of the report in `worktree-agent.md` also gives how long the review took, when the tools report it. `queue-work`'s measurements line records it with the review's findings, so it is there at the merge.
 
 ## 9a. Show error for a routing run that fails partway
 
-Status: in progress. Depends on: 9. Started with 8.
+Status: integrated. Depends on: 9. Started and integrated with 8. Commits `6fae76f`, `6e36c40`.
 
 Decision, approved 2026-12-29: `routing-test.sh` also gives `error` to a run that produced agent output and then failed, such as on a rate limit: a Claude `result` record with `is_error`, or a Codex `turn.failed`. First find from the official documentation how a stop at `--max-budget-usd` reports itself. A run stopped by the budget is not a failure for this purpose, because the limit is part of the test's design, so it is judged as before. If the documentation does not separate the two, stop and report it. Cover it with stub-agent tests, and update the usage text and header.
 
@@ -58,3 +58,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 
 - 4 and 5: Sonnet, 116,498 tokens, 143 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 46 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round.
 - 7, 9, and 1: Sonnet, 124,948 tokens, 207 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 70 s: 0 blocking, 0 major, 2 minor (left open as questions), 1 nit, 1 fix round.
+- 8, 11, and 9a: Sonnet, 147,368 tokens, 195 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 58 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round. One minor finding left open as a question.
