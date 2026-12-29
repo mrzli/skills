@@ -37,6 +37,7 @@ A note's "Agreed to implement" items were approved by the user in the fork, and 
 In the main session, implement the items marked `now` through `queue-work` without asking for approval again. Add the items marked `backlog` to the project's backlog with their source IDs, and start none of them. Every yield repeats the fork's whole picture, so check each item's source ID against the latest item with that source ID in the queue and the backlog, matching the whole ID. Finishing a queue deletes its file, and a backlog item may be done or dropped later, so also search Git history for the source ID, such as with `git log --all -G '1a2b3c4d/Claude-2/A1a([^0-9a-z]|$)'`. The ending keeps the ID from matching a longer one, such as `A1a1`, and `--all` covers branches not merged yet. An item found only in history was integrated or dropped. Handle an item that replaces another, or one whose source ID another item replaced, as "Replaced items" says. Handle each other item by where it is found:
 
 - In none of them, nor in history: add it to the queue or the backlog, as its mark says.
+- In the queue as dropped: skip it when the decision is the same. When it changed, ask in one line which decision applies. The other bullets about the queue do not cover dropped items.
 - In the queue or the backlog with the same decision and mark: skip it.
 - In the backlog, or in the queue and not yet started, with a changed decision or mark: update it there, and move it between the queue and the backlog when its mark changed.
 - In the queue with a changed decision, already started or integrated: add it as a new item.
@@ -45,7 +46,7 @@ In the main session, implement the items marked `now` through `queue-work` witho
 - Only in history, with the same decision but now marked `backlog`: ask about it in one line, since a dropped item may need adding again. Also ask in one line when history does not show whether it was integrated or dropped, for the same reason.
 - Only in history, with a changed decision: add it as a new item.
 
-Also check the other way. When an item in the backlog, or in the queue and not yet started, has a source ID from this note's fork but is missing from the note, ask about it in one line, since the user may have dropped it. Judge only by the note of the fork named in the source ID, because other forks' notes do not carry its items.
+Also check the other way. When an item in the backlog, or in the queue and neither started nor dropped, has a source ID from this note's fork but is missing from the note, ask about it in one line, since the user may have dropped it. Judge only by the note of the fork named in the source ID, because other forks' notes do not carry its items.
 
 Start each queued item once it is ready.
 
@@ -67,12 +68,16 @@ A fork that changes an item from a note below it gives the change its own source
 
 - The same version: apply the replacement.
   - An agreed item: handle it as a changed decision or mark of the replaced item, found by the replaced source ID as "Agreed items" says. Keep every source ID it replaces, each with its version, beside its ID, such as `G3 (Claude-1/D1, replaces Claude-1-1/C2 v3, Claude-1-1-1/A1a v1)`, and record them in the full form, such as `1a2b3c4d/Claude-1/D1, replaces 1a2b3c4d/Claude-1-1/C2 v3, 1a2b3c4d/Claude-1-1-1/A1a v1`, so later notes from each fork find it.
-  - An item marked `dropped`: remove the replaced item from the backlog, or from the queue if not yet started. Name every source ID it replaces and the version in the commit that removes it, so a later note from the replaced fork finds the drop in history. Ask in one line when it already started, was integrated, or is found only in history.
+  - An item marked `dropped`:
+    - In the backlog: remove the replaced item. Name every source ID it replaces and the version in the commit that removes it, so a later note from the replaced fork finds the drop in history.
+    - In the queue, not yet started: set the replaced item's status to dropped instead of removing it, and record beside it every source ID it replaces, each with its version.
+    - Already dropped in the queue: skip it.
+    - Already started, integrated, or found only in history: ask in one line.
   - A handoff: check and number its files by the replaced source ID, as "Handoffs" says.
   - A durable decision: record the newer one.
 - An older version: the replaced fork changed its note after the replacing fork took it in. Ask in one line which decision applies.
 
-When a later note from the replaced fork still holds the replaced item or decision, skip it if it matches that fork's note at the replaced version, which is kept beside the item or in the commit that dropped it. Compare with that note where you still have it, such as in this conversation. When it changed, or you cannot tell, ask in one line which decision applies. After the user answers either question, record the replaced fork's latest version beside the item. For the check on items missing from a note, judge an item that replaces others by the replacing fork's note.
+When a later note from the replaced fork still holds the replaced item or decision, skip it if it matches that fork's note at the replaced version, which is kept beside the item, including a dropped item in the queue, or in the commit that removed it from the backlog. Compare with that note where you still have it, such as in this conversation. When it changed, or you cannot tell, ask in one line which decision applies. After the user answers either question, record the replaced fork's latest version beside the item. For the check on items missing from a note, judge an item that replaces others by the replacing fork's note.
 
 ## In a fork
 

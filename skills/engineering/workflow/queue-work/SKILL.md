@@ -25,7 +25,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
   - For a refactoring from `refactor`, the observable contracts, preservation constraints, baseline checks, and the characterization coverage to write first.
 - Its footprint: the files and areas it is expected to touch, estimated from the decision and a search of the whole repository, including docs and comments, for the names and forms it changes.
 - The earlier items it depends on.
-- Its status: agreed, in progress, integrated, or blocked.
+- Its status: agreed, in progress, integrated, blocked, or dropped. An item dropped before it started keeps its entry, so a later note taken in with `collect` finds its source ID.
 - Its commits, once integrated.
 - Its times, on one line: when it started, when it was integrated, and the time between them. Record the implementer's run time and the integration's time separately when the tools report them, such as an agent's reported run time. These measured times are what later estimates of the remaining items are based on.
 - Its measurements, on one line. Across many items, these show which tier holds up for which kind of work. The review's findings alone miss most of a cheaper model's failures. The line holds:
@@ -38,7 +38,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 
 Read each time recorded in the queue, the start and integration times and the minutes between them, from the clock at that moment, with [queue-time.sh](scripts/queue-time.sh) or `date`. Never estimate a time or write one from memory, even when it looks close to the last one recorded.
 
-Make an item depend on an earlier item that is not yet integrated when it builds on that item's result, when their footprints overlap, or when either changes something many files rely on, such as a specification, a shared interface, or the build configuration. When unsure, add the dependency. An item is ready when the user has agreed to it and its dependencies are integrated. Update the dependencies whenever an item is added or changed.
+Make an item depend on an earlier item that is not yet integrated when it builds on that item's result, when their footprints overlap, or when either changes something many files rely on, such as a specification, a shared interface, or the build configuration. When unsure, add the dependency. An item is ready when the user has agreed to it and its dependencies are integrated. A dropped item is never ready. Update the dependencies whenever an item is added or changed.
 
 Add an item only when the user has agreed to it, as the user's rules for approval say. Without such rules, a question is not approval, and approving one item does not approve others. Judge these cases as follows:
 
