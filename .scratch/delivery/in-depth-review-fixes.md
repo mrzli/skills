@@ -153,25 +153,25 @@ Decision, approved 2026-12-29: in `writing-skills`, add this bullet to the list 
 
 ## 7a. Correct the sentence on items found only in history
 
-Status: in progress. Depends on: none. Started 2026-12-29 10:51.
+Status: integrated. Depends on: none. Started 2026-12-29 10:51, integrated 2026-12-29 10:57, 6 min since 2026-12-29 10:51. Commit `87ddfeb`.
 
 Decision, approved 2026-12-29: `collect` says "An item found only in history was integrated or dropped". Since the search covers all branches, the item may also still be open on another branch. Correct the sentence, and any rule after it that relies on the old meaning. An item with the same decision that is open on another branch is still skipped, because it is handled there.
 
 ## 8a. Ask about an item a fork dropped and then brought back
 
-Status: in progress. Depends on: 7a (same text). Started with 7a.
+Status: integrated. Depends on: 7a (same text). Started and integrated with 7a. Commits `3421b5e`, `4a924e3`, `17da2cd`, `5c8a75c`.
 
 Decision, approved 2026-12-29: when a fork dropped an item and its later note holds the item again with the same decision, `collect` asks in one line instead of skipping it silently. Ask only when the fork itself dropped the item and then brought it back. An item dropped another way, such as by the user in the main session, is still skipped when the fork's note merely repeats it, so the user is not asked again at every yield. If the skill's records cannot tell these two apart, report it instead of adding a new record.
 
 ## 9b. Keep relying on Codex's undocumented error items
 
-Status: in progress. Depends on: none. Started with 7a.
+Status: integrated. Depends on: none. Started and integrated with 7a. No commit, an existing test covers it.
 
 Decision, approved 2026-12-29: `routing-test.sh` may rely on Codex reporting warnings as items of type `error`, which Codex does not document. The script's header already names it. Make sure a test covers it, and change nothing else.
 
 ## 9c. Show error for a Claude run that ends without a result
 
-Status: in progress. Depends on: 9b (same script). Started with 7a.
+Status: integrated. Depends on: 9b (same script). Started and integrated with 7a. Commits `ad0d9c1`, `8215da8`.
 
 Decision, approved 2026-12-29: in `routing-test.sh`, a Claude run whose output has no `result` record, such as after a crash, gets the verdict `error`. A stop at the budget is still judged as usual. Test first, and update the header and the usage text where they describe failed runs.
 
@@ -190,3 +190,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 6, 18, and 16: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 83 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
 - 15, 16a, 17, and 19: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 22 s: no findings.
 - 6a: fork on Opus 5.6. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 8 s: 0 blocking, 0 major, 0 minor, 1 nit, fixed as suggested by the main session.
+- 7a, 8a, 9b, and 9c: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 49 s: 0 blocking, 1 major (8a), 1 minor, 1 nit. The implementer fixed the major finding on Sonnet, and the Opus review of that fix, about 39 s, found nothing blocking or major, 2 minor, 1 nit. The main session fixed one minor and the nit, and the Opus review of that, about 23 s, found 1 older minor and 1 nit, both fixed as suggested.
