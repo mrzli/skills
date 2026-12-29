@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 19 and 9a on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 19, 6a, and 9a on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -145,9 +145,15 @@ Status: integrated. Depends on: none. Started and integrated with 15. Commit `4a
 
 Decision, approved 2026-12-29: add `__pycache__/` to this repository's `.gitignore`.
 
+## 6a. Check that a rule is useful beyond one project
+
+Status: in progress. Depends on: none. Started 2026-12-29 10:38.
+
+Decision, approved 2026-12-29: in `writing-skills`, add this bullet to the list under "Check where each rule belongs": "When a rule would help only one project, make it more general, or propose it for that project instead. A skill for one kind of work, such as backend, is fine, and examples can be specific."
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout. Items 15, 16a, 17, and 19 go to one Sonnet agent, since 15 needs careful wording.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout. Items 15, 16a, 17, and 19 go to one Sonnet agent, since 15 needs careful wording. Item 6a goes to a fork, since it is one line.
 
 ## Measurements
 
