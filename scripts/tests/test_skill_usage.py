@@ -96,6 +96,26 @@ class SkillUsageTests(unittest.TestCase):
             'unused': ['0', '0', '0', '0', 'never'],
         })
 
+    def test_invoked_and_read_in_one_session_counts_only_as_invoked(self):
+        def read(path):
+            return {'type': 'assistant', 'cwd': self.work, 'timestamp': '2026-11-01T10:00:00Z',
+                    'message': {'content': [{'type': 'tool_use', 'name': 'Read',
+                                             'input': {'file_path': path}}]}}
+
+        def invoke(skill):
+            return {'type': 'assistant', 'cwd': self.work, 'timestamp': '2026-11-01T10:00:00Z',
+                    'message': {'content': [{'type': 'tool_use', 'name': 'Skill',
+                                             'input': {'skill': skill}}]}}
+
+        project = self.home / '.claude/projects/-work'
+        for path in (project / 'claude-1.jsonl',
+                     project / 'parent/subagents/agent-a1.jsonl'):
+            write_jsonl(path, [read('/x/alpha/SKILL.md'), invoke('alpha'),
+                               invoke('beta'), read('/x/beta/SKILL.md')])
+        usage = self.run_script()
+        self.assertEqual(usage['alpha'], ['1', '0', '1', '0', '2026-11-01'])
+        self.assertEqual(usage['beta'], ['1', '0', '1', '0', '2026-11-01'])
+
     def test_since_and_exclude_cwd_filter_background_agents(self):
         self.add_claude_agent('old', self.work, '2026-10-01')
         self.add_claude_agent('excluded', self.excluded + '/sub', '2026-11-02')

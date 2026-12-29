@@ -115,11 +115,15 @@ extract='
         sub_prefix = (ex[i] == "/") ? "/" : ex[i] "/"
         if (cwd == ex[i] || index(cwd, sub_prefix) == 1) next
       }
-      key = skill SUBSEP kind SUBSEP role SUBSEP session
-      if (!(key in seen)) { seen[key] = 1; count[skill, kind, role]++ }
+      seen[skill, kind, role, session] = 1
       if (date > last[skill]) last[skill] = date
     }
     END {
+      for (key in seen) {
+        split(key, part, SUBSEP)
+        if (part[2] == "read" && (part[1], "invoked", part[3], part[4]) in seen) continue
+        count[part[1], part[2], part[3]]++
+      }
       print "skill", "invoked", "read", "agent_invoked", "agent_read", "last"
       for (i = 1; i <= n; i++) {
         s = list[i]

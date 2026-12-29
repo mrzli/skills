@@ -94,5 +94,5 @@ Then follow the repository's steps for a skill change.
 
 ## Method notes
 
-- `skill-usage.sh` counts main sessions and background agents in separate columns. Counts saved before 12-29 took each background agent's log as a session. It counts each session or agent once per skill, however often the skill was used there, so it undercounts `spawn`, `yield`, and `collect`. It excludes this repository, where `maintain-skills` and `writing-skills` are used. Claude Code transcripts begin on 2026-10-06, when the user started using Claude, and are kept for 365 days. Codex transcripts go back to 2026-07.
+- `skill-usage.sh` counts main sessions and background agents in separate columns. Counts saved before 12-29 took each background agent's log as a session, and counted a session that both invoked and read a skill in both columns. It counts each session or agent once per skill, however often the skill was used there, so it undercounts `spawn`, `yield`, and `collect`. It excludes this repository, where `maintain-skills` and `writing-skills` are used. Claude Code transcripts begin on 2026-10-06, when the user started using Claude, and are kept for 365 days. Codex transcripts go back to 2026-07.
 - Routing cases run in fresh sessions, so they cannot reproduce misses in long sessions, such as `recap` not loading. Use transcript audits for those.
