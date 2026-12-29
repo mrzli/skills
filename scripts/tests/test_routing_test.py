@@ -16,6 +16,12 @@ CLAUDE_TOOL_USE = {'type': 'assistant', 'message': {'content': [
 CLAUDE_INJECTED = {'type': 'user', 'message': {'content': [
     {'type': 'text', 'text': '<skill><name>gamma</name>body</skill>'},
 ]}}
+CLAUDE_TEXT = {'type': 'assistant', 'message': {'content': [
+    {'type': 'text', 'text': 'Paris.'},
+]}}
+CLAUDE_API_ERROR = {'type': 'assistant', 'error': 'authentication_failed', 'message': {'content': [
+    {'type': 'text', 'text': 'Not logged in'},
+]}}
 CODEX_ITEM = {'type': 'item.completed', 'item': {
     'type': 'command_execution', 'command': 'cat /x/some-skill/SKILL.md'}}
 
@@ -40,10 +46,10 @@ class RoutingTestTests(unittest.TestCase):
         exe.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" >"{self.args_file}"\ncat "{fixture}"\n')
         exe.chmod(0o755)
 
-    def run_script(self, agent, *expected):
+    def run_script(self, agent, *expected, project=None):
         cases_file = self.base / 'cases.tsv'
         cases_file.write_text(''.join(
-            f'{self.project}\t{e}\trequest {i}\n' for i, e in enumerate(expected)))
+            f'{project or self.project}\t{e}\trequest {i}\n' for i, e in enumerate(expected)))
         env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}
         env['PATH'] = f'{self.bin}:{env["PATH"]}'
         env['TMPDIR'] = str(self.base)
@@ -79,9 +85,29 @@ class RoutingTestTests(unittest.TestCase):
         self.assertEqual([(r[2], r[3]) for r in rows], [('some-skill', 'pass')])
 
     def test_claude_loading_nothing(self):
-        self.fake('claude', [CLAUDE_INIT])
+        self.fake('claude', [CLAUDE_INIT, CLAUDE_TEXT])
         rows = self.run_script('claude', 'none', 'alpha')
         self.assertEqual([(r[2], r[3]) for r in rows], [('-', 'pass'), ('-', 'missed')])
+
+    def assert_errors(self, agent, records, project=None):
+        self.fake(agent, records)
+        rows = self.run_script(agent, 'none', '!alpha', 'alpha', project=project)
+        self.assertEqual([r[3] for r in rows], ['error'] * 3, records)
+
+    def test_missing_project_folder_is_an_error_and_runs_no_agent(self):
+        for agent, record in (('claude', CLAUDE_TEXT), ('codex', CODEX_ITEM)):
+            self.assert_errors(agent, [record], project=self.base / 'missing')
+            self.assertFalse(self.args_file.exists())
+
+    def test_claude_run_without_agent_output_is_an_error(self):
+        for records in ([], [CLAUDE_INIT], [CLAUDE_INIT, CLAUDE_API_ERROR]):
+            self.assert_errors('claude', records)
+
+    def test_codex_run_without_agent_output_is_an_error(self):
+        started = [{'type': 'thread.started'}, {'type': 'turn.started'}]
+        warning = {'type': 'item.completed', 'item': {'type': 'error', 'message': 'x'}}
+        for records in ([], [*started, {'type': 'turn.failed'}], [*started, warning]):
+            self.assert_errors('codex', records)
 
     def test_claude_passes_disallowed_tools_as_separate_arguments(self):
         self.fake('claude', [CLAUDE_INIT])

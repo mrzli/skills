@@ -10,7 +10,8 @@
 #   paths in the tool_use input of other tools, such as Read.
 # - Codex "exec --json": SKILL.md paths appearing in item records. The JSONL
 #   stream, its item.* events, and command_execution items with command text
-#   are documented, but how file reads appear in them is not.
+#   are documented, but how file reads appear in them is not. That warnings
+#   arrive as items of type "error" is not documented either.
 set -euo pipefail
 
 usage() { # [STATUS]: prints the usage to standard output for status 0, else to standard error
@@ -35,6 +36,8 @@ Prints each case with the skills the agent invoked or read and a verdict:
   missed   an expected skill did not load
   extra    a skill loaded when "none" was expected, or a "!" skill loaded
   absent   no expected skill was available to the agent (Claude only)
+  error    the project folder is missing, so no agent ran, or the run produced
+           no agent output, such as when it could not reach the model
 Runs use the skills installed for the agent, not the copies in this repository.
 Claude runs stop if ANTHROPIC_API_KEY is set, since it would bill the API
 instead of the subscription, unless --allow-api-key is given.
@@ -102,29 +105,31 @@ loaded_skills() {
     | .[] | select(. != null) | sub("^.*:"; "")' "$1" | sort -u | paste -sd, -
 }
 
+# Succeeds when the log holds output from the agent itself, not only session
+# events or errors.
+has_agent_output() {
+  jq -e -R -n --arg agent "$agent" '
+    any(inputs | fromjson? | objects;
+      if $agent == "claude" then .type == "assistant" and .error == null
+      else (.type | tostring | startswith("item.")) and .item.type? != "error"
+      end)' "$1" >/dev/null
+}
+
 # Skills the session offered the agent, from Claude's init event. Empty for Codex.
 available_skills() {
   jq -r 'select(.type? == "system" and .subtype? == "init") | .skills[]? | sub("^.*:"; "")' "$1" 2>/dev/null | sort -u | paste -sd, -
 }
 
-n=0
-printf 'case\texpected\tloaded\tverdict\trequest\n' >"$out_dir/results.tsv"
-while IFS=$'\t' read -r dir expected request || [[ -n ${dir:-} ]]; do
-  [[ -z ${dir:-} || $dir == \#* ]] && continue
-  dir=${dir/#\~/$HOME}
-  n=$((n + 1))
-  log=$out_dir/case-$n.jsonl
-  printf 'Running case %d in %s\n' "$n" "$dir" >&2
-  run_case "$dir" "$request" "$log"
-  loaded=$(loaded_skills "$log")
-  wanted=() forbidden=()
+# Prints the verdict for the EXPECTED list, the LOADED skills, and the run's LOG.
+judge() {
+  local expected=$1 loaded=$2 log=$3 verdict=pass name skill available
+  local -a names=() wanted=() forbidden=()
   if [[ $expected != none ]]; then
     IFS=, read -ra names <<<"$expected"
     for name in "${names[@]}"; do
       [[ $name == !* ]] && forbidden+=("${name#!}") || wanted+=("$name")
     done
   fi
-  verdict=pass
   if [[ $expected == none ]]; then
     [[ -n $loaded ]] && verdict=extra
   elif ((${#wanted[@]})); then
@@ -143,6 +148,29 @@ while IFS=$'\t' read -r dir expected request || [[ -n ${dir:-} ]]; do
   for skill in "${forbidden[@]}"; do
     [[ ",$loaded," == *",$skill,"* ]] && verdict=extra
   done
+  printf '%s\n' "$verdict"
+}
+
+n=0
+printf 'case\texpected\tloaded\tverdict\trequest\n' >"$out_dir/results.tsv"
+while IFS=$'\t' read -r dir expected request || [[ -n ${dir:-} ]]; do
+  [[ -z ${dir:-} || $dir == \#* ]] && continue
+  dir=${dir/#\~/$HOME}
+  n=$((n + 1))
+  log=$out_dir/case-$n.jsonl
+  if [[ -d $dir ]]; then
+    printf 'Running case %d in %s\n' "$n" "$dir" >&2
+    run_case "$dir" "$request" "$log"
+  else
+    printf 'Case %d: no project folder %s\n' "$n" "$dir" >&2
+    : >"$log"
+  fi
+  if has_agent_output "$log"; then
+    loaded=$(loaded_skills "$log")
+    verdict=$(judge "$expected" "$loaded" "$log")
+  else
+    loaded= verdict=error
+  fi
   printf '%d\t%s\t%s\t%s\t%s\n' "$n" "$expected" "${loaded:--}" "$verdict" "${request:0:60}" >>"$out_dir/results.tsv"
 done <"$cases"
 
