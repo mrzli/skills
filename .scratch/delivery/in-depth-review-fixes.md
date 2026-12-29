@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, 8, 9, 9a, 11, 12, and 13 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 4, 5, 7, 8, 9, 9a, 11, 12, and 13 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -68,6 +68,12 @@ Decision, approved 2026-12-29, for `queue-work` items that were started before t
 - This does not affect changes the user asks for in quick mode, which stay visible at once, as the skill already says. Do not add a sentence about it, since the user said it goes without saying.
 
 Nothing applies when no such work is running. Keep "Start", "While on", "Finish a batch in the background", and "End" of `quick` consistent with this, and `queue-work` where it describes quick mode.
+
+## 2. Date each handoff
+
+Status: agreed. Depends on: none. Starts with the next approved items.
+
+Decision, approved 2026-12-29: in `handoff`, right after the title line, which stays first because `warmup` checks it, a handoff has a line with the date and time it was written, the commit it describes when it describes a repository's state, and a reminder to check what is already done before starting, such as "Written 2026-12-29 10:05, at commit c33c025. Check what's already done before you start." The agent reads the time from the clock.
 
 ## Models
 
