@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 4, 5, 7, 8, 9, 9a, 11, 12, and 13 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 3, 4, 5, 7, 8, 9, 9a, 11, 12, and 13 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -71,13 +71,21 @@ Nothing applies when no such work is running. Keep "Start", "While on", "Finish 
 
 ## 2. Date each handoff
 
-Status: agreed. Depends on: none. Starts with the next approved items.
+Status: in progress. Depends on: none. Started 2026-12-29 09:57.
 
 Decision, approved 2026-12-29: in `handoff`, right after the title line, which stays first because `warmup` checks it, a handoff has a line with the date and time it was written, the commit it describes when it describes a repository's state, and a reminder to check what is already done before starting, such as "Written 2026-12-29 10:05, at commit c33c025. Check what's already done before you start." The agent reads the time from the clock.
 
+## 3. Trial: test new wording for a rule agents ignore
+
+Status: in progress. Depends on: none. Started with 2.
+
+Decision, approved 2026-12-29 as a trial: a short paragraph in `writing-skills`. It applies only when rewording a rule that agents were seen not to follow. Before relying on the new wording, give the same small task to about five fresh agents for each of three versions: the old wording, the new wording, and no rule. Run them side by side, in a place where they cannot change a real project. Count how many do what the rule wants. If the new wording does better, use it. If both wordings do equally badly, look for something else, such as an automatic check. If agents do fine without the rule, propose deleting it. Say that the result is a hint, not proof. Do not name the source of the idea in the skill.
+
+Add a row to "Open trials" in `collection-state.md`, since 12-29, idea from Superpowers `writing-skills` at `522986d`. Keep if the test changes the chosen wording and later transcripts show the rule followed. Drop it if the versions do not differ in two uses.
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording.
 
 ## Measurements
 
