@@ -123,25 +123,25 @@ Decision, approved 2026-12-29: in `routing-cases.tsv`, `project-tooling` becomes
 
 ## 15. Name Yield for waiting on an agent
 
-Status: in progress. Depends on: 16 (same record). Started 2026-12-29 10:24.
+Status: integrated. Depends on: 16 (same record). Started 2026-12-29 10:24, integrated 2026-12-29 10:26, 2 min since 2026-12-29 10:24. Commit `c290c8e`.
 
 Decision, approved 2026-12-29: in `worktree-agent.md`, a helper waits for an agent it started, such as its reviewer, with a tool that pauses until background work reports, such as Claude Code's `Yield`. Ending the turn without a report stays as the fallback for tools without one. Update the matching trial row in `collection-state.md`, whose counts measure the older way. Its evidence: `Yield` first appears in helper transcripts on 12-21, and 53 of 55 helpers used it on 12-22.
 
 ## 16a. Make skill-usage's "read" exclude sessions that also invoked the skill
 
-Status: in progress. Depends on: 16. Started with 15.
+Status: integrated. Depends on: 16. Started and integrated with 15. Commit `7a22aaf`.
 
 Decision, a bug fix that brings the script in line with its own usage text, which says "without invoking it": a session or background agent that both invoked and read a skill counts only as invoked, in both pairs of columns. Test first.
 
 ## 17. Name the writing skills in AGENTS.md
 
-Status: in progress. Depends on: none. Started with 15.
+Status: integrated. Depends on: none. Started and integrated with 15. Commit `f281e01`.
 
 Decision, approved 2026-12-29: in this repository's `AGENTS.md`, the steps for a skill change start with "Write the change with the `writing-skills` and `writing-text` skills", linked like the others. Reword the lead-in, which now says "After every skill change", so it fits a step that comes first.
 
 ## 19. Ignore the folder the script tests create
 
-Status: in progress. Depends on: none. Started with 15.
+Status: integrated. Depends on: none. Started and integrated with 15. Commit `4a14a8c`.
 
 Decision, approved 2026-12-29: add `__pycache__/` to this repository's `.gitignore`.
 
@@ -158,3 +158,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 2 and 3: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 23 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
 - 10 and 14: Sonnet, 111,647 tokens, 188 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 42 s: 0 blocking, 0 major, 2 minor, 2 nits. Review of the fixes, under 15 s: no findings. 1 fix round, one nit left open.
 - 6, 18, and 16: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 83 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
+- 15, 16a, 17, and 19: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 22 s: no findings.
