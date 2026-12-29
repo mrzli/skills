@@ -1,7 +1,7 @@
 ---
 name: maintain-skills
-description: Review a skill collection for useful additions, improvements, overlap, and retirement, including names, descriptions, invocation settings, usage, routing tests, and comparison with external skill repositories. Use for repertoire reviews, collection-level problems, changing the list of external sources, searching for new sources, or an in-depth review of all skill text against the user's own agent instructions. Use improve-workflow to diagnose friction in completed work.
-argument-hint: "[subset of skills, 'in-depth' for a full text review, or 'source search' for an external comparison that also looks for new sources]"
+description: Review a skill collection for useful additions, improvements, overlap, and retirement, including names, descriptions, invocation settings, usage, routing tests, and comparison with external skill repositories. Use for repertoire reviews, collection-level problems, changing the list of external sources, searching for new sources, or an in-depth review, which reads all skill text against the user's own agent instructions and also searches for new sources. Use improve-workflow to diagnose friction in completed work.
+argument-hint: "[subset of skills, 'in-depth' for a full text review and a source search, or 'source search' for only an external comparison that also looks for new sources]"
 ---
 
 Keep the collection useful for the user's actual activities. Review the requested collection or subset and recommend evidence-backed changes. A review produces recommendations. Apply changes when already authorized.
@@ -30,13 +30,18 @@ Compare candidates by trigger, outcome, procedure, dependencies, and stopping po
 
 Changes to the source list are separate from changes to the skills based on those sources, and approving one does not approve the other. Never add, remove, or update an entry in `sources.md`, including its included directories, without the user's confirmation. First list exactly what you would add, remove, or update, with the reasoning for each change. Then make only the changes the user confirms.
 
-- **Add:** look for new sources only in a source search, which runs when the user asks for an in-depth external comparison or for new sources. Propose at most three. A source qualifies when its author uses the skills in real work, the skills are maintained, and they cover the user's activities. Stars and curated lists can lead to a source but do not qualify it. Proposing none is a valid result.
+- **Add:** look for new sources only in a source search, which runs in every in-depth review and when the user asks for new sources. Propose at most three. A source qualifies when its author uses the skills in real work, the skills are maintained, and they cover the user's activities. Stars and curated lists can lead to a source but do not qualify it. Proposing none is a valid result.
 - **Remove:** in any review that looks at the sources, propose removing one that is no longer worth following, such as one that is abandoned, has drifted from the user's activities, or gave nothing useful over several reviews.
 - **Update:** in any review that looks at the sources, propose changing an entry when its repository or directories moved. Propose other directories in the same repository only when a source search, or a scope the user expanded, shows that they fit the user's activities better.
 
-## In-depth text review
+## In-depth review
 
-When the user asks for an in-depth review, rather than an in-depth external comparison, read the whole text instead of starting from evidence of use. It replaces the `skill-usage.sh` count and "Explore sources" unless the user asks for them too. Read every skill and its companion files, the collection's own instructions and catalog, and the user's own agent instructions. Beyond the comparison with the user's instructions above, check for:
+When the user asks for anything in depth, such as an in-depth review or an in-depth comparison, do both of these without asking which one they mean:
+
+- The text review below.
+- "Explore sources", with a source search. Changes to the source list still need the user's confirmation, as "Change the source list" says.
+
+In the text review, read the whole text instead of starting from evidence of use. It replaces the `skill-usage.sh` count unless the user asks for that too. Read every skill and its companion files, the collection's own instructions and catalog, and the user's own agent instructions. Beyond the comparison with the user's instructions above, check for:
 
 - Contradictions between skills, between a skill and the user's instructions, and within those instructions.
 - References to rules or sections that do not exist.
