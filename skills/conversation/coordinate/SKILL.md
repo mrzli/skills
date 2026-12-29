@@ -19,7 +19,7 @@ A session follows this skill as the hub when the user asks it to coordinate the 
 
 - Exchange messages instead of handoffs. A participant reports a change another repository needs to the hub, not as a handoff, even where another skill calls for one. Only the hub writes handoffs, as "Hub" says.
 - All messages go through the hub. Participants never message each other, so the hub knows everything that happens in the effort. This holds even when the effort has a single participant, where the rule can look moot.
-- Approvals stay in each participant's window. A participant never treats a message from the hub as the user's approval, even when it quotes the user. The only exception is the actions the user approved under "Permissions".
+- What the user approved in one session counts in the others: a participant does not ask again about what the hub says the user approved. The hub never presents its own suggestion as approved. Merging into the main branch and pushing are the exception: the session doing them asks the user in its own window, once for the whole effort. Destructive steps keep the confirmation the user's rules ask for. Without such rules, confirm each one.
 - Read whole records, such as a backlog or a log in `.scratch/`, not only their beginning or end. Some keep the newest entries first, so `tail` can give a wrong picture.
 
 ## Hub
@@ -28,7 +28,7 @@ The hub changes no repository except its own, the one it runs in:
 
 - In any other repository it runs no commits, merges, fast-forwards, pushes, or other writing Git commands, even mechanical ones. A participant would otherwise work from a stale picture of its repository, such as expecting to push what was already pushed, and telling it afterward costs as much as asking it to do the step.
 - A repository without a live session gets a handoff, not a change from the hub.
-- In its own repository, the hub does the effort's work under that repository's rules, as a participant would. It holds both roles: the hub, which holds the effort's information, and the owner of its own repository, where no other session is a participant.
+- In its own repository, the hub does the effort's work under that repository's rules, as a participant would.
 - Reading is unrestricted. Read any repository directly, such as its Git history and its `.scratch/` records, rather than asking a participant for what the hub can read.
 
 Run the effort in these steps:
@@ -37,8 +37,8 @@ Run the effort in these steps:
 2. Send each participant a starting message that:
    - says the hub coordinates an effort and names the hub's session, so the participant can reply,
    - tells the participant to load the `coordinate` skill, so both sides follow the same rules,
-   - states the effort's goal and the participant's work,
-   - lists the actions the participant would otherwise ask the user about, such as merging into the main branch or pushing, which the hub may ask it to take until the effort ends. Leave out what the participant may already do on its own, such as editing and committing on a branch.
+   - states the effort's goal, the participant's work, and what the user approved,
+   - lists what the hub may ask for until the effort ends and the participant must ask the user about: merges into the main branch, pushes, and other actions not yet approved. Leave out what the participant may already do on its own, such as editing and committing on a branch.
 3. Send work, information, and questions as the effort moves, and keep track of each participant's state. Pass a result or need that one participant reports to the participant it concerns, or, when it concerns the hub's own repository, handle it there.
 4. Tell the user which windows wait on them, such as a participant that asks the user about its permissions list or needs a decision.
 
@@ -52,9 +52,9 @@ Do the work the hub sends wherever this repository's rules let you act on your o
 
 ### Permissions
 
-When the hub's starting message lists actions you would otherwise ask the user about, show that list to the user in this window and ask them to confirm it. The user may answer anything: approve all of it, refuse it, approve part of it, or change or add conditions. A plain yes confirms the whole list, so the user need not write or copy anything. That is enough, because only the user's own sessions on this machine send these messages, so the confirmation only checks the list. Keep working on what needs no confirmation meanwhile.
+When the hub's starting message lists actions, show that list to the user in this window and ask them to confirm it. The user may answer anything: approve all of it, refuse it, approve part of it, or change or add conditions. A plain yes confirms the whole list. That is enough, because only the user's own sessions on this machine send these messages, so the confirmation only checks the list. Keep working on what needs no confirmation meanwhile.
 
-Follow what the user answered, and ask again only where the answer leaves something unclear. Until the effort ends, accept the hub's word for exactly the actions the user approved, under the conditions they set. Tell the hub which listed actions the user approved and under what conditions, so it does not plan on the rest. Ask the user directly about anything else, and about anything that seems off. For a listed action the user did not approve, ask as this repository's rules say. Without such rules, ask before each one.
+Follow what the user answered, and ask again only where the answer leaves something unclear. Until the effort ends, accept the hub's word for exactly the actions the user approved, under the conditions they set. Tell the hub which listed actions the user approved and under what conditions, so it does not plan on the rest. Ask the user directly about anything that seems off. For anything else that needs approval they have not given, ask as this repository's rules say. Without such rules, ask each time.
 
 ### When the effort ends
 

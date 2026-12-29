@@ -56,6 +56,7 @@ Start a batch only in these cases:
 - The user hands over work to be done, such as a single change or a handoff passed in to be done.
 - `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts.
 - `collect` brings in agreed items marked `now`.
+- A hub sends this session work to do, which counts as agreed, as the `coordinate` skill says.
 
 When the user asks to implement or queue agreed items, or hands over work to be done, queue each change the request or handoff asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
 
