@@ -34,7 +34,7 @@ These rules apply to `queue-work` items that started before the mode and are not
 
 - Let them run to the end, including their reviews. Start no other queued items while the mode is on, unless the user names `queue-work` for them.
 - Leave their results on their own branches until the mode ends. When the mode starts, say so in one line.
-- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits, including those that update the queue and the backlog, as not part of the quick changes. Mark the commits of an item the user queues with `queue-work` during the mode the same way. Discarding changes, also from a batch, leaves marked commits in place. When removing or rebasing commits changes a marked commit's hash, update it in the list.
+- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits, including those that update the queue and the backlog, as not part of the quick changes. Mark all other commits that are not quick changes the same way, such as those of an item run with `queue-work` during the mode, or of collected backlog items. Discarding changes, also from a batch, leaves marked commits in place. When removing or rebasing commits changes a marked commit's hash, update it in the list.
 
 ## Finish a batch in the background
 
@@ -63,7 +63,7 @@ Finish one batch at a time, and merge it before starting the next.
 
 ## End
 
-The user may end the mode in their own words. Unless they already said which changes to keep, have them choose to keep all of the changes, keep some, or discard them, meaning only the commits since the start commit in the list, except those marked as not part of the quick changes. Discarding is destructive, so confirm it first. Ending the mode is not approval to merge or push. The suspended rules apply again. Once any open batch is settled and any discarded changes are removed, integrate the queued results that waited, marking their commits in the list while it exists, and start queued items again.
+The user may end the mode in their own words. Unless they already said which changes to keep, have them choose to keep all of the changes, keep some, or discard them, meaning only the commits since the start commit in the list, except those marked as not part of the quick changes. Discarding is destructive, so confirm it first. Ending the mode is not approval to merge or push. The suspended rules apply again. Once any open batch is settled and any discarded changes are removed, integrate the queued results that waited, rebasing only each item's own commits and marking them in the list while it exists, and start queued items again.
 
 When a batch is still open in the background, settle it first, then follow this section for the newer changes:
 
