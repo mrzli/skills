@@ -10,13 +10,13 @@ Decision: add one row to `maintain-skills/references/sources.md`: `https://githu
 
 ## 4. Update the backlog as each item is integrated
 
-Status: in progress. Depends on: none. Started 2026-12-29 09:39.
+Status: integrated. Depends on: none. Started 2026-12-29 09:39, integrated 2026-12-29 09:41, 2 min since 2026-12-29 09:39. Commit `3fac453`.
 
 Decision: in `queue-work`, when an item is integrated, the main agent updates or removes the backlog items it finished or changed, as the user's rules for project knowledge say, with a fallback that does the same without such rules. Before bringing the user's branch into the main branch, it checks the backlog for other items the work made outdated. In `worktree-agent.md`, implementers leave the project's backlog to the main agent, as they do the queue file, unless the item is itself a backlog change. In `queue-work`'s "Finish the queue" step 2 and the `finish-queue.sh` usage text, replace the "closed backlog item" example with one that belongs to the queue as a whole, such as a pointer to the queue in another record.
 
 ## 5. Diagnose again when a stated cause is wrong
 
-Status: in progress. Depends on: 4 (same file). Started with 4.
+Status: integrated. Depends on: 4 (same file). Started with 4, integrated with 4. Commit `669d9ec`.
 
 Decision: a queued repair records the reproduction when one exists, and whether the cause was confirmed or only stated (`queue-work`, the "For a repair" bullet). In `fix-bug`, for a queued item: without a reproduction, build one first as "Establish the failure" says. When the evidence contradicts the carried cause, do not repair that cause. Diagnose again from "Diagnose before repairing" and report the different cause. If the new repair goes beyond what was agreed, stop and report it as a question. Keep `worktree-agent.md`'s "start from it rather than repeating it" consistent with this.
 
@@ -38,3 +38,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 
 ## Measurements
 
+- 4 and 5: Sonnet, 116,498 tokens, 143 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 46 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round.
