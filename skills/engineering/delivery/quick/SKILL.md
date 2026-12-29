@@ -20,13 +20,21 @@ Try changes out so the user sees each one at once and later decides what to keep
 
 These rules of the user and the project are suspended: choosing a skill and naming it for each request, handing implementation to background agents, required checks beyond those allowed below, reviews, and updates to tests and documentation. All other rules stay in force, including asking before destructive steps and before merging or pushing, and the rules on secrets and private data.
 
-- Make each change yourself, in the foreground, with no background agents or queue, except to finish a batch (see "Finish a batch in the background"). When `fix-bug`, `refactor`, or `optimize` applies, use it to diagnose or plan, then make its repair, execution, or attempts here instead of queuing them or running `implement`.
+- Make each change yourself, in the foreground, with no background agents or queue, except to finish a batch (see "Finish a batch in the background") and for work already queued (see "Work already queued"). When `fix-bug`, `refactor`, or `optimize` applies, use it to diagnose or plan, then make its repair, execution, or attempts here instead of queuing them or running `implement`.
 - Once the user can see the change working, run only checks that finish within about 3 seconds in total, such as compiling, the type check, lint, or a few unit tests. Skip longer ones. Run a longer check only while the change does not work yet and the check is needed to make it work, such as a test that shows what is wrong.
 - Time the checks once per project rather than guessing which fit, stopping each one that passes the limit, and note the result in a place Git ignores, such as `.scratch/temp/quick-checks.md`, for later sessions.
 - Leave tests that a change makes outdated until the user ends the mode or finishes a batch, and note them in the list of shortcuts (below). Update them earlier only when the change cannot work without them. Until then, their failures in the quick checks are expected.
 - Commit each change separately, so each is easy to undo. Commit to the branch the user is looking at, unless they explicitly ask for something else.
 - Keep a list of each shortcut you take, such as repeated code, a skipped or outdated test, or outdated documentation. Keep it in a file Git tracks, such as `.scratch/quick-changes.md`, so a later session finds it. At its top, record the commit the mode started from, and say that the "End" section of the `quick` skill must be followed before these changes go into the main branch. Create it in a commit of its own before the first change, and commit each entry with the change that took the shortcut.
 - Keep responses short: what changed and what to look at.
+
+## Work already queued
+
+These rules apply to `queue-work` items that started before the mode and are not yet integrated:
+
+- Let them run to the end, including their reviews. Start no other queued items while the mode is on.
+- Leave their results on their own branches until the mode ends. When the mode starts, say so in one line.
+- When the user asks for one sooner, integrate it right away, as `queue-work` says. In the list of shortcuts, mark its commits as not part of the quick changes. Discarding changes, also from a batch, leaves marked commits in place.
 
 ## Finish a batch in the background
 
@@ -44,18 +52,18 @@ Finish one batch at a time, and merge it before starting the next.
    - The batch's start and end commits.
    - What the user wanted from each change.
    - That other work runs at the same time, so it skips checks that could collide with the user's running program, such as on a port or display, and names them in its report.
-3. In the main checkout, start the list over in a commit of its own, with the end of the batch as the new start commit. Record the batch's branch there too, so a later session finds it.
+3. In the main checkout, start the list over in a commit of its own, with the end of the batch as the new start commit. Keep the marks on commits (see "Work already queued"). Record the batch's branch there too, so a later session finds it.
 4. Tell the user in one line that new changes to the code being cleaned up make it harder to combine the two later, and that the full checks can slow the machine down.
 5. When the agent is done, run the checks it skipped in the batch's worktree, asking first if they would interrupt what the user is running. Then report the result. Merging and pushing still wait for the user's word.
 6. Merge without switching the main checkout's branch. For example, `git fetch . <batch branch>:<main>` fast-forwards the main branch. If the main branch has moved, first rebase the batch in its worktree and rerun the checks.
 7. After the merge, rebase only the commits after the end of the batch onto the main branch, such as with `git rebase --onto <main> <end of batch>`.
    - Ask before stashing or committing uncommitted changes, which block the rebase.
    - In a conflict on the list, keep the newer list. For other conflicts and for commits already pushed, follow the user's rules for Git. Without such rules, ask.
-8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, and remove the record of the batch's branch. Then remove the batch's worktree, and after it the branch.
+8. Run the quick checks again. In the list, set the start commit to the main branch's commit you rebased onto, update the hashes of marked commits that the rebase changed, and remove the record of the batch's branch. Then remove the batch's worktree, and after it the branch.
 
 ## End
 
-The user may end the mode in their own words. Unless they already said which changes to keep, have them choose to keep all of the changes, keep some, or discard them, meaning only the commits since the start commit in the list. Discarding is destructive, so confirm it first. Ending the mode is not approval to merge or push. The suspended rules apply again.
+The user may end the mode in their own words. Unless they already said which changes to keep, have them choose to keep all of the changes, keep some, or discard them, meaning only the commits since the start commit in the list, except those marked as not part of the quick changes. Discarding is destructive, so confirm it first. Ending the mode is not approval to merge or push. The suspended rules apply again. Once any discarded changes are removed, integrate the queued results that waited, and start queued items again.
 
 When a batch is still open in the background, settle it first, then follow this section for the newer changes:
 
