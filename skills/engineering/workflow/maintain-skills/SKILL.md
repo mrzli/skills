@@ -1,6 +1,6 @@
 ---
 name: maintain-skills
-description: Review a skill collection for useful additions, improvements, overlap, and retirement, including names, descriptions, invocation settings, usage, routing tests, and comparison with external skill repositories. Use for repertoire reviews, collection-level problems, changes to the list of external sources or a search for new ones, or an in-depth review of all skill text against the user's own agent instructions. Use improve-workflow to diagnose friction in completed work.
+description: Review a skill collection for useful additions, improvements, overlap, and retirement, including names, descriptions, invocation settings, usage, routing tests, and comparison with external skill repositories. Use for repertoire reviews, collection-level problems, changing the list of external sources, searching for new sources, or an in-depth review of all skill text against the user's own agent instructions. Use improve-workflow to diagnose friction in completed work.
 argument-hint: "[subset of skills, 'in-depth' for a full text review, or 'source search' for an external comparison that also looks for new sources]"
 ---
 
@@ -32,7 +32,7 @@ Changes to the source list are separate from changes to the skills based on thos
 
 - **Add:** look for new sources only in a source search, which runs when the user asks for an in-depth external comparison or for new sources. Propose at most three. A source qualifies when its author uses the skills in real work, the skills are maintained, and they cover the user's activities. Stars and curated lists can lead to a source but do not qualify it. Proposing none is a valid result.
 - **Remove:** in any review that looks at the sources, propose removing one that is no longer worth following, such as one that is abandoned, has drifted from the user's activities, or gave nothing useful over several reviews.
-- **Update:** in any review that looks at the sources, propose changing an entry when its repository or directories moved, or when other directories in it fit the user's activities better.
+- **Update:** in any review that looks at the sources, propose changing an entry when its repository or directories moved. Propose other directories in the same repository only when a source search, or a scope the user expanded, shows that they fit the user's activities better.
 
 ## In-depth text review
 
@@ -65,7 +65,7 @@ Use these decisions as appropriate:
 - Retire a skill when its need has disappeared, another skill fully covers it, or its costs outweigh its value. Propose retirement for a skill that saved usage records show unused for several months, unless reviewed work shows a missed opportunity or the user expects its activity to recur. The user decides.
 - Trial a plausible addition or change when evidence is insufficient. Name a representative task and the signal for keeping, revising, or reverting it.
 
-Recommend an idea from an external source only when it addresses a problem observed in the user's work, or as a small trial as described above. Report the ideas you rejected and why.
+Recommend an idea from an external source only when it addresses a problem observed in the user's work, or as a small trial with a signal for keeping it. Report the ideas you rejected and why.
 
 For each recommendation, give the evidence, benefit, overlap or replacement implications, and evaluation method. Prioritize a small useful set. Keeping the collection unchanged is valid. Distinguish observed problems from hypotheses and avoid treating popularity or upstream changes as a reason to install or overwrite local skills.
 
