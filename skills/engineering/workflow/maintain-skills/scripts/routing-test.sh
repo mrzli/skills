@@ -31,9 +31,13 @@ least one of which must load. A name prefixed with "!" must not load.
 
 Each request runs once in a fresh, unsaved session. When PROJECT_DIR is a Git
 repository, the run uses a temporary detached worktree of its HEAD, removed
-afterward. Claude runs in dontAsk mode with file-editing tools disallowed, so
-the agent can start the work and load the skills it would use, but tools that
-the user's settings do not already allow are denied. Codex runs read-only.
+afterward. Claude runs in dontAsk mode and is offered only Bash, Read, Skill,
+ToolSearch, WebSearch, and WebFetch, with no MCP tools. So the agent can look at
+the project and load the skills it would use, but it cannot edit files with a
+tool, start agents, message sessions, or schedule work. Calls that need
+permission, such as Bash commands that are not read-only, are denied unless the
+user's or the project's settings allow them. Codex runs use a read-only
+sandbox, which covers the commands they run but not MCP servers or apps.
 Prints each case with the skills the agent invoked or read and a verdict:
   pass     an expected skill loaded (or nothing loaded for "none")
   missed   an expected skill did not load
@@ -87,7 +91,8 @@ run_case() {
   if [[ $agent == claude ]]; then
     (cd "$work" && claude -p "$request" --permission-mode dontAsk \
       --no-session-persistence --output-format stream-json --verbose \
-      --max-budget-usd "$budget" --disallowedTools Edit Write NotebookEdit </dev/null) >"$log" 2>&1 || true
+      --max-budget-usd "$budget" --tools "Bash,Read,Skill,ToolSearch,WebSearch,WebFetch" \
+      --disallowedTools "mcp__*" </dev/null) >"$log" 2>&1 || true
   else
     codex exec -C "$work" -s read-only --ephemeral --skip-git-repo-check --json "$request" \
       </dev/null >"$log" 2>&1 || true

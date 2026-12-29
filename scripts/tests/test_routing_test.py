@@ -142,12 +142,16 @@ class RoutingTestTests(unittest.TestCase):
         rows = self.run_script('codex', 'none')
         self.assertEqual([(r[2], r[3]) for r in rows], [('-', 'pass')])
 
-    def test_claude_passes_disallowed_tools_as_separate_arguments(self):
+    def test_claude_offers_only_tools_that_cannot_act_outside_the_run(self):
         self.fake('claude', [CLAUDE_INIT])
         self.run_script('claude', 'none')
         args = self.args_file.read_text().splitlines()
-        start = args.index('--disallowedTools')
-        self.assertEqual(args[start + 1:start + 4], ['Edit', 'Write', 'NotebookEdit'])
+        values = {flag: args[args.index(flag) + 1:] for flag in
+                  ('--permission-mode', '--tools', '--disallowedTools') if flag in args}
+        self.assertEqual(values.get('--permission-mode', [])[:1], ['dontAsk'])
+        self.assertEqual(values.get('--tools', [])[:1],
+                         ['Bash,Read,Skill,ToolSearch,WebSearch,WebFetch'])
+        self.assertEqual(values.get('--disallowedTools'), ['mcp__*'])
 
     def test_help_prints_usage_and_exits_zero(self):
         result = subprocess.run(['bash', str(SCRIPT), '-h'], capture_output=True, text=True)
