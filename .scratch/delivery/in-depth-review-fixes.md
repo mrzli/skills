@@ -4,7 +4,7 @@ Branch `maintain-skills-in-depth`. Item numbers are those of the [review record]
 
 ## 1. Add Superpowers to the source list
 
-Status: in progress. Depends on: none. Started 2026-12-29 09:39.
+Status: integrated. Depends on: none. Started 2026-12-29 09:39, integrated 2026-12-29 09:42, 3 min since 2026-12-29 09:39. Commits `cc02ffe`.
 
 Decision: add one row to `maintain-skills/references/sources.md`: `https://github.com/obra/superpowers`, with the directories `skills/writing-skills`, `skills/subagent-driven-development`, `skills/diagnosing-superpowers`, and `skills/systematic-debugging`, each linked like the existing rows. Say in the row that it is followed for ideas, not text. Name it beside the other two sources in the README's sentence on where maintain-skills looks for ideas. Do not add it to the README's credits or LICENSES.md, since no text is adapted from it. In `collection-state.md`, add its start revision `522986d` to "Next review".
 
@@ -22,13 +22,13 @@ Decision: a queued repair records the reproduction when one exists, and whether 
 
 ## 7. Match whole source IDs in collect's history search
 
-Status: in progress. Depends on: none. Started 2026-12-29 09:39.
+Status: integrated. Depends on: none. Started 2026-12-29 09:39, integrated 2026-12-29 09:42, 3 min since 2026-12-29 09:39. Commits `fe6849c`.
 
 Decision: in `collect`, replace the `git log -S` example with `git log --all -G '1a2b3c4d/Claude-2/A1a([^0-9a-z]|$)'`. Say why: the ending keeps an ID from matching a longer one, such as `A1a1`, and `--all` covers branches not merged yet. Match IDs whole in the queue and the backlog too.
 
 ## 9. Do not pass a routing case that ran no agent
 
-Status: in progress. Depends on: none. Started 2026-12-29 09:39.
+Status: integrated. Depends on: none. Started 2026-12-29 09:39, integrated 2026-12-29 09:42, 3 min since 2026-12-29 09:39. Commits `79b0b6a`, `075a54b`.
 
 Decision: `routing-test.sh` gives a case whose project folder is missing, or whose run produced no agent output, its own verdict `error`, documented in the usage text and covered by tests, with a stub agent and no real agent run. In `routing-cases.tsv`, correct `~/projects/personal/mrzli/mrzli-jslib` to `~/projects/personal/mrzli-jslib`. Leave the `project-tooling` cases alone (item 18, not approved).
 
@@ -39,3 +39,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 ## Measurements
 
 - 4 and 5: Sonnet, 116,498 tokens, 143 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 46 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round.
+- 7, 9, and 1: Sonnet, 124,948 tokens, 207 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 70 s: 0 blocking, 0 major, 2 minor (left open as questions), 1 nit, 1 fix round.

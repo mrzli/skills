@@ -4,7 +4,7 @@ Where the collection stands, for the next `maintain-skills` review. Keep only wh
 
 ## Last in-depth review
 
-2026-12-29, [in-depth review](2026-12-29-in-depth-review.md), the first with a source search, against archon `7bf84b1` and the skills at master `ab18d7a`. Its items wait for the user's decisions.
+2026-12-29, [in-depth review](2026-12-29-in-depth-review.md), the first with a source search, against archon `7bf84b1` and the skills at master `ab18d7a`. Its "Decisions" section says which items are decided.
 
 Before it, 2026-12-01, [text review](2026-12-01-text-review.md), against archon `33ee589` and the skills at master `c886153`. All its items are decided and applied. Recommend the next one when the global rules or many skills have changed substantially since then.
 
