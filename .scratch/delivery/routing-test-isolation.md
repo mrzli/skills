@@ -4,7 +4,7 @@ Branch `routing-test-isolation`. From a handoff by the project-template session,
 
 ## 1. Give routing test sessions only tools that cannot act outside
 
-Status: in progress. Depends on: none. Started 2026-12-29 11:04.
+Status: integrated. Depends on: none. Started 2026-12-29 11:04, integrated 2026-12-29 11:09, 5 min since 2026-12-29 11:04. Commits `5677d1d`, `2333c30`, `004f896`.
 
 Cause, confirmed in the logs: `run_case` in `routing-test.sh` blocks only `Edit`, `Write`, and `NotebookEdit`, and `dontAsk` mode lets `SendMessage` through. On 2026-12-29 a `coordinate` case sent work to three of the user's live sessions and claimed the user's approval. The offered tools also included `RemoteTrigger`, `CronCreate`, `PushNotification`, `SavePlugin`, `Workflow`, and Claude Docs tools that create, update, or delete.
 
@@ -22,3 +22,5 @@ Acceptance: in a real run, the init event offers none of the tools named above, 
 Sonnet: a contained repair with a confirmed cause and settled design, but a mistake would reach the user's other sessions. Review on Opus.
 
 ## Measurements
+
+- 1: Sonnet, 115,476 tokens, 316 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 1.5 min over two passes: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round.
