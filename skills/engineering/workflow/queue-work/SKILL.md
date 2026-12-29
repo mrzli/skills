@@ -21,7 +21,7 @@ Keep the queue in a temporary plan file that follows the project's conventions f
 - Its number in the queue, as the user's rules for IDs say for plans. Without such rules, number items in the order they are added.
 - The agreed decision, with exact names, values, and choices, so an implementer can act without the conversation. It includes:
   - For a performance item, the metric, workload, stop condition, and frozen measurement command.
-  - For a repair, from `fix-bug` or from a bug whose cause the user or the report states as fact, the cause, expected behavior, reproduction, and constraints.
+  - For a repair, from `fix-bug` or from a bug whose cause the user or the report states as fact, the cause, whether it was confirmed or only stated or suspected, the expected behavior, the reproduction when one exists, and the constraints.
   - For a refactoring from `refactor`, the observable contracts, preservation constraints, baseline checks, and the characterization coverage to write first.
 - Its footprint: the files and areas it is expected to touch, estimated from the decision and a search of the whole repository, including docs and comments, for the names and forms it changes.
 - The earlier items it depends on.
@@ -162,7 +162,7 @@ Then finish the item:
 
 A conflict or failing check between items run in parallel means their footprints were misjudged. Record the dependency, and report the miss so later footprint estimates improve.
 
-Start each item's report with its result, when its skill produces one, such as an investigation's answer, the metric's values, that a repair's reproduction now passes, or a refactoring's preservation evidence and what became simpler. Then give what changed, its commits, and the checks and their results. After that:
+Start each item's report with its result, when its skill produces one, such as an investigation's answer, the metric's values, that a repair's reproduction now passes, or what stays unverified without one, and the cause when it differs from the item's, or a refactoring's preservation evidence and what became simpler. Then give what changed, its commits, and the checks and their results. After that:
 
 - Order its questions, the choices to ask about, and the rest as the user's rules for writing say. Without such rules, give each question after what it depends on.
 - Report and judge the choices the implementer made beyond the agreed decision as the user's rules for approval say. Without such rules, list every one, and recommend changing any that `review-code` would report as a design finding. State when there were none.

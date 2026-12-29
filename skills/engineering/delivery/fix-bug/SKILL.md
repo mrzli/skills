@@ -3,7 +3,14 @@ name: fix-bug
 description: Diagnose unexpected software behavior, repair its cause, and verify the fix. Use for a reported failure or regression whose cause is unknown or only guessed, when the user wants it fixed, rather than only investigated. A bug whose cause the user or the report states as fact, or a fix already agreed in an ongoing discussion, belongs to queue-work.
 ---
 
-Carry the reported problem through diagnosis, repair, verification, and review. A request for diagnosis only belongs to `investigate`. When the work is a queued item that carries a diagnosis, confirm it with the reproduction and continue at "Repair and verify".
+Carry the reported problem through diagnosis, repair, verification, and review. A request for diagnosis only belongs to `investigate`.
+
+When the work is a queued item that carries a cause, check it before the repair:
+
+- With a reproduction, confirm the cause with it.
+- Without one, build one first, as "Establish the failure" says. If none can be built, check the cause as "Diagnose before repairing" says for an unavailable reproduction.
+- When the evidence does not contradict the cause, continue at "Repair and verify". If the evidence does not confirm it either, report the cause as unconfirmed.
+- When the evidence contradicts it, do not repair that cause. Diagnose again from "Diagnose before repairing", and report the different cause. If the new repair goes beyond what was agreed, stop and report it as a question.
 
 A cause the report states as a guess, such as "probably X" or "I think it's X", is a hypothesis to confirm or refute here, through the diagnosis below, before the repair.
 
@@ -25,7 +32,7 @@ When finding the cause required a deep investigation, propose a cheap, always-pr
 
 ## Repair and verify
 
-Hand off the bounded repair, carrying forward the cause, expected behavior, reproduction, and constraints. Ask to turn the reproduction into regression coverage where practical, to preserve useful reproduction artifacts in the project's test or scratch conventions, and to keep unrelated user work intact. In the main session, ask the questions the diagnosis raised before handing it off.
+Hand off the bounded repair, carrying forward the cause, whether it is confirmed or only stated or suspected, the expected behavior, the reproduction when one exists, and the constraints. Ask to turn the reproduction into regression coverage where practical, to preserve useful reproduction artifacts in the project's test or scratch conventions, and to keep unrelated user work intact. In the main session, ask the questions the diagnosis raised before handing it off.
 
 - In the main session, hand it to `queue-work` as one item, unless the user named `implement` or asked for the work here and now. The user's request to fix the bug is agreement to that repair.
   - Put the reproduction in the item itself, because the implementer starts from the branch tip without your uncommitted changes.

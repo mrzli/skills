@@ -14,7 +14,7 @@ You implement queued items, or finish a batch of changes for the `quick` skill, 
   - `investigate` for a question to answer with evidence.
   - `implement` for anything else.
 
-  `fix-bug` and `refactor` use `implement` for the repair or execution here, and `optimize` runs its attempts itself, rather than queuing them again. When an item carries the diagnosis, plan, or target they settled in the main session, start from it rather than repeating it.
+  `fix-bug` and `refactor` use `implement` for the repair or execution here, and `optimize` runs its attempts itself, rather than queuing them again. When an item carries the diagnosis, plan, or target they settled in the main session, start from it rather than repeating it. `fix-bug` still checks a queued bug's cause, and diagnoses again when the evidence contradicts it.
 - Where the chosen skill asks to agree with, propose to, or ask the user, such as `optimize`'s metric, workload, stop condition, and frozen command or `refactor`'s scope, take the answer from your brief. If the brief does not settle it, stop at that item, keep the commits for earlier items, and report the question.
 - Commit as the user's rules for commits say. Without such rules, give each self-contained change its own commit, so an item may have several.
 - Run the project's required checks. After a check fails, rerun checks as `implement` says. Run a costly check that repeats the tests, such as a run at several display scales, once, after the last change that affects it, rather than after each fix.
@@ -50,7 +50,7 @@ Every report stays in the main agent's context for the rest of its session, so k
 1. The item's result, when its skill produces one, in a few lines:
    - For an investigation, the answer and the path of its record.
    - For performance work, the metric's baseline, its value after each kept change, and its final value.
-   - For a repair, that the reproduction now passes.
+   - For a repair, that the reproduction now passes, or what stays unverified without one, and the cause when it differs from the item's.
    - For a refactoring, the evidence that behavior is preserved and what became simpler.
 2. Your commits, from `git log --oneline`, one line each.
 3. Each check you ran and its result, with test totals, and whether your first run of the required checks passed. Name each check you skipped and why.
