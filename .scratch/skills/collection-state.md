@@ -4,11 +4,13 @@ Where the collection stands, for the next `maintain-skills` review. Keep only wh
 
 ## Last in-depth review
 
-2026-12-01, [text review](2026-12-01-text-review.md), against archon `33ee589` and the skills at master `c886153`. All its items are decided and applied. Recommend the next one when the global rules or many skills have changed substantially since then.
+2026-12-29, [in-depth review](2026-12-29-in-depth-review.md), the first with a source search, against archon `7bf84b1` and the skills at master `ab18d7a`. Its items wait for the user's decisions.
+
+Before it, 2026-12-01, [text review](2026-12-01-text-review.md), against archon `33ee589` and the skills at master `c886153`. All its items are decided and applied. Recommend the next one when the global rules or many skills have changed substantially since then.
 
 ## Next review
 
-Start from Matt Pocock `4ae2317`, pstack `ae5650f`, and transcripts after 2026-11-02. Most 10-27 trials barely ran, because the longest session used older skill copies, so judge them again.
+Start from Matt Pocock `558baad`, pstack `572c116`, and transcripts after 2026-11-02. Most 10-27 trials barely ran, because the longest session used older skill copies, so judge them again.
 
 ## Open trials
 
