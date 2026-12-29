@@ -120,7 +120,7 @@ Integrate finished items one at a time, in dependency order. Read each item's di
 - Always review a fork's commits with `review-code` on the review model. A fork shares this session's context, so `review-code` runs the review in a fresh agent.
 - Also use it when an item's commits go beyond its decision or the implementer reports a finding it did not resolve. The exception is a blocking or major finding it left unfixed as `worktree-agent.md` says when its brief names a review model.
 - An item you implemented in the foreground was already reviewed through the skill it used, so do not review it again unless that review was a self-review.
-- Skip the review when an item's commits touch only work in progress in `.scratch/`, as the user's rules for Git and checks say. Without such rules, review them like other commits.
+- Skip the review when an item's commits only add, update, or remove work-in-progress records, such as a backlog note or a record in `.scratch/`, under the conditions in the user's rules for Git and checks. Without such rules, review them like other commits.
 
 Brief each review by the item's size and risk. For a contained item, the reviewer reads the diff and the code it affects, without broad test reruns or experiments. A larger or riskier item gets a broader brief. Do not review a whole branch or item again when each of its commits was already reviewed and none changed since its review, unless the per-commit reviews could not see an interaction between the commits.
 
