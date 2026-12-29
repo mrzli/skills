@@ -1,7 +1,7 @@
 ---
 name: maintain-skills
-description: Review a skill collection for useful additions, improvements, overlap, and retirement, including names, descriptions, invocation settings, usage, routing tests, and comparison with external skill repositories. Use for repertoire reviews, collection-level problems, or an in-depth review of all skill text against the user's own agent instructions. Use improve-workflow to diagnose friction in completed work.
-argument-hint: "[subset of skills, or 'in-depth' for a full text review]"
+description: Review a skill collection for useful additions, improvements, overlap, and retirement, including names, descriptions, invocation settings, usage, routing tests, and comparison with external skill repositories. Use for repertoire reviews, collection-level problems, changes to the list of external sources or a search for new ones, or an in-depth review of all skill text against the user's own agent instructions. Use improve-workflow to diagnose friction in completed work.
+argument-hint: "[subset of skills, 'in-depth' for a full text review, or 'source search' for an external comparison that also looks for new sources]"
 ---
 
 Keep the collection useful for the user's actual activities. Review the requested collection or subset and recommend evidence-backed changes. A review produces recommendations. Apply changes when already authorized.
@@ -20,15 +20,23 @@ When local transcripts are available, run [skill-usage.sh](scripts/skill-usage.s
 
 ## Explore sources
 
-Use the repositories and collection subsets named by the user. Otherwise use [sources.md](references/sources.md). Keep that list extensible as the user adds sources. Record the last reviewed revision or date and inspected scope in the maintenance record, so later reviews can resume without treating a partial review as complete.
+Use the repositories and collection subsets named by the user. Otherwise use [sources.md](references/sources.md). Record the last reviewed revision or date and inspected scope in the maintenance record, so later reviews can resume without treating a partial review as complete.
 
 For external comparison, inspect current upstream skill instructions and required companions. Narrow candidates by relevance before reading in depth. On repeat reviews, prioritize changes since the recorded revision. Record what was actually inspected and any access gaps. An unavailable source does not prevent reviewing the local collection.
 
 Compare candidates by trigger, outcome, procedure, dependencies, and stopping point. Shared vocabulary or steps alone do not establish redundancy. Consider whether a coordinator can reuse existing skills, and whether a small local improvement would deliver the candidate's benefit. Account for required tools, maintenance cost, and licensing when adapting external material.
 
+### Change the source list
+
+Changes to the source list are separate from changes to the skills based on those sources, and approving one does not approve the other. Never add, remove, or update an entry in `sources.md`, including its included directories, without the user's confirmation. First list exactly what you would add, remove, or update, with the reasoning for each change. Then make only the changes the user confirms.
+
+- **Add:** look for new sources only in a source search, which runs when the user asks for an in-depth external comparison or for new sources. Propose at most three. A source qualifies when its author uses the skills in real work, the skills are maintained, and they cover the user's activities. Stars and curated lists can lead to a source but do not qualify it. Proposing none is a valid result.
+- **Remove:** in any review that looks at the sources, propose removing one that is no longer worth following, such as one that is abandoned, has drifted from the user's activities, or gave nothing useful over several reviews.
+- **Update:** in any review that looks at the sources, propose changing an entry when its repository or directories moved, or when other directories in it fit the user's activities better.
+
 ## In-depth text review
 
-When the user asks for an in-depth review, read the whole text instead of starting from evidence of use. It replaces the `skill-usage.sh` count and "Explore sources" unless the user asks for them too. Read every skill and its companion files, the collection's own instructions and catalog, and the user's own agent instructions. Beyond the comparison with the user's instructions above, check for:
+When the user asks for an in-depth review, rather than an in-depth external comparison, read the whole text instead of starting from evidence of use. It replaces the `skill-usage.sh` count and "Explore sources" unless the user asks for them too. Read every skill and its companion files, the collection's own instructions and catalog, and the user's own agent instructions. Beyond the comparison with the user's instructions above, check for:
 
 - Contradictions between skills, between a skill and the user's instructions, and within those instructions.
 - References to rules or sections that do not exist.
@@ -56,6 +64,8 @@ Use these decisions as appropriate:
 - Merge skills when their situations and outcomes substantially coincide and separation causes confusion.
 - Retire a skill when its need has disappeared, another skill fully covers it, or its costs outweigh its value. Propose retirement for a skill that saved usage records show unused for several months, unless reviewed work shows a missed opportunity or the user expects its activity to recur. The user decides.
 - Trial a plausible addition or change when evidence is insufficient. Name a representative task and the signal for keeping, revising, or reverting it.
+
+Recommend an idea from an external source only when it addresses a problem observed in the user's work, or as a small trial as described above. Report the ideas you rejected and why.
 
 For each recommendation, give the evidence, benefit, overlap or replacement implications, and evaluation method. Prioritize a small useful set. Keeping the collection unchanged is valid. Distinguish observed problems from hypotheses and avoid treating popularity or upstream changes as a reason to install or overwrite local skills.
 
