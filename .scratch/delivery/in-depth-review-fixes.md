@@ -52,13 +52,13 @@ Decision, approved 2026-12-29: `routing-test.sh` also gives `error` to a run tha
 
 ## 13. Let quick mode win over collect
 
-Status: in progress. Depends on: 8 (same file). Started 2026-12-29 09:52.
+Status: integrated. Depends on: 8 (same file). Started 2026-12-29 09:52, integrated 2026-12-29 09:56, 4 min since 2026-12-29 09:52. Commits, with 12: `b0b9a64`, `0dcef6f`, `40ae027`, `4e714ea`, `791a21e`, `6c96032`.
 
 Decision, approved 2026-12-29: while quick mode is on, `collect` has the items marked `now` made as the `quick` skill says, by the main session in the foreground, instead of through `queue-work`.
 
 ## 12. Say what quick mode does with work already running
 
-Status: in progress. Depends on: none. Started with 13.
+Status: integrated. Depends on: none. Started and integrated with 13.
 
 Decision, approved 2026-12-29, for `queue-work` items that were started before the user typed `/quick` and have not been integrated:
 
@@ -84,3 +84,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 4 and 5: Sonnet, 116,498 tokens, 143 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 46 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round.
 - 7, 9, and 1: Sonnet, 124,948 tokens, 207 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 70 s: 0 blocking, 0 major, 2 minor (left open as questions), 1 nit, 1 fix round.
 - 8, 11, and 9a: Sonnet, 147,368 tokens, 195 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 58 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round. One minor finding left open as a question.
+- 13 and 12: Sonnet, 110,741 tokens, 168 s. No restarts, stalls, or takeovers. First check run passed. First review on Opus, about 47 s: 0 blocking, 1 major, 4 minor, 0 nits. The major finding was fixed on Sonnet. Second review on Opus 5.6, 51 s: 0 blocking, 0 major, 2 minor, fixed as suggested. 3 fix rounds, no escalation.
