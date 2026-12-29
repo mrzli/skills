@@ -22,6 +22,7 @@ CLAUDE_TEXT = {'type': 'assistant', 'message': {'content': [
 CLAUDE_API_ERROR = {'type': 'assistant', 'error': 'authentication_failed', 'message': {'content': [
     {'type': 'text', 'text': 'Not logged in'},
 ]}}
+CLAUDE_RESULT = {'type': 'result', 'subtype': 'success', 'is_error': False}
 CODEX_ITEM = {'type': 'item.completed', 'item': {
     'type': 'command_execution', 'command': 'cat /x/some-skill/SKILL.md'}}
 
@@ -60,7 +61,7 @@ class RoutingTestTests(unittest.TestCase):
         return [row for row in rows if row and row[0].isdigit()]
 
     def test_claude_verdicts(self):
-        self.fake('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE, CLAUDE_INJECTED])
+        self.fake('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE, CLAUDE_INJECTED, CLAUDE_RESULT])
         rows = self.run_script('claude', 'alpha', 'beta', 'none', '!gamma', 'delta', 'beta,alpha')
         self.assertEqual([(r[1], r[2], r[3]) for r in rows], [
             ('alpha', 'alpha,gamma', 'pass'),
@@ -74,7 +75,7 @@ class RoutingTestTests(unittest.TestCase):
     def test_claude_skill_file_read(self):
         self.fake('claude', [CLAUDE_INIT, {'type': 'assistant', 'message': {'content': [
             {'type': 'tool_use', 'name': 'Read', 'input': {'file_path': '/x/alpha/SKILL.md'}},
-        ]}}])
+        ]}}, CLAUDE_RESULT])
         rows = self.run_script('claude', 'alpha')
         self.assertEqual([(r[2], r[3]) for r in rows], [('alpha', 'pass')])
 
@@ -85,7 +86,7 @@ class RoutingTestTests(unittest.TestCase):
         self.assertEqual([(r[2], r[3]) for r in rows], [('some-skill', 'pass')])
 
     def test_claude_loading_nothing(self):
-        self.fake('claude', [CLAUDE_INIT, CLAUDE_TEXT])
+        self.fake('claude', [CLAUDE_INIT, CLAUDE_TEXT, CLAUDE_RESULT])
         rows = self.run_script('claude', 'none', 'alpha')
         self.assertEqual([(r[2], r[3]) for r in rows], [('-', 'pass'), ('-', 'missed')])
 
@@ -114,6 +115,9 @@ class RoutingTestTests(unittest.TestCase):
             result = {'type': 'result', 'subtype': subtype, 'is_error': True}
             self.assert_errors('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE, result])
 
+    def test_claude_run_without_a_result_is_an_error(self):
+        self.assert_errors('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE])
+
     def test_codex_run_that_failed_partway_is_an_error(self):
         self.assert_errors('codex', [CODEX_ITEM, {'type': 'turn.failed'}])
 
@@ -125,8 +129,7 @@ class RoutingTestTests(unittest.TestCase):
 
     def test_finished_run_is_judged(self):
         for agent, records, skill in (
-            ('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE,
-                        {'type': 'result', 'subtype': 'success', 'is_error': False}], 'alpha'),
+            ('claude', [CLAUDE_INIT, CLAUDE_TOOL_USE, CLAUDE_RESULT], 'alpha'),
             ('codex', [CODEX_ITEM, {'type': 'turn.completed'}], 'some-skill'),
         ):
             self.fake(agent, records)

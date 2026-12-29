@@ -14,7 +14,7 @@
 #   arrive as items of type "error" is not documented either.
 # A run that failed is recognized by documented output: Claude's result record
 # with is_error, whose subtype error_max_budget_usd marks a stop at the budget,
-# and Codex's turn.failed event.
+# or a Claude run with no result record, and Codex's turn.failed event.
 set -euo pipefail
 
 usage() { # [STATUS]: prints the usage to standard output for status 0, else to standard error
@@ -40,8 +40,9 @@ Prints each case with the skills the agent invoked or read and a verdict:
   extra    a skill loaded when "none" was expected, or a "!" skill loaded
   absent   no expected skill was available to the agent (Claude only)
   error    no usable run: the project folder is missing, the run produced no
-           agent output (such as when it could not reach the model), or it
-           failed partway (such as on a rate limit)
+           agent output (such as when it could not reach the model), it failed
+           partway (such as on a rate limit), or a Claude run ended without a
+           result (such as after a crash)
 A Claude run stopped by --budget has not failed and is judged as usual.
 Runs use the skills installed for the agent, not the copies in this repository.
 Claude runs stop if ANTHROPIC_API_KEY is set, since it would bill the API
@@ -124,11 +125,12 @@ has_agent_output() {
 # is part of the test's design, so it is not a failure.
 run_failed() {
   jq -e -R -n --arg agent "$agent" '
-    any(inputs | fromjson? | objects;
-      if $agent == "claude" then
-        .type == "result" and .is_error == true and .subtype != "error_max_budget_usd"
-      else .type == "turn.failed"
-      end)' "$1" >/dev/null
+    [inputs | fromjson? | objects] |
+    if $agent == "claude" then
+      map(select(.type == "result"))
+      | length == 0 or any(.is_error == true and .subtype != "error_max_budget_usd")
+    else any(.type == "turn.failed")
+    end' "$1" >/dev/null
 }
 
 # Skills the session offered the agent, from Claude's init event. Empty for Codex.
