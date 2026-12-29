@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, 8, 9, 9a, 11, and 13 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 4, 5, 7, 8, 9, 9a, 11, 12, and 13 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -52,13 +52,26 @@ Decision, approved 2026-12-29: `routing-test.sh` also gives `error` to a run tha
 
 ## 13. Let quick mode win over collect
 
-Status: agreed. Depends on: 8 (same file). Starts with the next approved items that touch `collect`.
+Status: in progress. Depends on: 8 (same file). Started 2026-12-29 09:52.
 
 Decision, approved 2026-12-29: while quick mode is on, `collect` has the items marked `now` made as the `quick` skill says, by the main session in the foreground, instead of through `queue-work`.
 
+## 12. Say what quick mode does with work already running
+
+Status: in progress. Depends on: none. Started with 13.
+
+Decision, approved 2026-12-29, for `queue-work` items that were started before the user typed `/quick` and have not been integrated:
+
+- Items already started keep running to the end, including their reviews. No further queued items start while the mode is on.
+- Their results wait on their own branches and are integrated after the mode ends. Say so in one line when the mode starts, only if such work is running.
+- The user can ask for one of them sooner. Then integrate it right away, and note its commits in the list of shortcuts as not part of the quick changes, so "keep some" and "discard" at the end leave them in place.
+- This never delays a change the user asks for in quick mode. Each of those is visible as soon as it is made, as the skill already says. State this clearly, because the user stressed it.
+
+Nothing applies when no such work is running. Keep "Start", "While on", "Finish a batch in the background", and "End" of `quick` consistent with this, and `queue-work` where it describes quick mode.
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`.
 
 ## Measurements
 
