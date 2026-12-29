@@ -22,6 +22,8 @@ Name a saved document `handoff-<target>-from-<source>-<topic>.md`, such as `hand
 
 Write a handoff document that summarizes the work in scope, so a fresh agent can continue it. Start it with a title line that names the target repository, such as `# Handoff: one ordering rule for responses (for archon)`.
 
+Right after the title line, add a line with the date and time of writing, read from the clock, the commit the handoff describes when it describes a repository's state, and a reminder to check what is already done, such as "Written 2026-12-29 10:05, at commit c33c025. Check what's already done before you start."
+
 Include a "suggested skills" section naming the skills that may fit the next agent's work. Open it with a line telling the next agent that these are suggestions and that it chooses its skills by its own situation, such as "These are suggestions. Choose the skills that fit your own situation." You cannot know the next agent's situation, such as whether the user will be in an ongoing discussion there.
 
 Refer to items as the user's rules for IDs say for files that outlive the session. Without such rules, name each item by its record and number, such as "backlog 12", and describe any other item in words, rather than by an ID from this conversation.
