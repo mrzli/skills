@@ -65,7 +65,7 @@ Decision, approved 2026-12-29, for `queue-work` items that were started before t
 - Items already started keep running to the end, including their reviews. No further queued items start while the mode is on.
 - Their results wait on their own branches and are integrated after the mode ends. Say so in one line when the mode starts, only if such work is running.
 - The user can ask for one of them sooner. Then integrate it right away, and note its commits in the list of shortcuts as not part of the quick changes, so "keep some" and "discard" at the end leave them in place.
-- This never delays a change the user asks for in quick mode. Each of those is visible as soon as it is made, as the skill already says. State this clearly, because the user stressed it.
+- This does not affect changes the user asks for in quick mode, which stay visible at once, as the skill already says. Do not add a sentence about it, since the user said it goes without saying.
 
 Nothing applies when no such work is running. Keep "Start", "While on", "Finish a batch in the background", and "End" of `quick` consistent with this, and `queue-work` where it describes quick mode.
 
