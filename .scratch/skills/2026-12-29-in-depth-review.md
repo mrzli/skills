@@ -9,8 +9,8 @@ An in-depth `maintain-skills` review: a text review of the skills, the README, a
 - Raised by the fixes and still open: the `collect` sentence on items found only in history, now that the search covers all branches (7). A fork that revives an item it dropped, which `collect` may skip (8). Relying on Codex's undocumented `error` item type in `routing-test.sh`, and giving `error` to a Claude run with no `result` record (9).
 - 12 and 13: approved by the user on 2026-12-29, as recommended, and applied. For 12, the user can also ask for running work to be brought in sooner, and changes asked for in quick mode stay visible at once.
 - 2, and 3 as a trial: approved by the user on 2026-12-29 and applied.
-- 10: approved by the user on 2026-12-29.
-- 14: the user said on 2026-12-29 that their approval counts whichever session they gave it in. The exception is merging and pushing, which the session doing them asks about once in its own window.
+- 10: approved by the user on 2026-12-29 and applied.
+- 14, applied: the user said on 2026-12-29 that their approval counts whichever session they gave it in. The exception is merging and pushing, which the session doing them asks about once in its own window.
 - The rest are still open.
 
 ## Sources

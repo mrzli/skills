@@ -85,13 +85,13 @@ Add a row to "Open trials" in `collection-state.md`, since 12-29, idea from Supe
 
 ## 10. Follow the current rule on skipping reviews
 
-Status: in progress. Depends on: none. Started 2026-12-29 10:08.
+Status: integrated. Depends on: none. Started 2026-12-29 10:08, integrated 2026-12-29 10:11, 3 min since 2026-12-29 10:08. Commit `7f3a661`.
 
 Decision, approved 2026-12-29: `queue-work` skips the review only when an item's commits only add, update, or remove work-in-progress records, such as a backlog note or a record in `.scratch/`, under the conditions in the user's rules for Git and checks. Without such rules, review them like other commits.
 
 ## 14. The user's approval counts in whichever session they gave it
 
-Status: in progress. Depends on: 10 (same file). Started with 10.
+Status: integrated. Depends on: 10 (same file). Started and integrated with 10. Commits `f70ea4a`, `3c6eeb3`.
 
 Decision, approved 2026-12-29, for an effort run with `coordinate`:
 
@@ -114,3 +114,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 8, 11, and 9a: Sonnet, 147,368 tokens, 195 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 58 s: 0 blocking, 0 major, 3 minor, 2 nits, 1 fix round. One minor finding left open as a question.
 - 13 and 12: Sonnet, 110,741 tokens, 168 s. No restarts, stalls, or takeovers. First check run passed. First review on Opus, about 47 s: 0 blocking, 1 major, 4 minor, 0 nits. The major finding was fixed on Sonnet. Second review on Opus 5.6, 51 s: 0 blocking, 0 major, 2 minor, fixed as suggested. 3 fix rounds, no escalation.
 - 2 and 3: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 23 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
+- 10 and 14: Sonnet, 111,647 tokens, 188 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 42 s: 0 blocking, 0 major, 2 minor, 2 nits. Review of the fixes, under 15 s: no findings. 1 fix round, one nit left open.
