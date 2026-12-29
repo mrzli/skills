@@ -45,6 +45,7 @@ Add an item only when the user has agreed to it, as the user's rules for approva
 - A request, or a handoff the user passes in to be done, is agreement to the changes it asks for, not to its open questions, options, or deferred changes.
 - A request to fix a bug, refactor, or improve performance is agreement to the repair, execution, or attempts that `fix-bug`, `refactor`, or `optimize` hands over, not to the questions its diagnosis, plan, or target raised.
 - An item marked `now` in a note taken in with `collect` is agreed, because the user approved it in the fork.
+- Work a hub sends is agreed as far as the hub says the user approved it, as the `coordinate` skill says.
 
 When later discussion changes an item that is not yet implemented, update its decision. When it changes an item already in progress or integrated, add a new item.
 
@@ -56,7 +57,7 @@ Start a batch only in these cases:
 - The user hands over work to be done, such as a single change or a handoff passed in to be done.
 - `fix-bug`, `refactor`, or `optimize` hands over its repair, execution, or attempts.
 - `collect` brings in agreed items marked `now`.
-- A hub sends this session work to do, which counts as agreed, as the `coordinate` skill says.
+- A hub sends this session agreed work.
 
 When the user asks to implement or queue agreed items, or hands over work to be done, queue each change the request or handoff asks for and start the batch. Start ready items from the batch in queue order, up to N at once, and start more as items are integrated and their dependents become ready. Record each item's start time in the queue when it starts, read with [queue-time.sh](scripts/queue-time.sh).
 

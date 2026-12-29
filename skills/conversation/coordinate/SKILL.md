@@ -18,7 +18,7 @@ A session follows this skill as the hub when the user asks it to coordinate the 
 ## Rules for both roles
 
 - Exchange messages instead of handoffs. A participant reports a change another repository needs to the hub, not as a handoff, even where another skill calls for one. Only the hub writes handoffs, as "Hub" says.
-- All messages go through the hub. Participants never message each other, so the hub knows everything that happens in the effort. This holds even when the effort has a single participant, where the rule can look moot.
+- All messages go through the hub. Participants never message each other, so the hub knows everything that happens in the effort. This holds even when the effort has a single participant.
 - What the user approved in one session counts in the others: a participant does not ask again about what the hub says the user approved. The hub never presents its own suggestion as approved. Merging into the main branch and pushing are the exception: the session doing them asks the user in its own window, once for the whole effort. Destructive steps keep the confirmation the user's rules ask for. Without such rules, confirm each one.
 - Read whole records, such as a backlog or a log in `.scratch/`, not only their beginning or end. Some keep the newest entries first, so `tail` can give a wrong picture.
 
@@ -26,7 +26,7 @@ A session follows this skill as the hub when the user asks it to coordinate the 
 
 The hub changes no repository except its own, the one it runs in:
 
-- In any other repository it runs no commits, merges, fast-forwards, pushes, or other writing Git commands, even mechanical ones. A participant would otherwise work from a stale picture of its repository, such as expecting to push what was already pushed, and telling it afterward costs as much as asking it to do the step.
+- In any other repository it runs no commits, merges, fast-forwards, pushes, or other writing Git commands. A participant would otherwise work from a stale picture of its repository, such as expecting to push what was already pushed, and telling it afterward costs as much as asking it to do the step.
 - A repository without a live session gets a handoff, not a change from the hub.
 - In its own repository, the hub does the effort's work under that repository's rules, as a participant would.
 - Reading is unrestricted. Read any repository directly, such as its Git history and its `.scratch/` records, rather than asking a participant for what the hub can read.
@@ -38,7 +38,7 @@ Run the effort in these steps:
    - says the hub coordinates an effort and names the hub's session, so the participant can reply,
    - tells the participant to load the `coordinate` skill, so both sides follow the same rules,
    - states the effort's goal, the participant's work, and what the user approved,
-   - lists what the hub may ask for until the effort ends and the participant must ask the user about: merges into the main branch, pushes, and other actions not yet approved. Leave out what the participant may already do on its own, such as editing and committing on a branch.
+   - lists what the hub may ask for until the effort ends and the participant must ask the user about: merges into the main branch, pushes, and other actions not yet approved, except destructive steps, which are confirmed as they come up. Leave out what the participant may already do on its own, such as editing and committing on a branch.
 3. Send work, information, and questions as the effort moves, and keep track of each participant's state. Pass a result or need that one participant reports to the participant it concerns, or, when it concerns the hub's own repository, handle it there.
 4. Tell the user which windows wait on them, such as a participant that asks the user about its permissions list or needs a decision.
 
