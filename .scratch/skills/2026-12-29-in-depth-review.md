@@ -14,7 +14,7 @@ An in-depth `maintain-skills` review: a text review of the skills, the README, a
 - 6, 16, and 18: approved by the user on 2026-12-29 and applied. For 6, only the word "migration" is dropped and nothing is added.
 - 15, 17, and 19: approved by the user on 2026-12-29 and applied.
 - Raised while discussing 6: a check in `writing-skills` that a rule is useful beyond one project. Approved by the user on 2026-12-29 and applied.
-- The rest are still open.
+- 20, 21, and 22: approved by the user on 2026-12-29 and applied.
 
 ## Sources
 

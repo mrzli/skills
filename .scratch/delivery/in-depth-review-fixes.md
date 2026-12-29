@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 19, 6a, and 9a on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 22, 6a, and 9a on 2026-12-29. Items 20 to 22 only change records, so the main session made them directly.
 
 ## 1. Add Superpowers to the source list
 
