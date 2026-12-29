@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 14, 9a, 16, and 18 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 19 and 9a on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -105,25 +105,49 @@ Keep it short and prefer replacing text over adding it. The user does not want p
 
 ## 6. Drop "migration" from implement
 
-Status: in progress. Depends on: none. Started 2026-12-29 10:17.
+Status: integrated. Depends on: none. Started 2026-12-29 10:17, integrated 2026-12-29 10:24, 7 min since 2026-12-29 10:17. Commit `bd90f67`.
 
 Decision, approved 2026-12-29: in `implement`, "Include documentation, configuration, and migration changes needed to make the requested behavior usable" becomes "Include documentation and configuration changes needed to make the requested behavior usable". Add nothing.
 
 ## 16. Count main sessions and background agents separately
 
-Status: in progress. Depends on: none. Started with 6.
+Status: integrated. Depends on: none. Started and integrated with 6. Commits `19a572c`, `eeea50f`.
 
 Decision, approved 2026-12-29: `skill-usage.sh` reports the user's main sessions and background agents (subagents) in separate columns, instead of counting each subagent's log as a session. Update its header comment and usage text, the `maintain-skills` sentence that describes it, and the method note in `collection-state.md`. Cover it with tests. Tell the two apart by where Claude Code keeps the logs or by their fields, and name what is undocumented in the header, as the script already does for the log layout. Codex logs keep their current treatment unless they show the same split.
 
 ## 18. Correct the old project name in the routing cases
 
-Status: in progress. Depends on: none. Started with 6.
+Status: integrated. Depends on: none. Started and integrated with 6. Commits `374d472`.
 
 Decision, approved 2026-12-29: in `routing-cases.tsv`, `project-tooling` becomes `project-template` in the three cases that name it. Change nothing else in them.
 
+## 15. Name Yield for waiting on an agent
+
+Status: in progress. Depends on: 16 (same record). Started 2026-12-29 10:24.
+
+Decision, approved 2026-12-29: in `worktree-agent.md`, a helper waits for an agent it started, such as its reviewer, with a tool that pauses until background work reports, such as Claude Code's `Yield`. Ending the turn without a report stays as the fallback for tools without one. Update the matching trial row in `collection-state.md`, whose counts measure the older way. Its evidence: `Yield` first appears in helper transcripts on 12-21, and 53 of 55 helpers used it on 12-22.
+
+## 16a. Make skill-usage's "read" exclude sessions that also invoked the skill
+
+Status: in progress. Depends on: 16. Started with 15.
+
+Decision, a bug fix that brings the script in line with its own usage text, which says "without invoking it": a session or background agent that both invoked and read a skill counts only as invoked, in both pairs of columns. Test first.
+
+## 17. Name the writing skills in AGENTS.md
+
+Status: in progress. Depends on: none. Started with 15.
+
+Decision, approved 2026-12-29: in this repository's `AGENTS.md`, the steps for a skill change start with "Write the change with the `writing-skills` and `writing-text` skills", linked like the others. Reword the lead-in, which now says "After every skill change", so it fits a step that comes first.
+
+## 19. Ignore the folder the script tests create
+
+Status: in progress. Depends on: none. Started with 15.
+
+Decision, approved 2026-12-29: add `__pycache__/` to this repository's `.gitignore`.
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout. Items 15, 16a, 17, and 19 go to one Sonnet agent, since 15 needs careful wording.
 
 ## Measurements
 
@@ -133,3 +157,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 13 and 12: Sonnet, 110,741 tokens, 168 s. No restarts, stalls, or takeovers. First check run passed. First review on Opus, about 47 s: 0 blocking, 1 major, 4 minor, 0 nits. The major finding was fixed on Sonnet. Second review on Opus 5.6, 51 s: 0 blocking, 0 major, 2 minor, fixed as suggested. 3 fix rounds, no escalation.
 - 2 and 3: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 23 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
 - 10 and 14: Sonnet, 111,647 tokens, 188 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 42 s: 0 blocking, 0 major, 2 minor, 2 nits. Review of the fixes, under 15 s: no findings. 1 fix round, one nit left open.
+- 6, 18, and 16: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 83 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
