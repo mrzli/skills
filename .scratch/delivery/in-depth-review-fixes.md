@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 22, 6a, and 9a on 2026-12-29. Items 20 to 22 only change records, so the main session made them directly.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1 to 22, 6a, 7a, 8a, and 9a to 9c on 2026-12-29. Items 20 to 22 only change records, so the main session made them directly.
 
 ## 1. Add Superpowers to the source list
 
@@ -151,9 +151,33 @@ Status: integrated. Depends on: none. Started 2026-12-29 10:38, integrated 2026-
 
 Decision, approved 2026-12-29: in `writing-skills`, add this bullet to the list under "Check where each rule belongs": "When a rule would help only one project, make it more general, or propose it for that project instead. A skill for one kind of work, such as backend, is fine, and examples can be specific."
 
+## 7a. Correct the sentence on items found only in history
+
+Status: in progress. Depends on: none. Started 2026-12-29 10:51.
+
+Decision, approved 2026-12-29: `collect` says "An item found only in history was integrated or dropped". Since the search covers all branches, the item may also still be open on another branch. Correct the sentence, and any rule after it that relies on the old meaning. An item with the same decision that is open on another branch is still skipped, because it is handled there.
+
+## 8a. Ask about an item a fork dropped and then brought back
+
+Status: in progress. Depends on: 7a (same text). Started with 7a.
+
+Decision, approved 2026-12-29: when a fork dropped an item and its later note holds the item again with the same decision, `collect` asks in one line instead of skipping it silently. Ask only when the fork itself dropped the item and then brought it back. An item dropped another way, such as by the user in the main session, is still skipped when the fork's note merely repeats it, so the user is not asked again at every yield. If the skill's records cannot tell these two apart, report it instead of adding a new record.
+
+## 9b. Keep relying on Codex's undocumented error items
+
+Status: in progress. Depends on: none. Started with 7a.
+
+Decision, approved 2026-12-29: `routing-test.sh` may rely on Codex reporting warnings as items of type `error`, which Codex does not document. The script's header already names it. Make sure a test covers it, and change nothing else.
+
+## 9c. Show error for a Claude run that ends without a result
+
+Status: in progress. Depends on: 9b (same script). Started with 7a.
+
+Decision, approved 2026-12-29: in `routing-test.sh`, a Claude run whose output has no `result` record, such as after a crash, gets the verdict `error`. A stop at the budget is still judged as usual. Test first, and update the header and the usage text where they describe failed runs.
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout. Items 15, 16a, 17, and 19 go to one Sonnet agent, since 15 needs careful wording. Item 6a goes to a fork, since it is one line.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills. Items 6, 18, and 16 go to one Sonnet agent, since 16 needs judgment on the log layout. Items 15, 16a, 17, and 19 go to one Sonnet agent, since 15 needs careful wording. Item 6a goes to a fork, since it is one line. Items 7a, 8a, 9b, and 9c go to one Sonnet agent, since 8a needs judgment on what the records can tell.
 
 ## Measurements
 
