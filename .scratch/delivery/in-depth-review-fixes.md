@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 3, 4, 5, 7, 8, 9, 9a, 11, 12, and 13 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 3, 4, 5, 7, 8, 9, 9a, 10, 11, 12, and 13 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -82,6 +82,12 @@ Status: integrated. Depends on: none. Started and integrated with 2. Commits `79
 Decision, approved 2026-12-29 as a trial: a short paragraph in `writing-skills`. It applies only when rewording a rule that agents were seen not to follow. Before relying on the new wording, give the same small task to about five fresh agents for each of three versions: the old wording, the new wording, and no rule. Run them side by side, in a place where they cannot change a real project. Count how many do what the rule wants. If the new wording does better, use it. If both wordings do equally badly, look for something else, such as an automatic check. If agents do fine without the rule, propose deleting it. Say that the result is a hint, not proof. Do not name the source of the idea in the skill.
 
 Add a row to "Open trials" in `collection-state.md`, since 12-29, idea from Superpowers `writing-skills` at `522986d`. Keep if the test changes the chosen wording and later transcripts show the rule followed. Drop it if the versions do not differ in two uses.
+
+## 10. Follow the current rule on skipping reviews
+
+Status: agreed. Depends on: none. Starts with item 14, which touches the same file.
+
+Decision, approved 2026-12-29: `queue-work` skips the review only when an item's commits only add, update, or remove work-in-progress records, such as a backlog note or a record in `.scratch/`, under the conditions in the user's rules for Git and checks. Without such rules, review them like other commits.
 
 ## Models
 
