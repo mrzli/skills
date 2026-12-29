@@ -10,7 +10,7 @@ An in-depth `maintain-skills` review: a text review of the skills, the README, a
 - 12 and 13: approved by the user on 2026-12-29, as recommended, and applied. For 12, the user can also ask for running work to be brought in sooner, and changes asked for in quick mode stay visible at once.
 - 2, and 3 as a trial: approved by the user on 2026-12-29 and applied.
 - 10: approved by the user on 2026-12-29.
-- 14: the user said on 2026-12-29 that their approval counts whichever session they gave it in. Starting sent work without asking is approved. Whether this also covers merging and pushing is still open.
+- 14: the user said on 2026-12-29 that their approval counts whichever session they gave it in. The exception is merging and pushing, which the session doing them asks about once in its own window.
 - The rest are still open.
 
 ## Sources

@@ -1,6 +1,6 @@
 # Queue: fixes from the 2026-12-29 in-depth review
 
-Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 3, 4, 5, 7, 8, 9, 9a, 10, 11, 12, and 13 on 2026-12-29. The other items are not approved.
+Branch `maintain-skills-in-depth`. Item numbers are those of the [review record](../skills/2026-12-29-in-depth-review.md). The user approved 1, 2, 3, 4, 5, 7, 8, 9, 9a, 10, 11, 12, 13, and 14 on 2026-12-29. The other items are not approved.
 
 ## 1. Add Superpowers to the source list
 
@@ -85,13 +85,27 @@ Add a row to "Open trials" in `collection-state.md`, since 12-29, idea from Supe
 
 ## 10. Follow the current rule on skipping reviews
 
-Status: agreed. Depends on: none. Starts with item 14, which touches the same file.
+Status: in progress. Depends on: none. Started 2026-12-29 10:08.
 
 Decision, approved 2026-12-29: `queue-work` skips the review only when an item's commits only add, update, or remove work-in-progress records, such as a backlog note or a record in `.scratch/`, under the conditions in the user's rules for Git and checks. Without such rules, review them like other commits.
 
+## 14. The user's approval counts in whichever session they gave it
+
+Status: in progress. Depends on: 10 (same file). Started with 10.
+
+Decision, approved 2026-12-29, for an effort run with `coordinate`:
+
+- What the user approved in one session counts in the others. When the hub sends a participant work or a decision and says the user approved it, the participant acts on it without asking again. This covers only what the user approved.
+- The exception is merging into the main branch and pushing. The session that does them asks the user once in its own window, and one yes covers the whole effort, as "Permissions" already describes.
+- Steps that the user's rules ask to confirm because they destroy something keep their confirmation.
+- `coordinate`: change the rule "Approvals stay in each participant's window", the starting message's list, and "Permissions" to match. The hub says what the user approved, and never presents its own suggestion as approved.
+- `queue-work`: work a hub sends this way counts as agreed and may start a batch, by a short reference to `coordinate`.
+
+Keep it short and prefer replacing text over adding it. The user does not want points added only because they were discussed. Update the open trial row for `coordinate` in `collection-state.md` where its signals contradict this, such as "a participant treats a hub message as approval for an action outside the user's answer".
+
 ## Models
 
-Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording.
+Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across several files, and 9 needs judgment on what counts as no output. Items 7, 9, and 1 go to one agent in that order. Reviews run on Opus. Items 8, 11, and 9a go to one Sonnet agent in that order, since 8 and 11 share files and 9a needs judgment. Items 13 and 12 go to one Sonnet agent, since 12 must fit several sections of `quick`. Items 2 and 3 go to one Sonnet agent, since 3 needs careful wording. Items 10 and 14 go to one Sonnet agent, since 14 spans two skills.
 
 ## Measurements
 
