@@ -13,7 +13,7 @@ An in-depth `maintain-skills` review: a text review of the skills, the README, a
 - 14, applied: the user said on 2026-12-29 that their approval counts whichever session they gave it in. The exception is merging and pushing, which the session doing them asks about once in its own window.
 - 6, 16, and 18: approved by the user on 2026-12-29 and applied. For 6, only the word "migration" is dropped and nothing is added.
 - 15, 17, and 19: approved by the user on 2026-12-29 and applied.
-- Raised while discussing 6: a check in `writing-skills` that a rule is useful beyond one project. Approved by the user on 2026-12-29.
+- Raised while discussing 6: a check in `writing-skills` that a rule is useful beyond one project. Approved by the user on 2026-12-29 and applied.
 - The rest are still open.
 
 ## Sources

@@ -147,7 +147,7 @@ Decision, approved 2026-12-29: add `__pycache__/` to this repository's `.gitigno
 
 ## 6a. Check that a rule is useful beyond one project
 
-Status: in progress. Depends on: none. Started 2026-12-29 10:38.
+Status: integrated. Depends on: none. Started 2026-12-29 10:38, integrated 2026-12-29 10:38, 0 min since 2026-12-29 10:38. Commits `6ebdfdd`, `568f609`.
 
 Decision, approved 2026-12-29: in `writing-skills`, add this bullet to the list under "Check where each rule belongs": "When a rule would help only one project, make it more general, or propose it for that project instead. A skill for one kind of work, such as backend, is fine, and examples can be specific."
 
@@ -165,3 +165,4 @@ Both agents run on the middle tier (Sonnet): 4 and 5 need judgment across severa
 - 10 and 14: Sonnet, 111,647 tokens, 188 s. No restarts, stalls, or takeovers. First check run passed. Review on Opus 5.6, about 42 s: 0 blocking, 0 major, 2 minor, 2 nits. Review of the fixes, under 15 s: no findings. 1 fix round, one nit left open.
 - 6, 18, and 16: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 83 s: 0 blocking, 0 major, 0 minor, 1 nit, 1 fix round.
 - 15, 16a, 17, and 19: Sonnet. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 22 s: no findings.
+- 6a: fork on Opus 5.6. No restarts, stalls, or takeovers. First check run passed. Review on Opus, about 8 s: 0 blocking, 0 major, 0 minor, 1 nit, fixed as suggested by the main session.
