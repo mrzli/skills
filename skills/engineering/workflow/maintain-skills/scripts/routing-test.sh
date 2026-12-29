@@ -121,7 +121,8 @@ has_agent_output() {
       end)' "$1" >/dev/null
 }
 
-# Succeeds when the log reports that the run failed. Claude's stop at the budget
+# Succeeds when the log reports that the run failed, or, for Claude, holds no
+# result record. Claude's stop at the budget
 # is part of the test's design, so it is not a failure.
 run_failed() {
   jq -e -R -n --arg agent "$agent" '
