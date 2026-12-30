@@ -16,6 +16,13 @@ First read the project's backlog and earlier decisions. Leave out what is alread
 Look briefly at each area, for what is missing as well as what is wrong:
 
 - The product itself, including missing or weak features.
+- The user interface, if the project has one:
+  - Consistency: the same color, word, and control always mean the same thing.
+  - Accessibility: keyboard use, contrast, and screen readers.
+  - States: empty, loading, error, and very long or very many entries.
+  - Feedback and safety: the user sees that an action worked, and can undo it or is asked first.
+  - Window sizes: narrow, low, and very large.
+  - First use: a newcomer understands what to do.
 - The code and its structure.
 - Tests.
 - Performance.
@@ -26,4 +33,4 @@ Look briefly at each area, for what is missing as well as what is wrong:
 
 ## Report
 
-Rank the points by how much they matter to the project. For each, give the evidence and the skill that would follow it up, such as `review-architecture` for structure or `optimize` for speed. Then say which areas look fine and which you did not examine.
+Rank the points by how much they matter to the project. For each, give the evidence and the skill that would follow it up, such as `review-architecture` for structure or `optimize` for speed. When no skill fits a point, say so. Then say which areas look fine and which you did not examine.
