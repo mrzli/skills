@@ -17,7 +17,7 @@ Look briefly at each area, for what is missing as well as what is wrong:
 
 - The product itself, including missing or weak features.
 - The user interface, if the project has one:
-  - Consistency: the same color, word, and control always mean the same thing.
+  - Consistency: the same color, word, and control always mean the same thing, and the same thing always looks and is named the same.
   - Accessibility: keyboard use, contrast, and screen readers.
   - States: empty, loading, error, and very long or very many entries.
   - Feedback and safety: the user sees that an action worked, and can undo it or is asked first.
