@@ -13,10 +13,12 @@ From a handoff by nereus, passed in by the user on 2026-12-30. In nereus, one pa
     - Window sizes: narrow, low, and very large.
     - First use: a newcomer understands what to do.
   - "Report": when no skill fits a point, say so instead of naming one, since no skill reviews a user interface.
-- `README.md`, the `guide` skill, and the skill's description speak of the whole project and list no areas, so they still fit and stay unchanged. Routing does not change, so no routing cases.
+- The `guide` skill and the skill's description speak of the whole project and list no areas, so they still fit and stay unchanged. The `README.md` row says that a skill is named for each point, so it gets "if one fits", from the review. Routing does not change, so no routing cases.
 - Also part of the change: the steps for skill changes in `AGENTS.md`. The main agent has the `tidy-docs` step run by a separate agent after the change.
 - Implementer: a background fork, since this is a few lines in one file with no open design question.
 - Footprint: that `SKILL.md`, and whatever the `tidy-docs` run finds.
 - Depends on: nothing.
-- Status: in progress.
-- Times: started 2026-12-30 15:30.
+- Status: integrated.
+- Commits: dc7ab86, 742139c (review nit).
+- Times: started 2026-12-30 15:30, integrated 2026-12-30 15:31. Fork run 16 s, review 18 s.
+- Measurements: implementer a fork on Opus 5.6, 81k tokens, no restarts, required checks passed on the first run. Review by a fresh Opus 5.6 agent (54k tokens): 0 blocking, 0 major, 0 minor, 2 nits. One was applied exactly as suggested. The other changes agreed wording, so it is open with the user: whether "Consistency" also says that the same thing always looks and is named the same. The `tidy-docs` run by a Sonnet 5.6 agent made no edits.
