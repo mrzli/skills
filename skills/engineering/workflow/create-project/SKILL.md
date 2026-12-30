@@ -53,7 +53,12 @@ A layer is a folder of the template under `layers/` that gives a project part of
 
 Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, `.project-template.json` at its root, records the template layers the project uses: exactly these layers.
 
-When the `--layers` list lacks a required layer, `create` refuses the list and names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
+Layers that start the same file are alternatives, and a project takes only one of them. For example, `apps/browser-plain` and `apps/browser-react` both start the app in `apps/web/`, on top of `apps/browser`, which starts no page itself. Pick the one that fits the project's framework, and ask the user when the framework is not settled.
+
+`create` refuses a list that breaks these rules:
+
+- When the list lacks a required layer, `create` names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
+- When two layers in the list start the same file, `create` names the two. Remove the one that does not fit, chosen as for alternatives above.
 
 When the project needs something no layer gives, such as a language the template lacks, tell the user in the summary that "Confirm the plan" describes. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
 
@@ -93,7 +98,7 @@ When `create` fails, report its output to the user. Its output says where it fai
 
 - A failure in its checks, before `create` writes anything, changes nothing. Such failures include an existing path, a missing owner folder, an invalid name, a layer that does not exist, uncommitted or ignored files under the template's `layers/`, or, with the GitHub repository, a missing `gh` login or an existing repository of that name. Fix the cause and run `create` again, with these exceptions:
   - When the fix is the user's call, such as a taken name, an existing GitHub repository, or uncommitted work in the template, ask the user. Do not commit, stash, or discard that work yourself.
-  - When `create` refuses the list because a required layer is missing, handle it as "Pick the layers" describes, ask the user to confirm the changed plan, and run it again.
+  - When `create` refuses the list because a required layer is missing or two layers start the same file, handle it as "Pick the layers" describes, ask the user to confirm the changed plan, and run it again.
 - While it makes the local project, `create` removes the unfinished folder. Fix the cause and run `create` again. When the cause is the name or the description, first ask the user for one that fits, and to confirm the changed plan as "Confirm the plan" describes.
 - While it creates the GitHub repository, the local project stays. Go on with filling and committing. Before any push, run the step `create` names, once any cause it reports is fixed. When the repository was not created, that is the template's `bin/dev repo create <path> --visibility <private|public> --description <text>`. When only setting `origin` failed, it prints the command that sets it.
 
@@ -119,7 +124,10 @@ Some files belong to the template. Do not edit them:
 - The marker file, `.project-template.json`, which only `create`, `add`, and `sync` write.
 - The files a layer owns whole, listed under `owned` in its `sync.json`.
 
-Some files are merged: the template owns part of each, and its `sync` command keeps that part up to date. In a JSON file, it owns some fields and entries. In a text file, it owns a block between marker comments, such as `# project-template begin` and `# project-template end`. Each picked layer's `sync.json` lists its merged files under `merged`. Do not edit the owned fields or inside those blocks. Put the project's own text outside them.
+Some files are merged: the template owns part of each, and its `sync` command keeps that part up to date. Each picked layer's `sync.json` lists its merged files under `merged`. Put the project's own content outside the template's parts, and do not edit those parts:
+
+- In a JSON file, the template owns some fields and entries. It can also add items to a list, such as `./.oxlintrc.react.base.json` to `extends` in `.oxlintrc.json`. Do not remove such an item, because a sync adds it again when it is missing.
+- In a text file, the template owns a block between marker comments, such as `# project-template begin` and `# project-template end`.
 
 Then do the steps in the "After create" section of the template's README that apply to this project, such as writing the project's specifics in `tools/docs/conventions/project.md`. Its steps to fill the marks, commit, and push are this skill's own, in this section and in "Commit".
 
