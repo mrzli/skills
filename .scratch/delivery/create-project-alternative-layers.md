@@ -12,5 +12,7 @@ From a handoff by `project-template` (its commit de2a280), passed in by the user
 - Implementer: a background fork, since this is a few lines in one file with no open design question.
 - Footprint: that `SKILL.md`, and whatever its `tidy-docs` run finds.
 - Depends on: nothing.
-- Status: in progress.
-- Times: started 2026-12-30 01:54.
+- Status: integrated.
+- Commits: 623e0d1, 2d2e5d2 (review nits), 9fe879a (tidy-docs).
+- Times: started 2026-12-30 01:54. Skill change integrated 2026-12-30 01:55, 1 minute later. Fork run 37 s, review 24 s, tidy-docs run 58 s.
+- Measurements: implementer a fork on Opus 5.6, 105k tokens, no restarts, required checks passed on the first run, but its tidy-docs run was partial, so a Sonnet 5.6 agent reran it over all files (162k tokens). Review by a fresh Opus agent (72k tokens): 0 blocking, 0 major, 0 minor, 2 nits, one fix round, applied exactly as suggested.
