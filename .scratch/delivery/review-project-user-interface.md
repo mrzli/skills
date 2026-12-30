@@ -6,7 +6,7 @@ From a handoff by nereus, passed in by the user on 2026-12-30. In nereus, one pa
 
 - Decision: change `skills/engineering/investigation/review-project/SKILL.md` in two places.
   - "Look at each area": add the user interface, for projects that have one, after the product. Keep it short. It covers:
-    - Consistency: the same color, word, and control always mean the same thing.
+    - Consistency: the same color, word, and control always mean the same thing, and the same thing always looks and is named the same (second half approved by the user on 2026-12-30, after the review).
     - Accessibility: keyboard use, contrast, and screen readers.
     - States: empty, loading, error, and very long or very many entries.
     - Feedback and safety: the user sees that something worked, and can undo it or is asked first.
@@ -19,6 +19,6 @@ From a handoff by nereus, passed in by the user on 2026-12-30. In nereus, one pa
 - Footprint: that `SKILL.md`, and whatever the `tidy-docs` run finds.
 - Depends on: nothing.
 - Status: integrated.
-- Commits: dc7ab86, 742139c (review nit).
+- Commits: dc7ab86, 742139c and a359e13 (review nits).
 - Times: started 2026-12-30 15:30, integrated 2026-12-30 15:31. Fork run 16 s, review 18 s.
-- Measurements: implementer a fork on Opus 5.6, 81k tokens, no restarts, required checks passed on the first run. Review by a fresh Opus 5.6 agent (54k tokens): 0 blocking, 0 major, 0 minor, 2 nits. One was applied exactly as suggested. The other changes agreed wording, so it is open with the user: whether "Consistency" also says that the same thing always looks and is named the same. The `tidy-docs` run by a Sonnet 5.6 agent made no edits.
+- Measurements: implementer a fork on Opus 5.6, 81k tokens, no restarts, required checks passed on the first run. Review by a fresh Opus 5.6 agent (54k tokens): 0 blocking, 0 major, 0 minor, 2 nits, both applied exactly as suggested, the second after the user approved it. The `tidy-docs` run by a Sonnet 5.6 agent made no edits.
