@@ -53,12 +53,12 @@ A layer is a folder of the template under `layers/` that gives a project part of
 
 Pass them to `create` as `--layers`, a comma-separated list of their paths under `layers/`, such as `base,tooling,languages/rust`. The project's marker file, `.project-template.json` at its root, records the template layers the project uses: exactly these layers.
 
-Layers that start the same file are alternatives, and a project takes only one of them. For example, `apps/browser-plain` and `apps/browser-react` both start the app in `apps/web/`, on top of `apps/browser`, which starts no page itself. Pick the one that fits the project's framework, and ask the user when the framework is not settled.
+Layers that start the same file are alternatives, and a project takes only one of them. For example, `apps/browser-plain` and `apps/browser-react` both start the app in `apps/web/`, on top of `apps/browser`, which starts no page itself. Pick the one that fits the project's framework, or its lack of one, and ask the user when that is not settled.
 
 `create` refuses a list that breaks these rules:
 
 - When the list lacks a required layer, `create` names the missing layer. Add that layer when it fits the project. Otherwise ask the user.
-- When two layers in the list start the same file, `create` names the two. Remove the one that does not fit, chosen as for alternatives above.
+- When two layers in the list start the same file, `create` names the two. Choose between them as described above, and remove the other from the list.
 
 When the project needs something no layer gives, such as a language the template lacks, tell the user in the summary that "Confirm the plan" describes. A gap that other projects would share belongs in the template, as a change for `project-template`. A need only this project has goes into its own files after `create`.
 
